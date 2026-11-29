@@ -118,6 +118,17 @@ curl.exe -sI https://py.md/poblostream
 
 ---
 
+## ➕ Yeni eklenti ekleme
+
+Tek komut iskeleti hazırlar: klasör, `build.gradle.kts`, Kotlin sınıfları (site adresi `domains.json`'dan okunur, ayar ekranı bağlı), `domains.json` kaydı, sitenin simgesi, README satırı ve `DEGISIKLIKLER.md` notu.
+
+```
+python YENI_EKLENTI.py SiteAdi https://site.com --tur dizi     # tür: dizi, film, anime, asya, belgesel
+python YENI_EKLENTI.py SiteAdi https://site.com --kuru         # yalnız ne yapılacağını gösterir
+```
+
+Sonra `SiteAdi/src/main/kotlin/com/keyiflerolsun/SiteAdi.kt` içindeki `TODO` yazan seçicileri sitenin HTML'ine göre doldurun ve test edin (`./gradlew :SiteAdi:testDebugUnitTest`). Yeni eklenti "beta" (`status = 3`) başlar; çalışınca `status = 1` yapın. Var olan klasörün üzerine yazılmaz; değişen dosyaların eski hâli `_yedekler/` klasörüne kopyalanır.
+
 ## 🐞 Sorun bildirme
 
 Bir eklenti çalışmıyorsa ya da sitesi yeni adrese taşındıysa [yeni bir issue aç](https://github.com/PobloMert/PobloStream/issues/new/choose) ve hazır formlardan birini seç:
