@@ -366,10 +366,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/KisaDiziler.png",
-        "fileHash": "sha256-ff531e28eb12d58342f441ff853964501597f8af2d294da7307740a212868146",
+        "fileHash": "sha256-89e8a195eed3618174f34c3547112c4ae3fc579301e7e25184c4da7c1993c503",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 91300,
+        "fileSize": 97102,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -379,9 +379,9 @@
             "TvSeries",
             "AsianDrama"
         ],
-        "version": 1,
+        "version": 2,
         "internalName": "KisaDiziler",
-        "description": "K\u0131sa diziler (dikey mini diziler): Shortizle ve Mini Dizi \u0130zle. T\u00fcrk\u00e7e altyaz\u0131l\u0131 ve dublajl\u0131, siteler \u00fccretsiz yay\u0131nl\u0131yor. Son de\u011fi\u015fiklik (29.11.2026): k\u0131sa diziler (dikey mini diziler) tek eklentide: Shortizle ve Mini Dizi \u0130zle. \u0130ki sitenin kategorileri ana sayfada, arama iki sitede birden; T\u00fcrk\u00e7e dublaj\u2026",
+        "description": "K\u0131sa diziler (dikey mini diziler): Shortizle, Mini Dizi \u0130zle ve DramaDizim. T\u00fcrk\u00e7e altyaz\u0131l\u0131 ve dublajl\u0131, siteler \u00fccretsiz yay\u0131nl\u0131yor. Son de\u011fi\u015fiklik (29.11.2026): \u00fc\u00e7\u00fcnc\u00fc site eklendi: DramaDizim (DramaBox, ReelShort, NetShort, GoodShort, DramaWave yap\u0131mlar\u0131). Ana sayfada kendi raflar\u0131 var, arama \u00fc\u00e7 sitede birden\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/KisaDiziler.cs3",
         "name": "KisaDiziler"
     },
