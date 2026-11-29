@@ -3,6 +3,18 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-11-29
+
+**Düzeltme**
+- **DiziBox** v29: TV artık sitenin masaüstü sayfasını alıyor; açıklama ve oyuncular görünüyor. Sayfalar eklentiye ~800 KB yerine ~35–75 KB olarak aktarılıyor (sitenin gömülü dizi menüsü atılıyor): TV'de ana sayfa, detay ve bölüm listesi belirgin şekilde hızlanır.
+- **DiziPal Orijinal, HDFilmCehennemi, KultFilmler, DiziMom, DiziKorea, Dizilla, JetFilmizle**: Cloudflare çıkınca kullanılan görünmez tarayıcı masaüstü kimliğiyle geziniyor; TV, eklentilerin yazıldığı ve test edildiği sayfanın aynısını alıyor (mobil şablon farkları ortadan kalktı).
+
+**Bakım**
+- Eklentinin CloudStream'deki açıklamasına bu dosyadan "Son değişiklik" notu ekleniyor.
+- README'ye derleme ve adres denetimi durum rozetleri eklendi.
+- GitHub'a "Site adresi değişti" ve "Eklenti çalışmıyor" sorun bildirme formları eklendi.
+- Dependabot: GitHub Actions sürümleri ayda bir kendiliğinden güncellenir (tek PR).
+
 ## 2026-11-28 (2)
 
 **Yeni**

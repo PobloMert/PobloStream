@@ -1,5 +1,7 @@
 # 📺 PobloStream
 
+[![Derleme](https://github.com/PobloMert/PobloStream/actions/workflows/Derleyici.yml/badge.svg)](https://github.com/PobloMert/PobloStream/actions/workflows/Derleyici.yml) [![Site adresi denetimi](https://github.com/PobloMert/PobloStream/actions/workflows/AlanAdi.yml/badge.svg)](https://github.com/PobloMert/PobloStream/actions/workflows/AlanAdi.yml)
+
 [CloudStream](https://github.com/recloudstream/cloudstream) için Türkçe film, dizi, anime ve belgesel eklentileri.
 
 - **Güncel adresler:** Siteler sık sık adres değiştirir; bu depo onları takip eder.
@@ -114,6 +116,13 @@ curl.exe -sI https://py.md/poblostream
 ```
 
 ---
+
+## 🐞 Sorun bildirme
+
+Bir eklenti çalışmıyorsa ya da sitesi yeni adrese taşındıysa [yeni bir issue aç](https://github.com/PobloMert/PobloStream/issues/new/choose) ve hazır formlardan birini seç:
+
+- **🌐 Site adresi değişti:** eklentiyi ve yeni adresi yaz. Beklerken yeni adresi eklentinin ⚙️ ayarına kendin de yazabilirsin.
+- **🛠️ Eklenti çalışmıyor:** ne olduğunu (ana sayfa boş, video oynamıyor…), cihazı ve eklenti sürümünü seç.
 
 ## 🙏 Emeği geçenler
 

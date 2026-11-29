@@ -44,6 +44,13 @@ import kotlin.concurrent.write
 object TarayiciGetir {
     private const val ETIKET = "TarayiciGetir"
     private const val ONBELLEK_MS = 120_000L
+    /**
+     * Görünmez tarayıcı masaüstü Chrome kimliğiyle gezinir. Android WebView'in kendi kimliğiyle bazı
+     * siteler mobil şablon veriyor (ör. DiziBox: açıklama başka yerde, sayfa 2 kat büyük); eklentiler
+     * ve testler masaüstü sayfasına göre yazıldığı için TV de aynı sayfayı almalı.
+     */
+    private const val MASAUSTU_UA =
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
     private val ana = Handler(Looper.getMainLooper())
     private var wv: WebView? = null
     private val sonHata = AtomicReference<String?>(null)
@@ -239,6 +246,7 @@ object TarayiciGetir {
                 val w = wv ?: WebView(ctx).also { wv = it }
                 w.settings.javaScriptEnabled = true
                 w.settings.domStorageEnabled = true
+                w.settings.userAgentString = MASAUSTU_UA
                 w.settings.blockNetworkImage = true // görünmez tarayıcıda resim gerekmez; sayfa daha hızlı hazır olur
                 w.webViewClient = object : WebViewClient() {
                     override fun onReceivedError(v: WebView?, r: WebResourceRequest?, e: WebResourceError?) {

@@ -16,9 +16,9 @@ import org.jsoup.Jsoup
 
 class DiziBox : MainAPI() {
     init {
-        // Sitenin her sayfaya gömdüğü ~4.900 dizilik arama listesi (sayfanın ~1,6 MB'ı); eklenti
+        // Sitenin her sayfaya gömdüğü dizi menüsü/arama listesi (sayfanın %90+.sı); eklenti
         // kullanmıyor: tarayıcı yolunda sayfa eklentiye aktarılmadan önce atılır (TV'de hız)
-        TarayiciGetir.kirp("dizibox.live", "li.search-target")
+        TarayiciGetir.kirp("dizibox.live", "div.alphabetical-category-wrapper, li.search-target")
     }
 
     override var mainUrl              = AlanAdi.al("DiziBox", "https://www.dizibox.live")

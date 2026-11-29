@@ -33,6 +33,39 @@ fun Project.cloudstream(configuration: CloudstreamExtension.() -> Unit) = extens
 
 fun Project.android(configuration: BaseExtension.() -> Unit) = extensions.getByName<BaseExtension>("android").configuration()
 
+/**
+ * DEGISIKLIKLER.md'den eklentinin en son değişikliği: CloudStream'deki eklenti açıklamasının sonuna
+ * "Son değişiklik (28.11.2026): …" olarak eklenir. Notlar tek yerde (DEGISIKLIKLER.md) tutulur.
+ * Eşleştirme: satırdaki **kalın** ad(lar), boşluksuz ve küçük harfle klasör adına eşit olmalı
+ * (ör. "**DiziPal Orijinal**" → DiziPalOrijinal). Yalnız o eklentiyi anan satır, birden çok eklentiyi
+ * anan satıra tercih edilir; "Tüm eklentiler" satırları kullanılmaz.
+ */
+fun sonDegisiklik(dosya: File, eklenti: String): String? {
+    if (!dosya.exists()) return null
+    val anahtar = eklenti.lowercase()
+    fun ad(s: String) = s.replace(" ", "").lowercase()
+    var tarih: String? = null
+    var coklu: String? = null
+    for (satir in dosya.readLines()) {
+        Regex("""^## (\d{4})-(\d{2})-(\d{2})""").find(satir)?.let { m ->
+            if (coklu != null) return coklu  // önceki (daha yeni) tarihte yalnız çoklu satır vardı
+            val (y, a, g) = m.destructured; tarih = "$g.$a.$y"
+        }
+        if (tarih == null || !satir.startsWith("- **")) continue
+        val kalin = Regex("""^- \*\*([^*]+)\*\*""").find(satir)?.groupValues?.get(1) ?: continue
+        val adlar = kalin.split(",").map { ad(it.trim()) }
+        if (anahtar !in adlar) continue
+        val metin = satir.substringAfter("**$kalin**").trimStart(':', ' ')
+            .replace(Regex("""^v\d+:\s*"""), "")
+            .replace(Regex("""\[([^\]]+)]\([^)]*\)"""), "$1").replace("**", "").replace("`", "").trim()
+        val kisa = if (metin.length > 160) metin.take(157).substringBeforeLast(' ') + "…" else metin
+        val not = "Son değişiklik ($tarih): $kisa"
+        if (adlar.size == 1) return not
+        if (coklu == null) coklu = not
+    }
+    return coklu
+}
+
 subprojects {
     apply(plugin = "com.android.library")
     apply(plugin = "kotlin-android")
@@ -44,6 +77,15 @@ subprojects {
         setRepo(System.getenv("GITHUB_REPOSITORY") ?: "https://github.com/PobloMert/PobloStream")
 
         authors = listOf("Ahmet")
+    }
+
+    // CloudStream'deki açıklamanın sonuna DEGISIKLIKLER.md'den son değişiklik notu
+    afterEvaluate {
+        val ext = extensions.getByName<CloudstreamExtension>("cloudstream")
+        sonDegisiklik(rootProject.file("DEGISIKLIKLER.md"), project.name)?.let { not ->
+            val once = ext.description?.trim()?.trimEnd('.').orEmpty()
+            ext.description = if (once.isEmpty()) not else "$once. $not"
+        }
     }
 
     android {

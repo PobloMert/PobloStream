@@ -1,0 +1,77 @@
+name: 🛠️ Eklenti çalışmıyor
+description: Ana sayfa boş, film/dizi açılmıyor, video oynamıyor ya da arama sonuç vermiyor.
+title: "[Hata] "
+labels: ["eklenti-bozuk"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Önce eklentiyi güncelle: CloudStream → Eklentiler → PobloStream → güncelle. Sorun sürüyorsa aşağıyı doldur.
+        Site Türkiye'de erişime kapalıysa bile eklentiler VPN'siz çalışacak şekilde yazıldı; VPN açıkken farklı davranıyorsa onu da belirt.
+  - type: dropdown
+    id: eklenti
+    attributes:
+      label: Eklenti
+      options:
+        - AnimeciX
+        - AsyaWatch
+        - BelgeselX
+        - CizgiMax
+        - DMax
+        - Ddizi
+        - DiziBox
+        - DiziKorea
+        - DiziMom
+        - DiziPal
+        - DiziPal Orijinal
+        - DiziYou
+        - Dizilla
+        - FullHDFilm
+        - FullHDFilmizlesene
+        - HDFilmCehennemi
+        - JetFilmizle
+        - KultFilmler
+        - RareFilmm
+        - SinemaCX
+        - SporTV
+        - TLCtr
+        - TurkAnime
+        - TvDiziler
+    validations:
+      required: true
+  - type: dropdown
+    id: sorun
+    attributes:
+      label: Ne oluyor?
+      multiple: true
+      options:
+        - Ana sayfa boş
+        - Film/dizi detayı açılmıyor
+        - Video oynamıyor / bağlantı bulunamadı
+        - Arama sonuç vermiyor
+        - Afişler görünmüyor
+        - Çok yavaş
+        - Başka
+    validations:
+      required: true
+  - type: input
+    id: icerik
+    attributes:
+      label: Hangi film/dizi/kanal? (varsa)
+  - type: dropdown
+    id: cihaz
+    attributes:
+      label: Cihaz
+      options:
+        - Android TV / TV kutusu
+        - Telefon / tablet
+        - Bilgisayar
+  - type: input
+    id: surum
+    attributes:
+      label: Eklenti sürümü (CloudStream → Eklentiler → PobloStream listesinde yazar)
+      placeholder: ör. v29
+  - type: textarea
+    id: ayrinti
+    attributes:
+      label: Ayrıntı / hata mesajı (isteğe bağlı)

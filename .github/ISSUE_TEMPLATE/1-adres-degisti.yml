@@ -1,0 +1,59 @@
+name: 🌐 Site adresi değişti
+description: Bir eklentinin sitesi yeni bir adrese taşındı.
+title: "[Adres] "
+labels: ["adres-degisti"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Bildirdiğin için teşekkürler! Yeni adres `domains.json`'a yazılınca eklenti yeni sürüm gerekmeden düzelir.
+        Beklerken kendin de deneyebilirsin: CloudStream → Eklentiler → PobloStream → eklentinin ⚙️ simgesi → yeni adres.
+  - type: dropdown
+    id: eklenti
+    attributes:
+      label: Eklenti
+      options:
+        - AnimeciX
+        - AsyaWatch
+        - BelgeselX
+        - CizgiMax
+        - DMax
+        - Ddizi
+        - DiziBox
+        - DiziKorea
+        - DiziMom
+        - DiziPal
+        - DiziPal Orijinal
+        - DiziYou
+        - Dizilla
+        - FullHDFilm
+        - FullHDFilmizlesene
+        - HDFilmCehennemi
+        - JetFilmizle
+        - KultFilmler
+        - RareFilmm
+        - SinemaCX
+        - TLCtr
+        - TurkAnime
+        - TvDiziler
+    validations:
+      required: true
+  - type: input
+    id: yeni_adres
+    attributes:
+      label: Yeni adres
+      placeholder: https://...
+    validations:
+      required: true
+  - type: dropdown
+    id: ayar_denendi
+    attributes:
+      label: Yeni adresi eklentinin ⚙️ ayarına yazınca çalıştı mı?
+      options:
+        - Denemedim
+        - Evet, çalıştı
+        - Hayır, yine çalışmadı
+  - type: textarea
+    id: not
+    attributes:
+      label: Eklemek istediğin bir şey (isteğe bağlı)

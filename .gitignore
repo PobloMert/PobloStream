@@ -21,3 +21,6 @@ __pycache__/
 
 # Yerel haftalık test raporları (HAFTALIK_TEST.ps1)
 _rapor/
+
+# Yerel yedekler (dosya_yedek dosyaları buraya taşınır)
+_yedekler/

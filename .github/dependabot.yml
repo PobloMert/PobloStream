@@ -1,0 +1,13 @@
+# GitHub Actions sürümlerini güncel tutar (ör. Node sürümü kullanımdan kalkınca action'lar bozulmasın).
+# Yeni sürüm çıkınca ayda bir, hepsini tek PR'da toplar; birleştirmek yeterli.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "CI"
