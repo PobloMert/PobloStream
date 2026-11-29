@@ -5,6 +5,12 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 
 ## 2026-11-29
 
+**Yeni**
+- **KisaDiziler** v1: kısa diziler (dikey mini diziler) tek eklentide: Shortizle ve Mini Dizi İzle. İki sitenin kategorileri ana sayfada, arama iki sitede birden; Türkçe dublaj ve altyazılı seçenekleri ayrı kaynak olarak görünür. Yalnızca sitelerin ücretsiz yayınladığı bölümler.
+
+**Görünüm**
+- **Tüm eklentiler**: simgeler artık depodan (`assets/ikonlar/`) geliyor; sitelerin güncel adresinden alınan en büyük simge. Eski adresleri gösteren (FullHDFilmizlesene, SinemaCX, DiziKorea) bozuk simgeler düzeldi.
+
 **Düzeltme**
 - **DiziBox** v29: TV artık sitenin masaüstü sayfasını alıyor; açıklama ve oyuncular görünüyor. Sayfalar eklentiye ~800 KB yerine ~35–75 KB olarak aktarılıyor (sitenin gömülü dizi menüsü atılıyor): TV'de ana sayfa, detay ve bölüm listesi belirgin şekilde hızlanır.
 - **DiziPal Orijinal, HDFilmCehennemi, KultFilmler, DiziMom, DiziKorea, Dizilla, JetFilmizle**: Cloudflare çıkınca kullanılan görünmez tarayıcı masaüstü kimliğiyle geziniyor; TV, eklentilerin yazıldığı ve test edildiği sayfanın aynısını alıyor (mobil şablon farkları ortadan kalktı).

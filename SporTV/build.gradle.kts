@@ -14,5 +14,5 @@ cloudstream {
     **/
     status  = 1
     tvTypes = listOf("Live")
-    iconUrl = "https://www.google.com/s2/favicons?domain=trt.net.tr&sz=%size%"
+    iconUrl = "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/SporTV.png"
 }

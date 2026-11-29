@@ -14,6 +14,6 @@ cloudstream {
     **/
     status  = 0 // 2026-11-28: site detay sayfalarında uygulama tarayıcısını engelliyor; haftalık test düzelince 1 yapar
     tvTypes = listOf("Movie", "TvSeries")
-    iconUrl = "https://www.google.com/s2/favicons?domain=www.hdfilmcehennemi.nl&sz=%size%"
+    iconUrl = "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/HDFilmCehennemi.png"
 }
 
