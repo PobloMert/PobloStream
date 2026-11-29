@@ -5,6 +5,10 @@ import com.lagradost.cloudstream3.utils.*
 import org.json.JSONArray
 import org.json.JSONObject
 import org.jsoup.nodes.Document
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.withTimeoutOrNull
 
 /**
  * Kısa diziler (dikey mini diziler) için üç ücretsiz site tek eklentide:
@@ -39,6 +43,7 @@ class KisaDiziler : MainAPI() {
     private val ddIcin = "DramaDizim"
 
     override val mainPage = mainPageOf(
+        "x:dublaj"              to "Türkçe Dublaj",
         "s:yeni"                to "$siIcin · Yeni Eklenenler",
         "m:kat:ask"             to "$mdIcin · Aşk",
         "d:kat:dramabox"        to "$ddIcin · DramaBox",
@@ -60,50 +65,146 @@ class KisaDiziler : MainAPI() {
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         val (site, tur, slug) = (request.data.split(":") + listOf("", "")).let { Triple(it[0], it[1], it[2]) }
-        val (liste, sonraki) = if (site == "s") {
-            if (tur == "yeni") {
+        val (liste, sonraki) = when (site) {
+            "x" -> dublajRafi(page)
+            "s" -> if (tur == "yeni") {
                 if (page > 1) return newHomePageResponse(request.name, emptyList(), false)
                 val p = inertia("$mainUrl/")
                 siKartlari(p.optJSONArray("newest") ?: p.optJSONObject("newest")?.optJSONArray("data")) to false
             } else {
                 val t = inertia("$mainUrl/kategori/$slug?page=$page").optJSONObject("titles")
-                siKartlari(t?.optJSONArray("data")) to (t?.optString("next_page_url").orEmpty().let { it.isNotEmpty() && it != "null" })
+                siKartlari(t?.optJSONArray("data")) to t.sonrakiVar()
             }
-        } else if (site == "d") {
-            val url = if (page > 1) "$ddUrl/kategori/$slug/sayfa/$page" else "$ddUrl/kategori/$slug"
-            val doc = http.get(url).document
-            ddKartlari(doc) to (doc.selectFirst("a[href$='/kategori/$slug/sayfa/${page + 1}']") != null)
-        } else {
-            val url = if (page > 1) "$miniUrl/kategori/$slug/page/$page/" else "$miniUrl/kategori/$slug/"
-            val doc = http.get(url).document
-            mdKartlari(doc) to doc.selectFirst("a[href*='/kategori/$slug/page/${page + 1}/']").let { it != null }
+            "d" -> {
+                val url = if (page > 1) "$ddUrl/kategori/$slug/sayfa/$page" else "$ddUrl/kategori/$slug"
+                val doc = http.get(url).document
+                ddKartlari(doc) to (doc.selectFirst("a[href$='/kategori/$slug/sayfa/${page + 1}']") != null)
+            }
+            else -> {
+                val url = if (page > 1) "$miniUrl/kategori/$slug/page/$page/" else "$miniUrl/kategori/$slug/"
+                val doc = http.get(url).document
+                mdKartlari(doc) to (doc.selectFirst("a[href*='/kategori/$slug/page/${page + 1}/']") != null)
+            }
         }
         return newHomePageResponse(request.name, liste, sonraki)
     }
 
-    override suspend fun search(query: String): List<SearchResponse> {
-        val q = java.net.URLEncoder.encode(query, "UTF-8")
-        val si = runCatching {
-            siKartlari(inertia("$mainUrl/search?q=$q").optJSONObject("titles")?.optJSONArray("data"))
-        }.getOrDefault(emptyList())
-        val md = runCatching {
-            val j = JSONObject(http.get("$miniUrl/wp-json/minidizizle/v1/arama?q=$q").text)
-            j.optJSONArray("sonuclar").nesneler().mapNotNull { o ->
-                val link = o.optString("link").takeIf { "/icerik/" in it } ?: return@mapNotNull null
-                newTvSeriesSearchResponse(o.optString("baslik"), link, TvType.AsianDrama) {
-                    posterUrl = o.optString("afis").takeIf { it.startsWith("http") }
-                }
-            }
-        }.getOrDefault(emptyList())
-        val dd = runCatching { ddKartlari(http.get("$ddUrl/arama?q=$q").document) }.getOrDefault(emptyList())
-        // Sonuçlar sitelerden sırayla karışık gelsin
-        return (0 until maxOf(si.size, md.size, dd.size)).flatMap { listOfNotNull(si.getOrNull(it), md.getOrNull(it), dd.getOrNull(it)) }
+    /**
+     * Üç sitenin Türkçe dublajlı dizileri tek rafta:
+     * Shortizle'de "dublaj" araması yalnız dublajlıları verir (has_dublaj ile ayrıca süzülür),
+     * Mini Dizi'nin /dublajli-mini-diziler/ sayfası, DramaDizim'de "dublajlı" araması (tek sayfa).
+     */
+    private suspend fun dublajRafi(page: Int): Pair<List<SearchResponse>, Boolean> = coroutineScope {
+        val si = async {
+            runCatching {
+                val t = inertia("$mainUrl/search?q=dublaj&page=$page").optJSONObject("titles")
+                siKartlari(t?.optJSONArray("data"), yalnizDublaj = true) to t.sonrakiVar()
+            }.getOrDefault(emptyList<SearchResponse>() to false)
+        }
+        val md = async {
+            runCatching {
+                val doc = http.get(if (page > 1) "$miniUrl/dublajli-mini-diziler/page/$page/" else "$miniUrl/dublajli-mini-diziler/").document
+                mdKartlari(doc) to (doc.selectFirst("a[href*='/dublajli-mini-diziler/page/${page + 1}/']") != null)
+            }.getOrDefault(emptyList<SearchResponse>() to false)
+        }
+        val dd = async {
+            if (page > 1) emptyList() else runCatching {
+                ddKartlari(http.get("$ddUrl/arama?q=dublajl%C4%B1").document).filter { it.name.contains("dublaj", true) }
+            }.getOrDefault(emptyList())
+        }
+        val (s, sSon) = si.await(); val (m, mSon) = md.await()
+        karistir(s, m, dd.await()) to (sSon || mSon)
     }
 
-    override suspend fun load(url: String): LoadResponse? = when {
+    override suspend fun search(query: String): List<SearchResponse> = coroutineScope {
+        val q = java.net.URLEncoder.encode(query, "UTF-8")
+        val si = async { runCatching { siAra(q) }.getOrDefault(emptyList()) }
+        val md = async { runCatching { mdAra(q) }.getOrDefault(emptyList()) }
+        val dd = async { runCatching { ddAra(q) }.getOrDefault(emptyList()) }
+        karistir(si.await(), md.await(), dd.await())
+    }
+
+    private suspend fun siAra(q: String) = siKartlari(inertia("$mainUrl/search?q=$q").optJSONObject("titles")?.optJSONArray("data"))
+
+    private suspend fun mdAra(q: String): List<SearchResponse> =
+        JSONObject(http.get("$miniUrl/wp-json/minidizizle/v1/arama?q=$q").text).optJSONArray("sonuclar").nesneler().mapNotNull { o ->
+            val link = o.optString("link").takeIf { "/icerik/" in it } ?: return@mapNotNull null
+            newTvSeriesSearchResponse(o.optString("baslik"), link, TvType.AsianDrama) {
+                posterUrl = o.optString("afis").takeIf { it.startsWith("http") }
+            }
+        }
+
+    private suspend fun ddAra(q: String) = ddKartlari(http.get("$ddUrl/arama?q=$q").document)
+
+    /**
+     * Sitelerin listelerini sırayla karıştırır; aynı dizi birden çok sitede varsa yalnız ilki kalır
+     * (detay sayfası diğer sitelerdeki kopyalarını zaten kaynak olarak ekler, bkz. [load]).
+     */
+    private fun karistir(vararg listeler: List<SearchResponse>): List<SearchResponse> {
+        val gorulen = HashSet<String>()
+        return (0 until (listeler.maxOfOrNull { it.size } ?: 0))
+            .flatMap { i -> listeler.mapNotNull { it.getOrNull(i) } }
+            .filter { gorulen.add(anahtar(it.name)) }
+    }
+
+    /**
+     * Dizi ayrıntısı. Aynı dizi diğer iki sitede de varsa (adı aynıysa) onların bölümleri de eklenir:
+     * her bölümde birden çok site kaynak olarak görünür, biri çalışmazsa öbürü oynatılır.
+     * Bölümün verisi sitelerin bölüm adreslerinin "|" ile birleşimidir.
+     */
+    override suspend fun load(url: String): LoadResponse? {
+        val ana = tekYukle(url) as? TvSeriesLoadResponse ?: return null
+        val esler = runCatching { esleriniBul(ana, url) }.getOrDefault(emptyList())
+        if (esler.isEmpty()) return ana
+        val kaynaklar = (listOf(ana) + esler)
+        val numaralar = kaynaklar.flatMap { k -> k.episodes.mapNotNull { it.episode } }.toSortedSet()
+        val bolumler = numaralar.map { no ->
+            val adresler = kaynaklar.mapNotNull { k -> k.episodes.firstOrNull { it.episode == no }?.data }
+            newEpisode(adresler.joinToString("|")) {
+                this.name = ana.episodes.firstOrNull { it.episode == no }?.name ?: "Bölüm $no"
+                this.episode = no
+                this.season = 1
+            }
+        }
+        val siteler = kaynaklar.map { siteAdi(it.url) }.distinct()
+        return newTvSeriesLoadResponse(ana.name, ana.url, TvType.AsianDrama, bolumler) {
+            posterUrl = ana.posterUrl
+            // DramaDizim'in açıklaması çoğu dizide genel bir tanıtım cümlesi: önce diğer sitelerin konusu
+            plot = kaynaklar.sortedBy { if (it.url.contains(host(ddUrl))) 1 else 0 }
+                .firstNotNullOfOrNull { it.plot?.takeIf { p -> p.isNotBlank() } }?.let { "$it\n\nKaynaklar: ${siteler.joinToString(", ")}" }
+            year = ana.year
+            tags = (kaynaklar.flatMap { it.tags.orEmpty() }).distinct()
+        }
+    }
+
+    private suspend fun tekYukle(url: String): LoadResponse? = when {
         url.contains(host(ddUrl))   -> ddYukle(url)
         url.contains(host(miniUrl)) -> mdYukle(url)
         else                        -> siYukle(url)
+    }
+
+    /** Diğer sitelerde aynı adlı diziyi arar (her site en çok ~10 sn; gecikirse atlanır). */
+    private suspend fun esleriniBul(ana: TvSeriesLoadResponse, url: String): List<TvSeriesLoadResponse> = coroutineScope {
+        val hedef = anahtar(ana.name)
+        if (hedef.length < 3) return@coroutineScope emptyList()
+        val q = java.net.URLEncoder.encode(ana.name.replace(Regex("""(?i)\(?dublajl[ıi]\)?"""), "").trim(), "UTF-8")
+        val arayicilar = listOf<Pair<String, suspend () -> List<SearchResponse>>>(
+            host(mainUrl) to { siAra(q) }, host(miniUrl) to { mdAra(q) }, host(ddUrl) to { ddAra(q) },
+        ).filter { !url.contains(it.first) }
+        arayicilar.map { (_, ara) ->
+            async {
+                withTimeoutOrNull(10_000) {
+                    runCatching {
+                        val bulunan = ara().firstOrNull { anahtar(it.name) == hedef } ?: return@runCatching null
+                        tekYukle(bulunan.url) as? TvSeriesLoadResponse
+                    }.getOrNull()
+                }
+            }
+        }.awaitAll().filterNotNull().filter { e ->
+            // Aynı adlı ama farklı dizi olmasın: bölüm sayıları birbirine yakın olmalı (sitelerden biri geride olabilir)
+            val (az, cok) = listOf(e.episodes.size, ana.episodes.size).sorted()
+            az > 0 && cok <= az * 2
+        }
     }
 
     override suspend fun loadLinks(
@@ -111,11 +212,37 @@ class KisaDiziler : MainAPI() {
         isCasting: Boolean,
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
-    ): Boolean = when {
-        data.contains(host(ddUrl))   -> ddLinkler(data, subtitleCallback, callback)
-        data.contains(host(miniUrl)) -> mdLinkler(data, subtitleCallback, callback)
-        else                         -> siLinkler(data, subtitleCallback, callback)
+    ): Boolean {
+        var bulundu = false
+        for (adres in data.split("|").filter { it.isNotBlank() }) {
+            bulundu = runCatching {
+                when {
+                    adres.contains(host(ddUrl))   -> ddLinkler(adres, subtitleCallback, callback)
+                    adres.contains(host(miniUrl)) -> mdLinkler(adres, subtitleCallback, callback)
+                    else                          -> siLinkler(adres, subtitleCallback, callback)
+                }
+            }.getOrDefault(false) || bulundu
+        }
+        return bulundu
     }
+
+    /** Dizi adlarını karşılaştırmak için: küçük harf, "(Dublajlı)" ve noktalama atılır. */
+    // Aksanlar da atılır (ş→s, ü→u, "i̇"→i): siteler Türkçe harfleri farklı yazabiliyor
+    private fun anahtar(ad: String): String = ad.lowercase(java.util.Locale.forLanguageTag("tr"))
+        .replace("ı", "i")
+        .let { java.text.Normalizer.normalize(it, java.text.Normalizer.Form.NFD) }
+        .replace(Regex("""\p{Mn}+"""), "")
+        .replace(Regex("""\(?dublajli\)?"""), " ")
+        .replace(Regex("""[^\p{L}\p{N}]+"""), " ").trim()
+
+    private fun siteAdi(url: String) = when {
+        url.contains(host(ddUrl))   -> ddIcin
+        url.contains(host(miniUrl)) -> mdIcin
+        else                        -> siIcin
+    }
+
+    private fun JSONObject?.sonrakiVar() =
+        this?.optString("next_page_url").orEmpty().let { it.isNotEmpty() && it != "null" }
 
     // ─────────────────────────── Shortizle ───────────────────────────
 
@@ -136,8 +263,9 @@ class KisaDiziler : MainAPI() {
         o.optString("poster").takeIf { it.startsWith("http") }
             ?: Regex("""url\(['"]?(https?://[^'")]+)""").find(o.optString("poster_gradient"))?.groupValues?.get(1)
 
-    private fun siKartlari(dizi: JSONArray?): List<SearchResponse> = dizi.nesneler().mapNotNull { o ->
+    private fun siKartlari(dizi: JSONArray?, yalnizDublaj: Boolean = false): List<SearchResponse> = dizi.nesneler().mapNotNull { o ->
         if (o.optBoolean("is_adult") || o.optString("access_tier", "free") != "free") return@mapNotNull null
+        if (yalnizDublaj && !o.optBoolean("has_dublaj")) return@mapNotNull null
         val slug = o.optString("slug").ifEmpty { return@mapNotNull null }
         newTvSeriesSearchResponse(o.optString("name"), "$mainUrl/icerik/$slug", TvType.AsianDrama) {
             posterUrl = siAfis(o)

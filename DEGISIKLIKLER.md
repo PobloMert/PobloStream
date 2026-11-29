@@ -6,6 +6,7 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 ## 2026-11-29
 
 **Yeni**
+- **KisaDiziler** v3: ana sayfanın başında üç sitenin dublajlı dizilerini toplayan **Türkçe Dublaj** rafı. Aynı dizi birden çok sitede varsa tek dizi olarak görünüyor; bölümde her sitenin kaynağı ayrı listeleniyor, biri açılmazsa diğeri seçilebiliyor. Aramada aynı dizi artık tekrar etmiyor.
 - **KisaDiziler** v2: üçüncü site eklendi: **DramaDizim** (DramaBox, ReelShort, NetShort, GoodShort, DramaWave yapımları). Ana sayfada kendi rafları var, arama üç sitede birden yapılıyor; eklenti ayarından üç sitenin adresi ayrı ayrı değiştirilebiliyor.
 - **KisaDiziler** v1: kısa diziler (dikey mini diziler) tek eklentide: Shortizle ve Mini Dizi İzle. İki sitenin kategorileri ana sayfada, arama iki sitede birden; Türkçe dublaj ve altyazılı seçenekleri ayrı kaynak olarak görünür. Yalnızca sitelerin ücretsiz yayınladığı bölümler.
 
