@@ -4,10 +4,10 @@
   "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/logo.png",
   "manifestVersion": 2,
   "pluginLists": [
-    "https://cdn.jsdelivr.net/gh/PobloMert/PobloStream@5aeb0f670e095f6924d3c6fe9987d2389199335c/plugins.json?t=5aeb0f670e09",
+    "https://cdn.jsdelivr.net/gh/PobloMert/PobloStream@d88f435a9dbdd32706bebcbb02ffdaddd625edcf/plugins.json?t=d88f435a9dbd",
     "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/spor_plugins.json"
   ],
-  "lastUpdated": 1795709586,
-  "timestamp": 1795709586,
+  "lastUpdated": 1795949751,
+  "timestamp": 1795949751,
   "version": 2
 }
