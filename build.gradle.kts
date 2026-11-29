@@ -6,6 +6,9 @@ import com.android.build.gradle.BaseExtension
 
 buildscript {
     repositories {
+        // ! Önce depodaki yerel_maven/: CloudStream'in gradle eklentisi ve JitPack'ten gelen iki kütüphane
+        // ! burada sabit sürümle duruyor (JitPack, GitHub Actions'a zaman zaman 404 veriyor). Bkz. yerel_maven/BENIOKU.md
+        maven(rootDir.resolve("yerel_maven"))
         google()
         mavenCentral()
         // Araçların ve bağımlılıkların çekildiği depo
@@ -15,7 +18,8 @@ buildscript {
     dependencies {
         classpath("com.android.tools.build:gradle:8.7.3")
         // CloudStream'in gradle eklentisi: .cs3 dosyalarını üreten her şeyi yapan
-        classpath("com.github.recloudstream:gradle:master-SNAPSHOT")
+        // ! Sabit sürüm (yerel_maven/): JitPack'teki master-SNAPSHOT her yeni commit'te değişip derlemeyi bozabiliyor
+        classpath("com.github.recloudstream.gradle:gradle:32895aedb6")
         // ! Kotlin sürümü, cloudstream3 stub'ının derlendiği sürümle eşleşmeli (2026-11: 2.4.0)
         classpath("org.jetbrains.kotlin:kotlin-gradle-plugin:2.4.0")
     }
@@ -23,6 +27,7 @@ buildscript {
 
 allprojects {
     repositories {
+        maven(rootDir.resolve("yerel_maven"))
         google()
         mavenCentral()
         maven("https://jitpack.io")
