@@ -1,9 +1,9 @@
-version = 1
+version = 2
 
 cloudstream {
     authors     = listOf("Ahmet")
     language    = "tr"
-    description = "Kısa diziler (dikey mini diziler): Shortizle ve Mini Dizi İzle. Türkçe altyazılı ve dublajlı, siteler ücretsiz yayınlıyor."
+    description = "Kısa diziler (dikey mini diziler): Shortizle, Mini Dizi İzle ve DramaDizim. Türkçe altyazılı ve dublajlı, siteler ücretsiz yayınlıyor."
 
     /**
      * Status int as the following:

@@ -7,22 +7,26 @@ import org.json.JSONObject
 import org.jsoup.nodes.Document
 
 /**
- * Kısa diziler (dikey mini diziler) için iki ücretsiz site tek eklentide:
+ * Kısa diziler (dikey mini diziler) için üç ücretsiz site tek eklentide:
  *  - Shortizle (Laravel + Inertia): sayfa verisi <script data-page="app"> içindeki JSON'dan okunur.
  *    Bölüm sayfası her oynatıcı için imzalı bir "resolve_url" verir; aynı oturum çerezleriyle
  *    istenince m3u8 adresi döner.
  *  - Mini Dizi İzle (WordPress): bölüm sayfasındaki oynatıcı kutusu bölüm no + jeton taşır;
  *    sitenin kendi oynatma API'si (wp-json/minidizizle/v1/playback) bunlarla m3u8 verir.
- * Her iki sitede de yalnızca herkese açık, ücretsiz bölümler listelenir.
+ *  - DramaDizim: düz HTML katalog; bölümün yayın adresini sitenin kendi /api/proxy/{dizi}/{bölüm}
+ *    servisi verir (m3u8 ya da mp4).
+ * Hepsinde yalnızca herkese açık, ücretsiz bölümler listelenir.
  */
 class KisaDiziler : MainAPI() {
     companion object {
         const val SHORTIZLE = "KisaDiziler"
         const val MINIDIZI = "KisaDizilerMinidizi"
+        const val DRAMADIZIM = "KisaDizilerDramadizim"
     }
 
     override var mainUrl              = AlanAdi.al(SHORTIZLE, "https://shortizle.com")
     private val miniUrl               = AlanAdi.al(MINIDIZI, "https://minidiziizle.com")
+    private val ddUrl                 = AlanAdi.al(DRAMADIZIM, "https://dramadizim.org")
     override var name                 = "Kısa Diziler"
     override val hasMainPage          = true
     override var lang                 = "tr"
@@ -32,18 +36,24 @@ class KisaDiziler : MainAPI() {
     private val http get() = EngelAsici.http
     private val siIcin = "Shortizle"
     private val mdIcin = "Mini Dizi"
+    private val ddIcin = "DramaDizim"
 
     override val mainPage = mainPageOf(
         "s:yeni"                to "$siIcin · Yeni Eklenenler",
         "m:kat:ask"             to "$mdIcin · Aşk",
+        "d:kat:dramabox"        to "$ddIcin · DramaBox",
         "s:kat:intikam"         to "$siIcin · İntikam",
         "m:kat:milyarder"       to "$mdIcin · Milyarder",
+        "d:kat:reelshort"       to "$ddIcin · ReelShort",
         "s:kat:gizli-kimlik"    to "$siIcin · Gizli Kimlik",
         "m:kat:intikam"         to "$mdIcin · İntikam",
+        "d:kat:netshort"        to "$ddIcin · NetShort",
         "s:kat:ask"             to "$siIcin · Aşk",
         "m:kat:mafya"           to "$mdIcin · Mafya",
+        "d:kat:goodshort"       to "$ddIcin · GoodShort",
         "s:kat:aile"            to "$siIcin · Aile",
         "m:kat:k-drama"         to "$mdIcin · K-Drama",
+        "d:kat:dramawave"       to "$ddIcin · DramaWave",
         "s:kat:fantastik"       to "$siIcin · Fantastik",
         "m:kat:gizli-kimlik"    to "$mdIcin · Gizli Kimlik",
     )
@@ -59,6 +69,10 @@ class KisaDiziler : MainAPI() {
                 val t = inertia("$mainUrl/kategori/$slug?page=$page").optJSONObject("titles")
                 siKartlari(t?.optJSONArray("data")) to (t?.optString("next_page_url").orEmpty().let { it.isNotEmpty() && it != "null" })
             }
+        } else if (site == "d") {
+            val url = if (page > 1) "$ddUrl/kategori/$slug/sayfa/$page" else "$ddUrl/kategori/$slug"
+            val doc = http.get(url).document
+            ddKartlari(doc) to (doc.selectFirst("a[href$='/kategori/$slug/sayfa/${page + 1}']") != null)
         } else {
             val url = if (page > 1) "$miniUrl/kategori/$slug/page/$page/" else "$miniUrl/kategori/$slug/"
             val doc = http.get(url).document
@@ -81,20 +95,27 @@ class KisaDiziler : MainAPI() {
                 }
             }
         }.getOrDefault(emptyList())
-        // Sonuçlar iki siteden sırayla karışık gelsin
-        return (0 until maxOf(si.size, md.size)).flatMap { listOfNotNull(si.getOrNull(it), md.getOrNull(it)) }
+        val dd = runCatching { ddKartlari(http.get("$ddUrl/arama?q=$q").document) }.getOrDefault(emptyList())
+        // Sonuçlar sitelerden sırayla karışık gelsin
+        return (0 until maxOf(si.size, md.size, dd.size)).flatMap { listOfNotNull(si.getOrNull(it), md.getOrNull(it), dd.getOrNull(it)) }
     }
 
-    override suspend fun load(url: String): LoadResponse? =
-        if (url.contains(host(miniUrl))) mdYukle(url) else siYukle(url)
+    override suspend fun load(url: String): LoadResponse? = when {
+        url.contains(host(ddUrl))   -> ddYukle(url)
+        url.contains(host(miniUrl)) -> mdYukle(url)
+        else                        -> siYukle(url)
+    }
 
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
-    ): Boolean = if (data.contains(host(miniUrl))) mdLinkler(data, subtitleCallback, callback)
-                 else siLinkler(data, subtitleCallback, callback)
+    ): Boolean = when {
+        data.contains(host(ddUrl))   -> ddLinkler(data, subtitleCallback, callback)
+        data.contains(host(miniUrl)) -> mdLinkler(data, subtitleCallback, callback)
+        else                         -> siLinkler(data, subtitleCallback, callback)
+    }
 
     // ─────────────────────────── Shortizle ───────────────────────────
 
@@ -246,6 +267,57 @@ class KisaDiziler : MainAPI() {
             bulundu = true
         }
         return bulundu
+    }
+
+    // ─────────────────────────── DramaDizim ───────────────────────────
+
+    private fun ddKartlari(doc: Document): List<SearchResponse> = doc.select("li.card a.card-link[href*='/dizi/']").mapNotNull { a ->
+        val link = a.attr("href").takeIf { Regex("""/dizi/[^/]+/?$""").containsMatchIn(it) } ?: return@mapNotNull null
+        val baslik = a.selectFirst(".card-title")?.text()?.trim()?.takeIf { it.isNotBlank() } ?: return@mapNotNull null
+        newTvSeriesSearchResponse(baslik, tamAdres(ddUrl, link), TvType.AsianDrama) {
+            posterUrl = a.selectFirst("img")?.attr("src")?.let { tamAdres(ddUrl, it) }
+        }
+    }.distinctBy { it.url }
+
+    private suspend fun ddYukle(url: String): LoadResponse? {
+        // Bölüm adresi gelirse dizi sayfasına dön
+        val diziUrl = url.replace(Regex("""/bolum-\d+/?$"""), "")
+        val doc = http.get(diziUrl).document
+        val baslik = doc.selectFirst("h1")?.text()?.removeSuffix(" İzle")?.trim()?.takeIf { it.isNotBlank() } ?: return null
+        val bolumler = doc.select("a.ep[href*='/bolum-']").distinctBy { it.attr("href") }.mapNotNull { a ->
+            val no = a.attr("data-episode").toIntOrNull()
+                ?: Regex("""/bolum-(\d+)""").find(a.attr("href"))?.groupValues?.get(1)?.toIntOrNull() ?: return@mapNotNull null
+            newEpisode(tamAdres(ddUrl, a.attr("href"))) {
+                this.name = "Bölüm $no"
+                this.episode = no
+                this.season = 1
+            }
+        }.sortedBy { it.episode }
+        val aciklama = doc.selectFirst("meta[property=og:description]")?.attr("content")
+            ?.replace(Regex("""^.*? izle:\s*"""), "")?.replace(Regex("""\s*HD Türkçe.*$"""), "")
+        return newTvSeriesLoadResponse(baslik, diziUrl, TvType.AsianDrama, bolumler) {
+            posterUrl = doc.selectFirst("meta[property=og:image]")?.attr("content")
+            plot = aciklama?.takeIf { it.isNotBlank() }
+            tags = listOf(if (baslik.contains("Dublaj", true)) "Dublaj" else "Altyazılı")
+        }
+    }
+
+    private suspend fun ddLinkler(data: String, altyazi: (SubtitleFile) -> Unit, callback: (ExtractorLink) -> Unit): Boolean {
+        val m = Regex("""/dizi/([^/]+)/bolum-(\d+)""").find(data) ?: return false
+        val (slug, no) = m.destructured
+        val j = JSONObject(http.get("$ddUrl/api/proxy/$slug/$no", referer = data,
+            headers = mapOf("Accept" to "application/json")).text)
+        val u = j.optString("src").takeIf { j.optBoolean("ok") && it.isNotBlank() }?.let { tamAdres(ddUrl, it) } ?: return false
+        j.optJSONArray("subs").nesneler().forEach { s ->
+            val su = s.optString("src").ifBlank { s.optString("url") }.takeIf { it.isNotBlank() } ?: return@forEach
+            altyazi(newSubtitleFile(s.optString("label").ifBlank { "Türkçe" }, tamAdres(ddUrl, su)))
+        }
+        val etiket = if (slug.startsWith("dublajli")) "Türkçe Dublaj" else "Türkçe"
+        callback(newExtractorLink(name, "$ddIcin · $etiket", u,
+            if (j.optString("type") == "mp4") ExtractorLinkType.VIDEO else ExtractorLinkType.M3U8) {
+            referer = "$ddUrl/"; quality = Qualities.Unknown.value
+        })
+        return true
     }
 
     // ─────────────────────────── Yardımcılar ───────────────────────────

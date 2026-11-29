@@ -49,7 +49,7 @@ Son değişiklikler: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | FullHDFilmizlesene | Film | fullhdfilmizlesene.now |
 | HDFilmCehennemi | Film ve dizi | hdfilmcehennemi.nl |
 | JetFilmizle | Film | jetfilmizle.app |
-| KisaDiziler 🆕 | Kısa diziler (dikey mini diziler), Türkçe altyazılı ve dublajlı | shortizle.com, minidiziizle.com |
+| KisaDiziler 🆕 | Kısa diziler (dikey mini diziler), Türkçe altyazılı ve dublajlı | shortizle.com, minidiziizle.com, dramadizim.org |
 | KultFilmler | Film ve dizi | kultfilmler.net |
 | RareFilmm | Nadir filmler | rarefilmm.com |
 | SinemaCX 🆕 | Film | sinemacc.com |

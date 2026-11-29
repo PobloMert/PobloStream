@@ -12,8 +12,8 @@ class KisaDizilerPlugin: Plugin() {
         openSettings = { ctx ->
             android.app.AlertDialog.Builder(ctx)
                 .setTitle("Kısa Diziler · site adresi")
-                .setItems(arrayOf("Shortizle", "Mini Dizi İzle")) { _, i ->
-                    AlanAdi.ayarEkrani(ctx, if (i == 0) KisaDiziler.SHORTIZLE else KisaDiziler.MINIDIZI)
+                .setItems(arrayOf("Shortizle", "Mini Dizi İzle", "DramaDizim")) { _, i ->
+                    AlanAdi.ayarEkrani(ctx, listOf(KisaDiziler.SHORTIZLE, KisaDiziler.MINIDIZI, KisaDiziler.DRAMADIZIM)[i])
                 }
                 .setNegativeButton("Vazgeç", null)
                 .show()
