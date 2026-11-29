@@ -1,6 +1,6 @@
 [
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=animecix.tv&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/AnimeciX.png",
         "fileHash": "sha256-0276ca4b8d90585a2e1e6709dc7e3246fd0c60563d1d4ae415c754a9e8c1bfcc",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -22,7 +22,7 @@
         "name": "AnimeciX"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=asyawatch.com&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/AsyaWatch.png",
         "fileHash": "sha256-2e9e0d573887cabf4255026277d5cf0cff389d0e9a9c61f7bad55f0bffbe828b",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -44,7 +44,7 @@
         "name": "AsyaWatch"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=belgeselx.com&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/BelgeselX.png",
         "fileHash": "sha256-29d11c5b1805a14a6d5ff069c107dd79c25a5adc1873b3e9322f637b96807fbf",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -65,7 +65,7 @@
         "name": "BelgeselX"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=cizgimax.online&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/CizgiMax.png",
         "fileHash": "sha256-e31ee7515e177a2d4b1cb0a0034169ceaa55f469985f615dcce4b2a3e28e328d",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -85,7 +85,7 @@
         "name": "CizgiMax"
     },
     {
-        "iconUrl": "https://www.ddizi.tel/favicon.ico",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/Ddizi.png",
         "fileHash": "sha256-6078387200d364da52ae8619acd6cb026defd90d32906c22f6ee5c04a534f358",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -106,7 +106,7 @@
         "name": "Ddizi"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=www.dizibox.live&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziBox.png",
         "fileHash": "sha256-e5f260470e791e92029dde052cbc232bb36c2fe8258eddc0c1ff122fd8328bbe",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -126,7 +126,7 @@
         "name": "DiziBox"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=https://dizikorea.vip&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziKorea.png",
         "fileHash": "sha256-dec0377660380cdfd9fc03044d841e97794fe1c85e874bc2a0bb70f69d9c980b",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -148,7 +148,7 @@
         "name": "DiziKorea"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=dizilla.la&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/Dizilla.png",
         "fileHash": "sha256-4ad98bd2fa1db8dabb160733722ad3fc0fdf414fa1fac2b203d42fe4668147c5",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -169,7 +169,7 @@
         "name": "Dizilla"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=www.dizidad.com&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziMom.png",
         "fileHash": "sha256-2a6f8566b5bf2e8fd4489b0879bfc072b9f2720610862ef59004a33166397011",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -190,7 +190,7 @@
         "name": "DiziMom"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=dizipal1.rest&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziPal.png",
         "fileHash": "sha256-876db572028b8f2f6feaca97bfcdbde7eef25f1de54984f2ac1b58665a445e29",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -213,7 +213,7 @@
         "name": "DiziPal"
     },
     {
-        "iconUrl": "https://dizipal1599.com/assets/favicon/favicon-32x32.png?v=3",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziPalOrijinal.png",
         "fileHash": "sha256-8444a94c7e651072bc95ef724c43e66424a2d5a9b6f83e609eb1b0f832ae4664",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -237,7 +237,7 @@
         "name": "DiziPalOrijinal"
     },
     {
-        "iconUrl": "https://cdn.diziyou.love/wp-content/uploads/2020/04/diziyou-favicon.png",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziYou.png",
         "fileHash": "sha256-9d368bc86d4e8f94617e89a87ddb0624f76fd9430e3a11ef0366faa9285dd7d0",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -259,7 +259,7 @@
         "name": "DiziYou"
     },
     {
-        "iconUrl": "https://www.dmax.com.tr/favicon.ico",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DMax.png",
         "fileHash": "sha256-a223c6bb5d717b977826129eb04f80c4d821eef37c62d6491487ba35a31e714a",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -280,7 +280,7 @@
         "name": "DMax"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=hdfilm.us&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/FullHDFilm.png",
         "fileHash": "sha256-b69cc07376351365f7d716938f6462b1d20b7b41f2d2061e7ee8c809fda4aa49",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -301,7 +301,7 @@
         "name": "FullHDFilm"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=www.fullhdfilmizlesene.de&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/FullHDFilmizlesene.png",
         "fileHash": "sha256-c7ae951381e39548dae5a551c69c27e57231d3b1ed4faaabcfc061ae1c48de63",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -321,7 +321,7 @@
         "name": "FullHDFilmizlesene"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=www.hdfilmcehennemi.nl&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/HDFilmCehennemi.png",
         "fileHash": "sha256-81c76cd7f1d54bc18f5fde06cbdde02fa22d6f41c8130357e6be87fbee440b7c",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -344,7 +344,7 @@
         "name": "HDFilmCehennemi"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=jetfilmizle.app&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/JetFilmizle.png",
         "fileHash": "sha256-eeba5b3fe9bf8d7f0c733f6406f31af908ce43158ed6a8830680030f4b952643",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -365,7 +365,28 @@
         "name": "JetFilmizle"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=kultfilmler.net&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/KisaDiziler.png",
+        "fileHash": "sha256-ff531e28eb12d58342f441ff853964501597f8af2d294da7307740a212868146",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/PobloMert/PobloStream",
+        "fileSize": 91300,
+        "status": 1,
+        "language": "tr",
+        "authors": [
+            "Ahmet"
+        ],
+        "tvTypes": [
+            "TvSeries",
+            "AsianDrama"
+        ],
+        "version": 1,
+        "internalName": "KisaDiziler",
+        "description": "K\u0131sa diziler (dikey mini diziler): Shortizle ve Mini Dizi \u0130zle. T\u00fcrk\u00e7e altyaz\u0131l\u0131 ve dublajl\u0131, siteler \u00fccretsiz yay\u0131nl\u0131yor. Son de\u011fi\u015fiklik (29.11.2026): k\u0131sa diziler (dikey mini diziler) tek eklentide: Shortizle ve Mini Dizi \u0130zle. \u0130ki sitenin kategorileri ana sayfada, arama iki sitede birden; T\u00fcrk\u00e7e dublaj\u2026",
+        "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/KisaDiziler.cs3",
+        "name": "KisaDiziler"
+    },
+    {
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/KultFilmler.png",
         "fileHash": "sha256-4f48a2d8b2182d510ade1f32c70cadd784e4c7e77aff401b75aa44cf0e6b1ebe",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -386,7 +407,7 @@
         "name": "KultFilmler"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=rarefilmm.com&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/RareFilmm.png",
         "fileHash": "sha256-823a1557542f3a67b37bde62d855bb5f364141cf595ecd954ecae97304b152f2",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -406,7 +427,7 @@
         "name": "RareFilmm"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=www.sinema.cx&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/SinemaCX.png",
         "fileHash": "sha256-655a88a4c8294123ec21b0bfeea676e8f04b4bb2a5814251763e29d3745670a3",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -428,7 +449,7 @@
         "name": "SinemaCX"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=trt.net.tr&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/SporTV.png",
         "fileHash": "sha256-f3627f674b840141622fc76ae5cc7f9e91a11d727246f352e066eabc1752731a",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -448,7 +469,7 @@
         "name": "SporTV"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=www.tlctv.com.tr&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/TLCtr.png",
         "fileHash": "sha256-d7f495798af6bf09995fba4363c149517a9bf083b19792fa77e0538dd081a4ca",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -470,7 +491,7 @@
         "name": "TLCtr"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=turkanime.to&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/TurkAnime.png",
         "fileHash": "sha256-4439e984de75d8e7f669f9cf81aa5dcf20dcc4cff57e3c98602c401961ee71eb",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
@@ -491,7 +512,7 @@
         "name": "TurkAnime"
     },
     {
-        "iconUrl": "https://www.google.com/s2/favicons?domain=tvdiziler.tv&sz=%size%",
+        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/TvDiziler.png",
         "fileHash": "sha256-c9054d76a22dcc218c5380a41f1d1b66e1121980abb3d03e802f17d6d9ae157c",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
