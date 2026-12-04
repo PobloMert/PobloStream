@@ -170,10 +170,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziMom.png",
-        "fileHash": "sha256-2a6f8566b5bf2e8fd4489b0879bfc072b9f2720610862ef59004a33166397011",
+        "fileHash": "sha256-4024bf063db198b792158092685044b3ef7636d0b141d28065aba50d7de7ef8a",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 88100,
+        "fileSize": 90425,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -183,9 +183,9 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 44,
+        "version": 45,
         "internalName": "DiziMom",
-        "description": "Binlerce yerli yabanc\u0131 dizi ar\u015fivi, t\u00fcm sezonlar, kesintisiz b\u00f6l\u00fcmler. Sadece dizi izle, Dizimom heryerde seninle!. Son de\u011fi\u015fiklik (29.11.2026): Cloudflare \u00e7\u0131k\u0131nca kullan\u0131lan g\u00f6r\u00fcnmez taray\u0131c\u0131 masa\u00fcst\u00fc kimli\u011fiyle geziniyor; TV, eklentilerin yaz\u0131ld\u0131\u011f\u0131 ve test edildi\u011fi sayfan\u0131n ayn\u0131s\u0131n\u0131 al\u0131yor (mobil\u2026",
+        "description": "Binlerce yerli yabanc\u0131 dizi ar\u015fivi, t\u00fcm sezonlar, kesintisiz b\u00f6l\u00fcmler. Sadece dizi izle, Dizimom heryerde seninle!. Son de\u011fi\u015fiklik (05.12.2026): dizidad.com yeni tasar\u0131ma ge\u00e7ince ana sayfa bo\u015f geliyordu; Son B\u00f6l\u00fcmler, Yerli/Yabanc\u0131 Diziler, TV Programlar\u0131 ve arama yeniden \u00e7al\u0131\u015f\u0131yor. Aramada b\u00f6l\u00fcmler\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziMom.cs3",
         "name": "DiziMom"
     },
@@ -360,7 +360,7 @@
         ],
         "version": 49,
         "internalName": "JetFilmizle",
-        "description": "Binlerce Film \u0130zleme Se\u00e7ene\u011fiyle En \u0130yi Film \u0130zleme Sitesi. Son de\u011fi\u015fiklik (29.11.2026): Cloudflare \u00e7\u0131k\u0131nca kullan\u0131lan g\u00f6r\u00fcnmez taray\u0131c\u0131 masa\u00fcst\u00fc kimli\u011fiyle geziniyor; TV, eklentilerin yaz\u0131ld\u0131\u011f\u0131 ve test edildi\u011fi sayfan\u0131n ayn\u0131s\u0131n\u0131 al\u0131yor (mobil\u2026",
+        "description": "Binlerce Film \u0130zleme Se\u00e7ene\u011fiyle En \u0130yi Film \u0130zleme Sitesi. Son de\u011fi\u015fiklik (05.12.2026): site jetfilmizle.eu adresine ta\u015f\u0131nd\u0131 (domains.json); eski kay\u0131tl\u0131 favoriler yeni adrese \u00e7evrilir.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/JetFilmizle.cs3",
         "name": "JetFilmizle"
     },
