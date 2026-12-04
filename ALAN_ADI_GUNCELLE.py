@@ -95,10 +95,23 @@ def hata_durumu(metin):
     return "OLU" if DNS_HATASI.search(metin) else "ERISILEMIYOR"
 
 
+def doh_cozuluyor(ad):
+    """Alan adı Cloudflare DNS-over-HTTPS ile çözülüyor mu? Türkiye'de engelli siteler yerel DNS'te
+    çözülmez ama gerçekte yaşar; eklentiler bu engeli EngelAsici ile aşar."""
+    try:
+        istek = urllib.request.Request(f"https://1.1.1.1/dns-query?type=A&name={ad}", headers={"Accept": "application/dns-json"})
+        with urllib.request.urlopen(istek, timeout=ZAMAN) as r:
+            return any(c.get("type") == 1 for c in json.loads(r.read()).get("Answer", []))
+    except Exception:
+        return False
+
+
 def denetle(adres):
     """{'durum': AYNI|DEGISTI|OLU|ERISILEMIYOR, 'yeni': ..., 'not': ...}"""
     sonuc = ac(adres)
     if isinstance(sonuc, str):
+        if DNS_HATASI.search(sonuc) and doh_cozuluyor(host(adres)):
+            return {"durum": "ERISILEMIYOR", "not": "alan adı yaşıyor; bu ağda DNS/erişim engeli var (eklenti EngelAsici ile açar)"}
         return {"durum": hata_durumu(sonuc), "not": sonuc[:120]}
     son, kod, govde, basliklar = sonuc
 
@@ -134,6 +147,8 @@ def adres_of(deger):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # Windows konsolu "→" yazamıyordu
     ap = argparse.ArgumentParser()
     ap.add_argument("site", nargs="?")
     ap.add_argument("--yaz", action="store_true", help="domains.json'u güncelle")

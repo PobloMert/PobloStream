@@ -3,6 +3,15 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-05
+
+**Düzeltme**
+- **DiziMom** v45: dizidad.com yeni tasarıma geçince ana sayfa boş geliyordu; Son Bölümler, Yerli/Yabancı Diziler, TV Programları ve arama yeniden çalışıyor. Aramada bölümler yerine diziler listeleniyor; detayda yıl ve oyuncular yeni sayfadan okunuyor.
+- **JetFilmizle**: site `jetfilmizle.eu` adresine taşındı (`domains.json`); eski kayıtlı favoriler yeni adrese çevrilir.
+
+**Bakım**
+- `ALAN_ADI_GUNCELLE.py`: Türkiye'den çalıştırınca erişim engelli siteleri (DNS çözülmüyor ama alan adı yaşıyor) artık "kapanmış" saymıyor; Windows konsolunda "→" yüzünden çökmesi düzeldi.
+
 ## 2026-11-29
 
 **Yeni**

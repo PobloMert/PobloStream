@@ -15,7 +15,12 @@
   "FullHDFilm": "https://hdfilm.us",
   "FullHDFilmizlesene": "https://www.fullhdfilmizlesene.now",
   "HDFilmCehennemi": "https://www.hdfilmcehennemi.nl",
-  "JetFilmizle": "https://jetfilmizle.app",
+  "JetFilmizle": {
+    "adres": "https://jetfilmizle.eu",
+    "eski": [
+      "https://jetfilmizle.app"
+    ]
+  },
   "KisaDiziler": "https://shortizle.com",
   "KisaDizilerMinidizi": "https://minidiziizle.com",
   "KisaDizilerDramadizim": "https://dramadizim.org",
