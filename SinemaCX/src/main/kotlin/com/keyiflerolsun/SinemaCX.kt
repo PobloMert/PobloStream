@@ -24,28 +24,41 @@ class SinemaCX : MainAPI() {
     override var sequentialMainPageScrollDelay = 250L // ? 0.25 saniye
 	*/
 
+    // ! 05.12.2026: dil, platform ve eksik türler eklendi; "erotik-filmler" artık Aile'ye yönlendiriyordu (kaldırıldı)
     override val mainPage = mainPageOf(
-        "${mainUrl}/page/"			                     to		"Son Eklenen Filmler",
-        "${mainUrl}/tur/aile-filmleri/page/"			 to		"Aile Filmleri",
-        "${mainUrl}/tur/aksiyon-filmleri/page/"		 to		"Aksiyon Filmleri",
-        "${mainUrl}/tur/animasyon-filmleri/page/"		 to		"Animasyon Filmleri",
-        "${mainUrl}/tur/belgesel/page/"				 to		"Belgesel Filmleri",
-        "${mainUrl}/tur/bilim-kurgu-filmleri/page/"	 to		"Bilim Kurgu Filmler",
-        "${mainUrl}/tur/biyografi/page/"				 to		"Biyografi Filmleri",
-        "${mainUrl}/tur/fantastik-filmler/page/"		 to		"Fantastik Filmler",
-        "${mainUrl}/tur/gizem-filmleri/page/"			 to		"Gizem Filmleri",
-        "${mainUrl}/tur/komedi-filmleri/page/"			 to		"Komedi Filmleri",
-        "${mainUrl}/tur/korku-filmleri/page/"			 to		"Korku Filmleri",
-        "${mainUrl}/tur/macera-filmleri/page/"			 to		"Macera Filmleri",
-        "${mainUrl}/tur/romantik-filmler/page/"		 to		"Romantik Filmler",
-        "${mainUrl}/tur/erotik-filmler/page/"			 to		"Erotik Film izle",
+        "${mainUrl}/page/"                         to "Son Eklenen Filmler",
+        "${mainUrl}/dil/turkce-dublaj/page/"       to "Türkçe Dublaj",
+        "${mainUrl}/dil/turkce-altyazi/page/"      to "Türkçe Altyazılı",
+        "${mainUrl}/kanal/netflix/page/"           to "Netflix",
+        "${mainUrl}/kanal/marvel/page/"            to "Marvel",
+        "${mainUrl}/kanal/hbo/page/"               to "HBO",
+        "${mainUrl}/kanal/amazon/page/"            to "Amazon",
+        "${mainUrl}/tur/aile-filmleri/page/"       to "Aile Filmleri",
+        "${mainUrl}/tur/aksiyon-filmleri/page/"    to "Aksiyon Filmleri",
+        "${mainUrl}/tur/animasyon-filmleri/page/"  to "Animasyon Filmleri",
+        "${mainUrl}/tur/belgesel/page/"            to "Belgesel Filmleri",
+        "${mainUrl}/tur/bilim-kurgu-filmleri/page/" to "Bilim Kurgu Filmler",
+        "${mainUrl}/tur/biyografi/page/"           to "Biyografi Filmleri",
+        "${mainUrl}/tur/dram-filmleri/page/"       to "Dram Filmleri",
+        "${mainUrl}/tur/fantastik-filmler/page/"   to "Fantastik Filmler",
+        "${mainUrl}/tur/gerilim-filmleri/page/"    to "Gerilim Filmleri",
+        "${mainUrl}/tur/gizem-filmleri/page/"      to "Gizem Filmleri",
+        "${mainUrl}/tur/komedi-filmleri/page/"     to "Komedi Filmleri",
+        "${mainUrl}/tur/korku-filmleri/page/"      to "Korku Filmleri",
+        "${mainUrl}/tur/macera-filmleri/page/"     to "Macera Filmleri",
+        "${mainUrl}/tur/muzikal-filmler/page/"     to "Müzikal Filmler",
+        "${mainUrl}/tur/romantik-filmler/page/"    to "Romantik Filmler",
+        "${mainUrl}/tur/savas-filmleri/page/"      to "Savaş Filmleri",
+        "${mainUrl}/tur/suc-filmleri/page/"        to "Suç Filmleri",
+        "${mainUrl}/tur/tarihi-filmler/page/"      to "Tarih Filmleri",
+        "${mainUrl}/tur/western-filmleri/page/"    to "Western Filmleri",
     )
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         val document = EngelAsici.http.get("${request.data}${page}").document
         val home     = document.kartlar()
 
-        return newHomePageResponse(request.name, home)
+        return newHomePageResponse(request.name, home, hasNext = home.isNotEmpty())
     }
 
     /** 2026-11 tasarımı: div.film_kutusu > a > span.title span.text (eski: div.frag-k) */
@@ -133,7 +146,8 @@ class SinemaCX : MainAPI() {
             val d = deger.trim()
             if (d.isEmpty()) return null
             if (d.startsWith("http") || d.startsWith("//")) return d
-            return runCatching { String(android.util.Base64.decode(d, android.util.Base64.DEFAULT), Charsets.UTF_8) }
+            // android.util.Base64 bilgisayardaki testte null döner: java.util yedeği
+            return runCatching { String((android.util.Base64.decode(d, android.util.Base64.DEFAULT) as ByteArray?) ?: java.util.Base64.getMimeDecoder().decode(d), Charsets.UTF_8) }
                 .getOrNull()?.takeIf { it.startsWith("http") }
         }
 

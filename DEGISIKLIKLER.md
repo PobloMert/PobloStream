@@ -5,11 +5,23 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 
 ## 2026-12-05
 
+**İyileştirme**
+- **JetFilmizle** v50: diziler de açılıyor (Yabancı/Yerli Diziler rafları, bölümler). Her filmde sitenin bütün kaynakları ayrı ayrı listeleniyor ("Dublaj · …" / "Altyazılı · …"): PlayerX, Videopark, StreamTape vb.; sitenin kendi oynatıcılarındaki Türkçe/İngilizce altyazılar da geliyor. Yeni raflar: Türkçe Dublaj, Türkçe Altyazılı, Öne Çıkanlar, Yerli, Netflix ve türler; türler artık doğru okunuyor, fragman eklendi.
+- **FullHDFilm** v40: filmdeki tüm oynatıcı seçenekleri (dublaj ve altyazılı ayrı) kaynak olarak geliyor. Yeni raflar: Son Eklenenler, Türkçe Dublaj, Kült Filmler, Müzikal, Spor, Tarih, Western.
+- **FullHDFilmizlesene** v33: site adresleri değişince boşalan raflar yeni adreslerle düzeldi (En Çok İzlenen kaldırıldı, site sildi); Türkçe Dublaj, Türkçe Altyazılı, Dual, 4K ve yeni türler eklendi. Film henüz yoksa fragman film diye oynatılmıyor.
+- **SinemaCX** v29: Türkçe Dublaj, Türkçe Altyazılı, Netflix, Marvel, HBO, Amazon rafları ve eksik türler eklendi.
+- **KultFilmler** v20: Diziler, Mini Diziler ve Western rafları eklendi. Site yeni tasarıma geçince dizilerin bölüm listesi ve türler boş geliyordu, düzeldi.
+- Tüm film eklentilerinde raflar sayfa sayfa kaydırılabiliyor.
+
 **Düzeltme**
+- **Dizilla** v48: "Yeni Eklenen Bölümler" rafındaki diziler bölümsüz açılıyordu (bölüm adresi dizi adresi sanılıyordu); artık dizi tüm bölümleriyle açılıyor.
+- **DiziKorea** v45: site yeni oynatıcıya (vixolity) geçince filmler/bölümler açılmıyordu; artık oynatılıyor, Türkçe/İngilizce/Almanca altyazılarla.
+- **DiziMom** v46: site yeni video sunucusuna (hlsmoly) geçince bölümler açılmıyordu; artık oynatılıyor.
 - **DiziMom** v45: dizidad.com yeni tasarıma geçince ana sayfa boş geliyordu; Son Bölümler, Yerli/Yabancı Diziler, TV Programları ve arama yeniden çalışıyor. Aramada bölümler yerine diziler listeleniyor; detayda yıl ve oyuncular yeni sayfadan okunuyor.
 - **JetFilmizle**: site `jetfilmizle.eu` adresine taşındı (`domains.json`); eski kayıtlı favoriler yeni adrese çevrilir.
 
 **Bakım**
+- Haftalık eklenti testi artık videonun açılıp açılmadığını da deniyor: raporda yeni "Kaynak" sütunu ve "Video kaynağı gelmeyenler" listesi var (eklentiyi çalışmıyor saydırmaz). Dizide bölüm listesi boş geliyorsa eklenti BOZUK sayılır.
 - `ALAN_ADI_GUNCELLE.py`: Türkiye'den çalıştırınca erişim engelli siteleri (DNS çözülmüyor ama alan adı yaşıyor) artık "kapanmış" saymıyor; Windows konsolunda "→" yüzünden çökmesi düzeldi.
 
 ## 2026-11-29

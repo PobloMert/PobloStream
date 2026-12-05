@@ -1,4 +1,4 @@
-version = 49
+version = 50
 
 cloudstream {
     authors     = listOf("keyiflerolsun", "Ahmet")
@@ -13,6 +13,6 @@ cloudstream {
      * 3: Beta only
     **/
     status  = 1 // will be 3 if unspecified
-    tvTypes = listOf("Movie")
+    tvTypes = listOf("Movie", "TvSeries")
     iconUrl = "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/JetFilmizle.png"
 }

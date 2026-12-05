@@ -23,40 +23,45 @@ class FullHDFilmizlesene : MainAPI() {
     override val hasQuickSearch       = false
     override val supportedTypes       = setOf(TvType.Movie)
 
+    // ! 05.12.2026: site kategori adreslerini kısalttı (eskiler yönlendiriyor); "En Çok İzlenen" 404 olmuştu
     override val mainPage = mainPageOf(
-        "${mainUrl}/en-cok-izlenen-filmler-izle-hd/"            to "En Çok izlenen Filmler",
-        "${mainUrl}/filmizle/imdb-puani-yuksek-filmler-izle-1/" to "IMDB Puanı Yüksek Filmler",
-        "${mainUrl}/filmizle/aile-filmleri-hdf-izle/"           to "Aile Filmleri",
-        "${mainUrl}/filmizle/aksiyon-filmleri-hdf-izle/"         to "Aksiyon Filmleri",
-        "${mainUrl}/filmizle/animasyon-filmleri-fhd-izle/"      to "Animasyon Filmleri",
-        "${mainUrl}/filmizle/belgesel-filmleri-izle/"           to "Belgeseller",
-        "${mainUrl}/filmizle/bilim-kurgu-filmleri-izle-2/"      to "Bilim Kurgu Filmleri",
-        "${mainUrl}/filmizle/bluray-filmler-izle/"              to "Blu Ray Filmler",
-        "${mainUrl}/filmizle/cizgi-filmler-fhd-izle/"           to "Çizgi Filmler",
-        "${mainUrl}/filmizle/dram-filmleri-hd-izle/"            to "Dram Filmleri",
-        "${mainUrl}/filmizle/fantastik-filmler-hd-izle/"        to "Fantastik Filmler",
-        "${mainUrl}/filmizle/gerilim-filmleri-fhd-izle/"        to "Gerilim Filmleri",
-        "${mainUrl}/filmizle/gizem-filmleri-hd-izle/"           to "Gizem Filmleri",
-        "${mainUrl}/filmizle/hint-filmleri-fhd-izle/"            to "Hint Filmleri",
-        "${mainUrl}/filmizle/komedi-filmleri-fhd-izle/"         to "Komedi Filmleri",
-        "${mainUrl}/filmizle/korku-filmleri-izle-3/"            to "Korku Filmleri",
-        "${mainUrl}/filmizle/macera-filmleri-fhd-izle/"         to "Macera Filmleri",
-        "${mainUrl}/filmizle/muzikal-filmler-izle/"             to "Müzikal Filmler",
-        "${mainUrl}/filmizle/polisiye-filmleri-izle/"           to "Polisiye Filmleri",
-        "${mainUrl}/filmizle/psikolojik-filmler-izle/"          to "Psikolojik Filmler",
-        "${mainUrl}/filmizle/romantik-filmler-fhd-izle/"        to "Romantik Filmler",
-        "${mainUrl}/filmizle/savas-filmleri-fhd-izle/"          to "Savaş Filmleri",
-        "${mainUrl}/filmizle/suc-filmleri-izle/"                to "Suç Filmleri",
-        "${mainUrl}/filmizle/tarih-filmleri-fhd-izle/"          to "Tarih Filmleri",
-        "${mainUrl}/filmizle/western-filmler-hd-izle-3/"        to "Western Filmler",
-        "${mainUrl}/filmizle/yerli-filmler-hd-izle/"            to "Yerli Filmler",
+        "${mainUrl}/populer-filmler/"                     to "Popüler Filmler",
+        "${mainUrl}/filmizle/turkce-dublaj-filmler-1/"    to "Türkçe Dublaj",
+        "${mainUrl}/filmizle/turkce-altyazili-filmler-1/" to "Türkçe Altyazılı",
+        "${mainUrl}/filmizle/imdb-puani-yuksek-filmler/"  to "IMDB Puanı Yüksek Filmler",
+        "${mainUrl}/filmizle/4k-filmler/"                 to "4K Filmler",
+        "${mainUrl}/filmizle/dual-filmler-1/"             to "Dual (Dublaj + Altyazı)",
+        "${mainUrl}/filmizle/yerli-filmler/"              to "Yerli Filmler",
+        "${mainUrl}/filmizle/aile-filmleri/"              to "Aile Filmleri",
+        "${mainUrl}/filmizle/aksiyon-filmleri/"           to "Aksiyon Filmleri",
+        "${mainUrl}/filmizle/animasyon-filmleri-izle/"    to "Animasyon Filmleri",
+        "${mainUrl}/filmizle/belgesel-filmleri/"          to "Belgeseller",
+        "${mainUrl}/filmizle/bilim-kurgu-filmleri/"       to "Bilim Kurgu Filmleri",
+        "${mainUrl}/filmizle/bluray-filmler/"             to "Blu Ray Filmler",
+        "${mainUrl}/filmizle/cizgi-filmler/"              to "Çizgi Filmler",
+        "${mainUrl}/filmizle/dram-filmler-izle/"          to "Dram Filmleri",
+        "${mainUrl}/filmizle/fantastik-filmler/"          to "Fantastik Filmler",
+        "${mainUrl}/filmizle/gerilim-filmleri/"           to "Gerilim Filmleri",
+        "${mainUrl}/filmizle/gizem-filmleri/"             to "Gizem Filmleri",
+        "${mainUrl}/filmizle/hint-filmleri/"              to "Hint Filmleri",
+        "${mainUrl}/filmizle/komedi-filmleri/"            to "Komedi Filmleri",
+        "${mainUrl}/filmizle/korku-filmleri/"             to "Korku Filmleri",
+        "${mainUrl}/filmizle/macera-filmleri-izle-1/"     to "Macera Filmleri",
+        "${mainUrl}/filmizle/muzikal-filmler/"            to "Müzikal Filmler",
+        "${mainUrl}/filmizle/polisiye-filmleri/"          to "Polisiye Filmleri",
+        "${mainUrl}/filmizle/psikolojik-filmler/"         to "Psikolojik Filmler",
+        "${mainUrl}/filmizle/romantik-filmler/"           to "Romantik Filmler",
+        "${mainUrl}/filmizle/savas-filmleri/"             to "Savaş Filmleri",
+        "${mainUrl}/filmizle/suc-filmleri/"               to "Suç Filmleri",
+        "${mainUrl}/filmizle/tarih-filmleri/"             to "Tarih Filmleri",
+        "${mainUrl}/filmizle/western-filmler/"            to "Western Filmler",
     )
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         val document = EngelAsici.http.get("${request.data}${page}").document
         val home     = document.select("li.film").mapNotNull { it.toSearchResult() }
 
-        return newHomePageResponse(request.name, home)
+        return newHomePageResponse(request.name, home, hasNext = home.isNotEmpty())
     }
 
     private fun Element.toSearchResult(): SearchResponse? {
@@ -112,7 +117,9 @@ class FullHDFilmizlesene : MainAPI() {
     }
 
     private fun atob(s: String): String {
-        return String(Base64.decode(s, Base64.DEFAULT))
+        // android.util.Base64 bilgisayardaki testte null döner: java.util yedeği
+        val bayt = (Base64.decode(s, Base64.DEFAULT) as ByteArray?) ?: java.util.Base64.getMimeDecoder().decode(s)
+        return String(bayt)
     }
 
     private fun rtt(s: String): String {
@@ -181,6 +188,8 @@ class FullHDFilmizlesene : MainAPI() {
         for (videoMap in videoLinks) {
             for ((key, value) in videoMap) {
                 val videoUrl = fixUrlNull(value) ?: continue
+                // Film henüz yoksa site oynatıcıya fragmanı (YouTube) koyuyor; film diye oynatma
+                if (videoUrl.contains("youtube.com") || videoUrl.contains("youtu.be")) continue
                 if (videoUrl.contains("turbo.imgz.me")) {
                     loadExtractor("${key}||${videoUrl}", "${mainUrl}/", subtitleCallback, callback)
                 } else {

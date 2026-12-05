@@ -25,8 +25,11 @@ class FullHDFilm : MainAPI() {
     override val supportedTypes       = setOf(TvType.Movie)
 
     override val mainPage = mainPageOf(
+        "${mainUrl}/film-arsivi"                          to "Son Eklenenler",
+        "${mainUrl}/tur/turkce-dublaj-film-izle"          to "Türkçe Dublaj",
         "${mainUrl}/tur/turkce-altyazili-film-izle"       to "Altyazılı Filmler",
         "${mainUrl}/tur/netflix-filmleri-izle"		       to "Netflix",
+        "${mainUrl}/tur/kult-film-izle"                   to "Kült Filmler",
         "${mainUrl}/category/aile-filmleri-izle"	       to "Aile",
         "${mainUrl}/category/aksiyon-filmleri-izle"       to "Aksiyon",
         "${mainUrl}/category/animasyon-filmleri-izle"	   to "Animasyon",
@@ -40,9 +43,13 @@ class FullHDFilm : MainAPI() {
         "${mainUrl}/category/komedi-filmleri-izle"		   to "Komedi",
         "${mainUrl}/category/korku-filmleri-izle"		   to "Korku",
         "${mainUrl}/category/macera-filmleri-izle"		   to "Macera",
+        "${mainUrl}/category/muzikal-filmleri-izle"       to "Müzikal",
         "${mainUrl}/category/romantik-filmler-izle"	   to "Romantik",
         "${mainUrl}/category/savas-filmleri-izle"		   to "Savaş",
+        "${mainUrl}/category/spor-filmleri-izle"          to "Spor",
         "${mainUrl}/category/suc-filmleri-izle"		   to "Suç",
+        "${mainUrl}/category/tarih-filmleri-izle"         to "Tarih",
+        "${mainUrl}/category/western-filmleri-izle"       to "Western",
         "${mainUrl}/tur/yerli-film-izle"			       to "Yerli Film"
     )
 
@@ -57,7 +64,7 @@ class FullHDFilm : MainAPI() {
         val document = EngelAsici.http.get(urlpage, headers=headers).document
         val home     = document.select("div.movie-poster").mapNotNull { it.toMainPageResult() }
 
-        return newHomePageResponse(request.name, home)
+        return newHomePageResponse(request.name, home, hasNext = home.isNotEmpty())
     }
 
     private fun Element.toMainPageResult(): SearchResponse? {
@@ -96,6 +103,18 @@ class FullHDFilm : MainAPI() {
             this.tags = tags
             addActors(actors)
         }
+    }
+
+    /** Sayfadaki base64 oynatıcı bloğu: (iframe adresi, başlık yorumu "KULTPlayer, Türkçe Dublaj, 1080p, tr") */
+    private fun oynatici(sourceCode: String): Pair<String, String>? {
+        val kod = Regex("""<script[^>]*>(PCEtLWJhc2xpazp[^<]*)</script>""").find(sourceCode)?.groupValues?.get(1) ?: return null
+        return runCatching {
+            // android.util.Base64 bilgisayardaki testte boş döner: o durumda Java'nınki
+            val bayt   = (Base64.decode(kod, Base64.DEFAULT) as ByteArray?) ?: java.util.Base64.getMimeDecoder().decode(kod)
+            val html   = String(bayt, Charsets.UTF_8)
+            val iframe = fixUrlNull(Jsoup.parse(html).selectFirst("iframe")?.attr("src")) ?: return null
+            iframe to (Regex("""<!--baslik:([^>]*)-->""").find(html)?.groupValues?.get(1)?.trim() ?: "")
+        }.getOrNull()
     }
 
     private fun getIframe(sourceCode: String): String {
@@ -194,11 +213,45 @@ class FullHDFilm : MainAPI() {
             }
         }
 
-        if (iframeSrc.isNotEmpty()) {
-            loadExtractor(iframeSrc, mainUrl, subtitleCallback, callback) // iframe'e yönlendir
-            return true
+        // Film birden çok "part" sayfasında: dil sekmeleri (Türkçe Altyazı / Türkçe Dublaj) ve oynatıcı
+        // düğmeleri "?page=N" bağlantıları. Önceden yalnızca ilk sayfa (çoğunlukla altyazılı) açılıyordu.
+        val sayfaAdresi = data.substringBefore("?")
+        val partlar     = linkedMapOf("1" to sourceCode)
+        val bekleyen    = ArrayDeque<String>()
+        fun partlariTopla(html: String) {
+            Jsoup.parse(html).select("#action-parts a[href*=page=]").forEach {
+                val no = Regex("""page=(\d+)""").find(it.attr("href"))?.groupValues?.get(1) ?: return@forEach
+                if (no !in partlar && no !in bekleyen) bekleyen.add(no)
+            }
+        }
+        partlariTopla(sourceCode)
+        while (bekleyen.isNotEmpty() && partlar.size < 8) {
+            val no = bekleyen.removeFirst()
+            val html = runCatching { EngelAsici.http.get("$sayfaAdresi?page=$no", headers = headers).text }.getOrNull() ?: continue
+            partlar[no] = html
+            partlariTopla(html)
         }
 
-        return false
+        var bulundu = false
+        val gorulen = mutableSetOf<String>()
+        for ((_, html) in partlar) {
+            val (iframe, baslik) = oynatici(html) ?: continue
+            if (!gorulen.add(iframe)) continue
+            val parcalar = baslik.split(",").map { it.trim() }
+            val dil      = when {
+                parcalar.any { it.contains("Dublaj", true) }  -> "Dublaj"
+                parcalar.any { it.contains("Altyaz", true) }  -> "Altyazılı"
+                else -> ""
+            }
+            val etiket   = listOf(dil, parcalar.firstOrNull().orEmpty()).filter { it.isNotBlank() }.joinToString(" · ")
+            Log.d("FHDF", "$etiket » $iframe")
+            if (etiketliExtractor(iframe, mainUrl, etiket, subtitleCallback, callback)) bulundu = true
+        }
+
+        if (!bulundu && iframeSrc.isNotEmpty()) {
+            return loadExtractor(iframeSrc, mainUrl, subtitleCallback, callback) // eski yol
+        }
+
+        return bulundu
     }
 }

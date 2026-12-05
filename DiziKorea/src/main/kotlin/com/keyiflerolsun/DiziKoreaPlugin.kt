@@ -13,5 +13,6 @@ class DiziKoreaPlugin: Plugin() {
         registerMainAPI(DiziKorea())
         registerExtractorAPI(VideoSeyred())
 		registerExtractorAPI(PlayerKorea())
+        registerExtractorAPI(Vixolity())
     }
 }

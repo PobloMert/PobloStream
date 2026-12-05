@@ -33,7 +33,10 @@ class KultFilmler : MainAPI() {
 
 
 
+    // ! 05.12.2026: Diziler / Mini Diziler / Western rafları eklendi (site bunları sunuyor, eklentide yoktu)
     override val mainPage = mainPageOf(
+        "${mainUrl}/dizi-arsivi"                            to "Diziler",
+        "${mainUrl}/dizi-kategori/mini-dizi-izle"           to "Mini Diziler",
         "${mainUrl}/category/aile-filmleri-izle"		    to "Aile",
         "${mainUrl}/category/aksiyon-filmleri-izle"	        to "Aksiyon",
         "${mainUrl}/category/animasyon-filmleri-izle"	    to "Animasyon",
@@ -57,6 +60,7 @@ class KultFilmler : MainAPI() {
         "${mainUrl}/category/spor-filmleri-izle"		    to "Spor",
         "${mainUrl}/category/suc-filmleri-izle"		        to "Suç",
         "${mainUrl}/category/tarih-filmleri-izle"		    to "Tarih",
+        "${mainUrl}/category/western-filmleri-izle"         to "Western",
         "${mainUrl}/category/yerli-filmleri-izle"		    to "Yerli"
     )
 
@@ -104,7 +108,8 @@ class KultFilmler : MainAPI() {
         val poster          = fixUrlNull(document.selectFirst("[property='og:image']")?.attr("content"))
         val description     = document.selectFirst("div.description")?.text()?.trim()
             ?: document.selectFirst("meta[name=description]")?.attr("content")?.trim()
-        var tags            = document.select("ul.post-categories a").map { it.text() }
+        // Yeni tasarım (05.12.2026): film div.genres a, dizi div.iv.gn a
+        var tags            = document.select("div.genres a, div.iv.gn a, ul.post-categories a").map { it.text().trim() }.filter { it.isNotEmpty() }.distinct()
         val year            = Regex("""(\d+)""").find(document.selectFirst("li.release")?.text()?.trim() ?: "")?.groupValues?.get(1)?.toIntOrNull()
             ?: document.selectFirst("a[href*=/yapim/]")?.text()?.trim()?.toIntOrNull()
         val duration        = Regex("""(\d+)""").find(document.selectFirst("li.time")?.text()?.trim() ?: "")?.groupValues?.get(1)?.toIntOrNull()
@@ -113,9 +118,21 @@ class KultFilmler : MainAPI() {
         }
 
         if (url.contains("/dizi/")) {
-            tags  = document.select("div.category a").map { it.text() }
+            if (tags.isEmpty()) tags = document.select("div.category a").map { it.text() }
 
-            val episodes = document.select("div.episode-box").mapNotNull {
+            // Yeni tasarım (05.12.2026): div.eps[data-season] > a.ep > h4 "1. Sezon 1. Bölüm"
+            val yeniBolumler = document.select("div.eps a.ep[href]").mapNotNull {
+                val epHref = fixUrlNull(it.attr("href")) ?: return@mapNotNull null
+                val adres  = Regex("""-(\d+)-sezon-(\d+)-bolum""").find(epHref)
+                val epName = it.selectFirst("h4")?.text()?.trim()
+                newEpisode(epHref) {
+                    this.name    = epName
+                    this.season  = it.parent()?.attr("data-season")?.toIntOrNull() ?: adres?.groupValues?.get(1)?.toIntOrNull()
+                    this.episode = adres?.groupValues?.get(2)?.toIntOrNull()
+                }
+            }
+
+            val episodes = yeniBolumler.ifEmpty { document.select("div.episode-box").mapNotNull {
                 val epHref    = fixUrlNull(it.selectFirst("div.name a")?.attr("href")) ?: return@mapNotNull null
                 val ssnDetail = it.selectFirst("span.episodetitle")?.ownText()?.trim() ?: return@mapNotNull null
                 val epDetail  = it.selectFirst("span.episodetitle b")?.ownText()?.trim() ?: return@mapNotNull null
@@ -128,7 +145,7 @@ class KultFilmler : MainAPI() {
                     this.season  = epSeason
                     this.episode = epEpisode
                 }
-            }
+            } }
 
             return newTvSeriesLoadResponse(title, url, TvType.TvSeries, episodes) {
                 this.posterUrl       = poster

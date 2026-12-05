@@ -111,12 +111,18 @@ class Dizilla : MainAPI() {
         val posterUrl = selectFirst("img")?.let { fixUrlNull(it.attr("src") ?: it.attr("data-src")) }
 
         // href format: /love-in-disguise-1-sezon-12-bolum -> dizi slug: /love-in-disguise
-        val diziSlug = href.substringBeforeLast("-${sezonBolum.replace("x", "-sezon-").replace("x", "-bolum")}")
-            .takeIf { it.startsWith("/") } ?: href
+        // ! 05.12.2026: eski hesap bölüm adresini aynen bırakıyordu → dizi sayfası bölümsüz açılıyordu
+        val diziSlug = href
 
         return newTvSeriesSearchResponse(title, diziSlug, TvType.TvSeries) {
             this.posterUrl = posterUrl
         }
+    }
+
+    /** https://dizilla.la/dizi-adi-1-sezon-12-bolum → https://dizilla.la/dizi/dizi-adi (tahmin; load() bölüm sayfasından doğrular) */
+    private fun bolumdenDizi(adres: String): String {
+        val temiz = adres.trimEnd('/').replace(Regex("""-\d+-sezon-\d+-bolum$"""), "")
+        return fixUrl("/dizi/" + temiz.substringAfterLast("/"))
     }
 
     private fun Element.diziSonuc(): SearchResponse? {
@@ -141,6 +147,14 @@ class Dizilla : MainAPI() {
 
     // --- Dizi detay (load) ---
     override suspend fun load(url: String): LoadResponse? {
+        // Eski sürümden kalan favoriler bölüm adresini tutuyor olabilir: dizi sayfasına çevir
+        if (Regex("""-\d+-sezon-\d+-bolum/?$""").containsMatchIn(url)) {
+            // Dizi adresi her zaman bölüm adından türemiyor (ör. /dizi/alice-2026-41): bölüm sayfasındaki dizi bağlantısını kullan
+            val dizi = runCatching {
+                EngelAsici.http.get(url, interceptor = interceptor).document.selectFirst("a[href^=/dizi/], a[href*=/dizi/]")?.attr("href")
+            }.getOrNull()?.let { fixUrlNull(it) }
+            return load(dizi ?: bolumdenDizi(url))
+        }
         val html = EngelAsici.http.get(url, interceptor = interceptor).text
         val document = Jsoup.parse(html)
 

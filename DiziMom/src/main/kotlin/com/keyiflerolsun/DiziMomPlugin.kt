@@ -16,5 +16,6 @@ class DiziMomPlugin: Plugin() {
         registerExtractorAPI(VideoSeyred())
         registerExtractorAPI(PeaceMakerst())
         registerExtractorAPI(HDStreamAble())
+        registerExtractorAPI(Hlsmoly())
     }
 }

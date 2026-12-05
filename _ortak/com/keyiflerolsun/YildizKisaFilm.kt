@@ -65,3 +65,8 @@ class Vidpapi : YildizKisaFilm() {
     override val name    = "Vidpapi"
     override val mainUrl = "https://vidpapi.xyz"
 }
+// dizidad.com (DiziMom) oynatıcısı, 05.12.2026: aynı FirePlayer API'si
+class Hlsmoly : YildizKisaFilm() {
+    override val name    = "Hlsmoly"
+    override val mainUrl = "https://hlsmoly.com"
+}

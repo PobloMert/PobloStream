@@ -42,7 +42,7 @@ def main():
     ap.add_argument("--sonuclar", help="test sonuçlarının bulunduğu kopya klasör (varsayılan: bu depo)")
     a = ap.parse_args()
 
-    satirlar, degisen, arama_sorun, kanal_sorun = [], [], [], []
+    satirlar, degisen, arama_sorun, kanal_sorun, kaynak_sorun = [], [], [], [], []
     for s in sonuclar(a.sonuclar):
         ad, durum = s.get("eklenti"), s.get("durum")
         g = KOK / ad / "build.gradle.kts"
@@ -60,13 +60,17 @@ def main():
             degisen.append((ad, eski, yeni))
         ayrinti = s.get("hata") or f"{s.get('liste', '?')} içerik ({s.get('bolum', '')}), detay: {s.get('detay', '')}"
         arama = s.get("arama", "-")
-        satirlar.append((ad, durum, s.get("adres", ""), str(ayrinti).replace("|", "/")[:160], str(arama).replace("|", "/")))
+        kaynak = s.get("kaynak", "-")
+        satirlar.append((ad, durum, s.get("adres", ""), str(ayrinti).replace("|", "/")[:160], str(arama).replace("|", "/"),
+                         str(kaynak).replace("|", "/")))
+        if durum == "CALISIYOR" and str(kaynak).startswith(("YOK", "HATA")):
+            kaynak_sorun.append((ad, s.get("ilk", ""), kaynak))
         for kanal, sonuc in (s.get("kanallar") or {}).items():
             if sonuc != "OK":
                 kanal_sorun.append((ad, kanal, sonuc))
         if str(arama).startswith(("BOS", "HATA")):
             arama_sorun.append((ad, s.get("arama_sorgu", ""), arama))
-        print(f"{ad:20} {durum:14} arama={arama:12} {ayrinti}")
+        print(f"{ad:20} {durum:14} arama={arama:12} kaynak={kaynak:28} {ayrinti}")
 
     if a.rapor:
         r = []
@@ -87,9 +91,15 @@ def main():
             r += ["## Araması sonuç vermeyenler", "", "| Eklenti | Sorgu | Sonuç |", "|---|---|---|"]
             r += [f"| {ad} | `{q}` | {a} |" for ad, q, a in arama_sorun]
             r += ["", "Arama bozuk olsa da eklenti \"çalışmıyor\" sayılmaz; seçicileri elle kontrol edin.", ""]
-        r += ["## Test sonuçları", "", "| Eklenti | Durum | Arama | Adres | Ayrıntı |", "|---|---|---|---|---|"]
-        r += [f"| {ad} | {d} | {ar} | `{adr}` | {ay} |" for ad, d, adr, ay, ar in satirlar]
-        r += ["", "Test her eklentide ana sayfadan liste çeker ve ilk içeriğin detay sayfasını açar. "
+        if kaynak_sorun:
+            r += ["## Video kaynağı gelmeyenler", "", "| Eklenti | İçerik | Sonuç |", "|---|---|---|"]
+            r += [f"| {ad} | {i} | {str(k).replace('|', '/')} |" for ad, i, k in kaynak_sorun]
+            r += ["", "Sayfa açılıyor ama oynatıcı kaynağı gelmiyor; site oynatıcısını değiştirmiş olabilir. "
+                  "Bazı video sunucuları bilgisayardan/yurt dışından cevap vermediği için eklenti \"çalışmıyor\" sayılmaz; TV'de deneyin.", ""]
+        r += ["## Test sonuçları", "", "| Eklenti | Durum | Arama | Kaynak | Adres | Ayrıntı |", "|---|---|---|---|---|---|"]
+        r += [f"| {ad} | {d} | {ar} | {kn} | `{adr}` | {ay} |" for ad, d, adr, ay, ar, kn in satirlar]
+        r += ["", "Test her eklentide ana sayfadan liste çeker, ilk içeriğin detay sayfasını açar (dizide bölüm listesi boşsa BOZUK) "
+              "ve film/bölümün video kaynaklarını dener (Kaynak sütunu). "
               "DOGRULANAMADI: site Cloudflare doğrulaması istiyor, tarayıcısız test edilemedi (bozuk sayılmaz)."]
         pathlib.Path(a.rapor).write_text("\n".join(r) + "\n", encoding="utf-8")
 
@@ -97,6 +107,8 @@ def main():
     if cikti:
         with open(cikti, "a", encoding="utf-8") as f:
             f.write(f"degisti={1 if degisen else 0}\n")
+    for ad, i, k in kaynak_sorun:
+        print(f"  kaynak gelmeyen: {ad} / {i}: {k}")
     for ad, k, sn in kanal_sorun:
         print(f"  açılmayan kanal: {ad} / {k}: {sn}")
     print(f"\n{len(satirlar)} eklenti, durumu değişen: {len(degisen)}")

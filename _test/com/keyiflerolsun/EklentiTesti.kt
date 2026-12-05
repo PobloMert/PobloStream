@@ -1,7 +1,13 @@
 package com.keyiflerolsun
 
+import com.lagradost.cloudstream3.AnimeLoadResponse
 import com.lagradost.cloudstream3.LiveStreamLoadResponse
+import com.lagradost.cloudstream3.LoadResponse
 import com.lagradost.cloudstream3.MainAPI
+import com.lagradost.cloudstream3.MovieLoadResponse
+import com.lagradost.cloudstream3.TvSeriesLoadResponse
+import com.lagradost.cloudstream3.utils.ExtractorApi
+import com.lagradost.cloudstream3.utils.extractorApis
 import com.lagradost.cloudstream3.MainPageRequest
 import com.lagradost.cloudstream3.SearchResponse
 import kotlinx.coroutines.runBlocking
@@ -32,7 +38,7 @@ class EklentiTesti {
         var hata: String? = null
         try {
             runBlocking {
-                withTimeout(150_000) {
+                withTimeout(300_000) {
                     var ilk: SearchResponse? = null
                     var bolum = ""
                     var tumListe: List<SearchResponse> = emptyList()
@@ -48,6 +54,11 @@ class EklentiTesti {
                     kayit.put("bolum", bolum).put("ilk", icerik.name).put("ilk_url", icerik.url)
                     val detay = api.load(icerik.url) ?: error("detay sayfası açılmadı: ${icerik.url}")
                     kayit.put("detay", detay.name)
+                    // Dizi bölümsüz geliyorsa sayfa tasarımı değişmiş demektir: kesin bozukluk
+                    if (detay is TvSeriesLoadResponse) {
+                        kayit.put("bolum_sayisi", detay.episodes.size)
+                        if (detay.episodes.isEmpty()) error("dizide bölüm yok: ${detay.name} (bölüm listesi seçicisi bozulmuş olabilir)")
+                    }
                     // Arama: ilk içeriğin adının ilk kelimeleriyle ara (ayrı alan; eklentiyi "bozuk" saydırmaz,
                     // raporda "arama" sütununda görünür)
                     // Bölüm işaretlerini (S1B7, 3x4, "2. Sezon", "Bölüm") at; ilk anlamlı kelime (en az 4 harf)
@@ -63,7 +74,13 @@ class EklentiTesti {
                             { e -> "HATA: ${e.javaClass.simpleName}: ${e.message}".take(150) }
                         ))
                     }
-                    // Canlı yayında bağlantı da denenir (film/dizide video sunucuları ayrı eklentilerde, atlanır)
+                    // Film/dizi: oynatılabilir kaynak geliyor mu? Ayrı alan ("kaynak"); eklentiyi BOZUK saydırmaz,
+                    // çünkü bazı video sunucuları (Vidmoly, OK.ru...) bilgisayardan/yurt dışından cevap vermiyor.
+                    if (detay !is LiveStreamLoadResponse) {
+                        eklentiCozuculeriniKaydet(api)
+                        kayit.put("kaynak", kaynakDene(api, detay, tumListe))
+                    }
+                    // Canlı yayında bağlantı da denenir
                     if (detay is LiveStreamLoadResponse) {
                         var sayi = 0
                         api.loadLinks(detay.dataUrl, false, {}) { sayi++ }
@@ -102,6 +119,78 @@ class EklentiTesti {
         cikti?.apply { parentFile?.mkdirs(); writeText(kayit.toString(2)) }
         println(kayit.toString(2))
         assertTrue(hata ?: "", durum != "BOZUK")
+    }
+
+    /** İzlenecek veri: film → dataUrl, dizi → ilk bölüm. */
+    private fun oynatmaVerisi(d: LoadResponse): String? = when (d) {
+        is MovieLoadResponse    -> d.dataUrl
+        is TvSeriesLoadResponse -> d.episodes.firstOrNull()?.data
+        is AnimeLoadResponse    -> d.episodes.values.firstOrNull()?.firstOrNull()?.data
+        else                    -> null
+    }
+
+    /** İlk içerikte kaynak yoksa listedeki ikinci içerik de denenir (tek filmin kaynağı kalkmış olabilir). */
+    private suspend fun kaynakDene(api: MainAPI, detay: LoadResponse, liste: List<SearchResponse>): String {
+        var son = "YOK"
+        val adaylar = listOf<suspend () -> LoadResponse?>({ detay }, { liste.getOrNull(1)?.let { api.load(it.url) } })
+        for (al in adaylar) {
+            val sonuc = runCatching {
+                withTimeout(60_000) {
+                    val veri = oynatmaVerisi(al() ?: return@withTimeout "YOK") ?: return@withTimeout "YOK"
+                    var link = 0; var altyazi = 0
+                    api.loadLinks(veri, false, { altyazi++ }) { link++ }
+                    if (link > 0) "OK ($link kaynak, $altyazi altyazı)" else "YOK"
+                }
+            }.getOrElse { e -> "HATA: ${e.javaClass.simpleName}: ${e.message}".take(150) }
+            if (sonuc.startsWith("OK")) return sonuc
+            son = sonuc
+        }
+        return son
+    }
+
+    /**
+     * Uygulamada Plugin.load() eklentinin kendi çözücülerini (registerExtractorAPI) kaydeder; testte bu çalışmaz.
+     * Derlenmiş com.keyiflerolsun sınıfları arasındaki ExtractorApi'ler bulunup listenin başına eklenir.
+     */
+    private fun eklentiCozuculeriniKaydet(api: MainAPI) {
+        val yukleyici = javaClass.classLoader
+        val ekli = extractorApis.map { it.javaClass.name }.toMutableSet()
+        // Sınıflar klasörde (kotlin-classes) ya da jar'da (classes.jar) olabilir
+        val adlar = mutableSetOf<String>()
+        fun jarOku(jar: java.util.jar.JarFile) = jar.use { j ->
+            j.entries().toList().map { it.name }
+                .filter { it.startsWith("com/keyiflerolsun/") && it.count { c -> c == '/' } == 2 }
+                .map { it.substringAfterLast('/') }
+        }
+        // Eklenti sınıfının bulunduğu jar/klasör (jar'da klasör kaydı olmayabilir)
+        runCatching { File(api.javaClass.protectionDomain.codeSource.location.toURI()) }.getOrNull()?.let { yer ->
+            runCatching {
+                if (yer.isFile) jarOku(java.util.jar.JarFile(yer))
+                else File(yer, "com/keyiflerolsun").listFiles()?.map { it.name }.orEmpty()
+            }.getOrDefault(emptyList()).filter { it.endsWith(".class") && '$' !in it }
+                .mapTo(adlar) { "com.keyiflerolsun." + it.removeSuffix(".class") }
+        }
+        for (kok in yukleyici.getResources("com/keyiflerolsun").toList()) {
+            runCatching {
+                when (kok.protocol) {
+                    "file" -> File(kok.toURI()).listFiles()?.map { it.name }.orEmpty()
+                    "jar"  -> jarOku(java.util.jar.JarFile(File(java.net.URI(kok.path.substringBefore("!/")))))  // önbellekteki JarFile kapatılmasın
+                    else   -> emptyList()
+                }
+            }.getOrDefault(emptyList())
+                .filter { it.endsWith(".class") && '$' !in it }
+                .mapTo(adlar) { "com.keyiflerolsun." + it.removeSuffix(".class") }
+        }
+        for (ad in adlar) {
+                if (ad in ekli) continue
+                runCatching {
+                    val c = Class.forName(ad, false, yukleyici)
+                    if (ExtractorApi::class.java.isAssignableFrom(c) && !java.lang.reflect.Modifier.isAbstract(c.modifiers)) {
+                        extractorApis.add(0, c.getDeclaredConstructor().newInstance() as ExtractorApi)
+                        ekli += ad
+                    }
+                }
+        }
     }
 
     /** Site tarayıcı olmayan istemciye Cloudflare doğrulaması mı gösteriyor? (CloudflareKiller bilgisayarda çalışmaz) */
