@@ -10,9 +10,11 @@
   "DiziMom": "https://www.dizidad.com",
   "DiziPal": "https://dizipal1.rest",
   "DiziPalOrijinal": {
-    "adres": "https://dizipal1601.com",
+    "adres": "https://dizipal1603.com",
     "eski": [
-      "https://dizipal1599.com"
+      "https://dizipal1599.com",
+      "https://dizipal1601.com",
+      "https://dizipal1602.com"
     ]
   },
   "DiziYou": "https://www.diziyou.love",
