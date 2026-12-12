@@ -31,7 +31,8 @@ import java.util.concurrent.TimeUnit
  * (EngelAsici istemcisine takılı) eski adrese giden isteği güncel adrese çevirir. Eski adres
  * listesi = domains.json'daki "eski" + koddaki varsayılan + bu cihazda daha önce görülen adresler.
  *
- * Sıra: kullanıcının ayarlardan yazdığı adres → indirilen liste → listenin cihazdaki kopyası → koddaki varsayılan.
+ * Sıra: kullanıcının ayarlardan yazdığı adres → cihazın yönlendirmeden bulduğu yeni adres
+ * ([yonlendirmeDenetle]) → indirilen liste → listenin cihazdaki kopyası → koddaki varsayılan.
  * Ayar ekranı: Plugin.load() içinde  openSettings = { AlanAdi.ayarEkrani(it, "KlasorAdi") }
  * Liste alınamazsa eklenti her zamanki gibi koddaki adresle çalışır.
  *
@@ -133,7 +134,93 @@ object AlanAdi {
         val adres = guncel(ad)
         if (adres != varsayilan.trimEnd('/')) Log.d(ETIKET, "$ad: $varsayilan → $adres")
         haritayiKur()
+        yonlendirmeDenetle(ad)
         return adres
+    }
+
+    // ------------------------------------------------ site taşınınca yeni adresi kendi bulma
+
+    private val denetlenen = ConcurrentHashMap.newKeySet<String>()
+    private const val DENETIM_ARALIGI_MS = 6 * 60 * 60_000L
+    private const val UA =
+        "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36"
+
+    /**
+     * Site adres değiştirince eski adres çoğu zaman yenisine yönlendirir (dizipal1602 → dizipal1603).
+     * domains.json güncellenene kadar beklememek için eklenti açılışta (6 saatte bir, arka planda)
+     * kendi adresini açar; yönlendirme aynı adlı bir siteye varıyorsa o adresi kullanır ve hatırlar.
+     * Bu oturumda da geçerlidir: eski adrese giden istekler [Yonlendirici] ile yeni adrese çevrilir.
+     * Yalnızca cihazda çalışır (bilgisayardaki testte tercih deposu yok).
+     */
+    private fun yonlendirmeDenetle(ad: String) {
+        val t = tercihler ?: return
+        if (!denetlenen.add(ad)) return
+        if (runCatching { t.getString("kullanici:$ad", null) }.getOrNull() != null) return // kullanıcının adresi esastır
+        val son = runCatching { t.getLong("denetim:$ad", 0L) }.getOrDefault(0L)
+        if (System.currentTimeMillis() - son < DENETIM_ARALIGI_MS) return
+        Thread({
+            runCatching {
+                bitti.await(8, TimeUnit.SECONDS) // önce güncel liste insin
+                val liste = listedeki(ad) ?: varsayilanlar[ad] ?: return@runCatching
+                val baslangic = otomatik(ad) ?: liste
+                val istemci = EngelAsici.client.newBuilder()
+                    .followRedirects(false).followSslRedirects(false)
+                    .callTimeout(20, TimeUnit.SECONDS).build()
+                val yeni = yeniAdresBul(baslangic, istemci)
+                t.edit().apply {
+                    putLong("denetim:$ad", System.currentTimeMillis())
+                    if (yeni != null) putString("oto:$ad", "$liste|$yeni")
+                }.apply()
+                if (yeni != null) {
+                    Log.d(ETIKET, "$ad: site taşınmış, $baslangic → $yeni (yönlendirmeden)")
+                    haritayiKur()
+                }
+            }.onFailure { Log.w(ETIKET, "$ad yönlendirme denetimi: ${it.message}") }
+        }, "$ETIKET-$ad").apply { isDaemon = true }.start()
+    }
+
+    /** Cihazın kendi bulduğu adres; liste o arada değiştiyse (domains.json güncellendi) geçersizdir. */
+    private fun otomatik(ad: String): String? {
+        val kayit = runCatching { tercihler?.getString("oto:$ad", null) }.getOrNull() ?: return null
+        val parca = kayit.split('|')
+        if (parca.size != 2) return null
+        return if (parca[0] == (listedeki(ad) ?: varsayilanlar[ad])) parca[1].gecerli() else null
+    }
+
+    /**
+     * [adres] başka bir alan adına yönlendiriyorsa yeni kök adresi döndürür (en çok 5 adım).
+     * Güvenlik için yalnızca aynı adlı siteye geçilir: "dizipal1602.com" → "dizipal1603.com" ya da
+     * "jetfilmizle.xyz" → "jetfilmizle.eu" kabul, bambaşka bir alan adı (reklam, duyuru, engel sayfası) değil.
+     * [istemci] yönlendirmeleri kendisi izlememeli.
+     */
+    internal fun yeniAdresBul(adres: String, istemci: okhttp3.OkHttpClient): String? {
+        val basHost = host(adres) ?: return null
+        var url = adres.trimEnd('/') + "/"
+        repeat(6) {
+            val istek = okhttp3.Request.Builder().url(url).header("User-Agent", UA).build()
+            istemci.newCall(istek).execute().use { y ->
+                val konum = if (y.code in 300..399) y.header("Location") else null
+                if (konum == null) {
+                    val sunucu = y.header("Server").orEmpty().lowercase()
+                    val acik = y.code < 400 || (y.code in setOf(403, 429, 503) && sunucu.contains("cloudflare"))
+                    val son = y.request.url
+                    return if (acik && !ayniSite(son.host, basHost)) "${son.scheme}://${son.host}" + (if (son.port != okhttp3.HttpUrl.defaultPort(son.scheme)) ":${son.port}" else "") else null
+                }
+                val hedef = y.request.url.resolve(konum) ?: return null
+                if (!ayniAd(basHost, hedef.host)) return null
+                url = hedef.toString()
+            }
+        }
+        return null
+    }
+
+    private fun ayniSite(a: String, b: String) = a.lowercase().removePrefix("www.") == b.lowercase().removePrefix("www.")
+
+    /** Alan adının ilk parçası, rakamlar atılınca aynı mı ("dizipal1602" ~ "dizipal1603", "jetfilmizle" ~ "jetfilmizle"). */
+    private fun ayniAd(a: String, b: String): Boolean {
+        fun kok(h: String) = h.lowercase().removePrefix("www.").substringBefore('.').filter { !it.isDigit() }.trim('-')
+        val ka = kok(a)
+        return ka.length >= 4 && ka == kok(b)
     }
 
     /** Listeyi doğrudan verir (bilgisayardaki eklenti testi, yerel domains.json ile). */
@@ -172,6 +259,7 @@ object AlanAdi {
 
     private fun guncel(ad: String): String =
         runCatching { tercihler?.getString("kullanici:$ad", null) }.getOrNull().gecerli()
+            ?: otomatik(ad)
             ?: listedeki(ad)
             ?: varsayilanlar[ad] ?: ""
 

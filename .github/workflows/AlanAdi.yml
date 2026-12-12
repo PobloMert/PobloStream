@@ -1,11 +1,11 @@
-# Haftalık site adresi denetimi: adresi değişen siteler için domains.json'u düzelten bir PR,
+# Günlük site adresi denetimi: adresi değişen siteler için domains.json'u düzelten bir PR,
 # ulaşılamayan siteler için bir issue açar. Uygulama domains.json'u doğrudan okuduğu için
 # PR birleştirilince yeni adres yeni sürüm gerekmeden kullanıcılara ulaşır.
 name: Site Adresi Denetimi
 
 on:
   schedule:
-    - cron: "0 5 * * 1"   # her pazartesi 08:00 (TR)
+    - cron: "0 5 * * *"   # her gün 08:00 (TR); siteler bazen birkaç günde bir taşınıyor
   workflow_dispatch:
 
 permissions:

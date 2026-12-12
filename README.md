@@ -89,7 +89,7 @@ Eklentiler açılışta sitelerin güncel adresini [`domains.json`](domains.json
 - `python ENGEL_KONTROL.py` de adresleri bu dosyadan alır.
 - **Kullanıcı da değiştirebilir:** CloudStream → Eklentiler → eklentinin ⚙️ simgesi → yeni adres. Yazılan adres listedekinin önüne geçer ve hemen geçerli olur; boş bırakılırsa otomatik adrese dönülür.
 
-**Otomatik denetim:** [Site Adresi Denetimi](.github/workflows/AlanAdi.yml) her pazartesi çalışır (Actions sekmesinden elle de başlatılabilir). Eski adres yenisine yönlendiriyorsa `domains.json`'u düzelten bir PR açar; birleştirmen yeter. Alan adı artık hiç çözülmeyen (kapanmış) siteler için bir issue açar; yalnızca denetim sunucusundan açılmayanlar (yurt dışı engeli olabilir) raporda bilgi olarak listelenir. Aynı denetim yerelde: `python ALAN_ADI_GUNCELLE.py` (Türkiye'den çalıştırınca engelli siteler "OLU" görünebilir).
+**Otomatik denetim:** [Site Adresi Denetimi](.github/workflows/AlanAdi.yml) her gün çalışır (Actions sekmesinden elle de başlatılabilir). Eski adres yenisine yönlendiriyorsa (yönlendirme zinciri sonuna kadar izlenir; numaralı adres tamamen öldüyse sonraki numaralar denenir) `domains.json`'u düzelten bir PR açar; birleştirmen yeter. Ayrıca eklentiler TV'de açılışta kendi adreslerini denetler: site aynı adlı yeni bir adrese yönlendiriyorsa (dizipal1602 → dizipal1603) PR beklemeden yeni adresi kullanır. Alan adı artık hiç çözülmeyen (kapanmış) siteler için bir issue açar; yalnızca denetim sunucusundan açılmayanlar (yurt dışı engeli olabilir) raporda bilgi olarak listelenir. Aynı denetim yerelde: `python ALAN_ADI_GUNCELLE.py` (Türkiye'den çalıştırınca engelli siteler "OLU" görünebilir).
 
 ## 🧪 Haftalık eklenti testi
 

@@ -213,8 +213,54 @@ object EngelAsici {
         }
     }
 
+    /** Kullanıcıya gösterilen, sebebi söyleyen bağlantı hatası (CloudStream mesajı ekranda gösterir). */
+    class BaglantiHatasi(mesaj: String, sebep: Throwable? = null) : IOException(mesaj, sebep)
+
+    /**
+     * "Error loading" yerine sorunun nereden geldiğini söyler: site kapanmış/taşınmış mı, internet
+     * sağlayıcısı ya da bulunulan ülke mi engelliyor, site ülkeye mi kapalı. Böylece TV'de ekrana
+     * bakarak eklenti hatası mı, engel mi ayırt edilebilir. En dışta durur (yedek deneme de başarısız olunca).
+     */
+    private val hataAciklayici = Interceptor { chain ->
+        val host = chain.request().url.host
+        val y = try {
+            chain.proceed(chain.request())
+        } catch (e: IOException) {
+            if (chain.call().isCanceled() || e is BaglantiHatasi || e is TarayiciGetir.SiteEngeli) throw e
+            throw aciklama(host, e)?.let { BaglantiHatasi(it, e) } ?: e
+        }
+        ulkeEngeli(host, y)?.let { y.close(); throw BaglantiHatasi(it) }
+        y
+    }
+
+    internal fun aciklama(host: String, e: IOException): String? {
+        val m = (e.message ?: "").lowercase()
+        return when {
+            e is java.net.UnknownHostException ->
+                "$host bulunamadı: site kapanmış ya da adresi değişmiş olabilir. Yeni adresi biliyorsan eklentinin ayarlarından yazabilirsin."
+            e is java.net.SocketTimeoutException || m.contains("timeout") || m.contains("timed out") ->
+                "$host yanıt vermedi. Site geçici olarak kapalı olabilir ya da internet sağlayıcın / bulunduğun ülke bu siteyi engelliyor olabilir (eklenti hatası değil)."
+            e is java.net.ConnectException || e is java.net.NoRouteToHostException ->
+                "$host ile bağlantı kurulamadı. Site kapalı olabilir ya da internet sağlayıcın / bulunduğun ülke bu siteyi engelliyor olabilir (eklenti hatası değil)."
+            e is javax.net.ssl.SSLException || m.contains("reset") || m.contains("unexpected end of stream") || m.contains("connection closed") ->
+                "$host bağlantıyı yarıda kesti. Bu çoğunlukla internet sağlayıcısının ya da ülkenin site engelidir (eklenti hatası değil)."
+            else -> null
+        }
+    }
+
+    /** HTTP 451 (yasal engel) ya da Cloudflare 1009 (site bu ülkeye kapalı) yanıtı mı? */
+    private fun ulkeEngeli(host: String, y: okhttp3.Response): String? {
+        if (y.code == 451) return "$host bulunduğun ülkede yasal olarak engellenmiş (HTTP 451). Eklenti hatası değil."
+        if (y.code != 403 || !y.header("Server").orEmpty().contains("cloudflare", true) || y.header("cf-mitigated") != null) return null
+        val govde = runCatching { y.peekBody(32 * 1024).string() }.getOrDefault("")
+        return if (govde.contains("1009") && (govde.contains("banned the country", true) || govde.contains("country or region", true)))
+            "$host bulunduğun ülkeden erişimi kapatmış (Cloudflare 1009): site yalnızca belirli ülkelerden açılıyor. Eklenti hatası değil."
+        else null
+    }
+
     val client: OkHttpClient by lazy {
         app.baseClient.newBuilder()
+            .addInterceptor(hataAciklayici) // en dışta: hata yedek denemeden sonra da sürerse açıklar
             .dns(DohDns)
             .socketFactory(BolenSoketFabrikasi)
             .addInterceptor(AlanAdi.Yonlendirici) // eski site adresini güncele çevirir (kayıtlı favoriler)

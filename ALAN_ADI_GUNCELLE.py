@@ -6,6 +6,9 @@ Siteler adres değiştirince eski adres çoğu zaman yenisine yönlendirir (301/
 ya da kısa bir JavaScript yönlendirmesi). Bu betik her adresi açar, yönlendirmeyi izler ve
 farklı bir alan adına varırsa onu yeni adres olarak bildirir.
 
+Yeni adres de taşınmışsa zincir sonuna kadar izlenir; numaralı adres (dizipal1599.com) tamamen
+öldüyse sonraki numaralar (1600, 1601, ...) denenir.
+
 Kullanım:
     python ALAN_ADI_GUNCELLE.py                 # yalnızca rapor
     python ALAN_ADI_GUNCELLE.py --yaz           # domains.json'u güncelle (eski adres "eski" listesine eklenir)
@@ -106,8 +109,54 @@ def doh_cozuluyor(ad):
         return False
 
 
+NUMARALI = re.compile(r"^(www\.)?([a-z-]+?)(\d+)\.(.+)$", re.I)
+
+
+def ad_koku(h):
+    """Alan adının ilk parçası, rakamsız: dizipal1602.com -> dizipal."""
+    return re.sub(r"\d", "", h.lower().removeprefix("www.").split(".")[0]).strip("-")
+
+
+def numarali_ara(adres, kac=20):
+    """Numaralı alan adı (dizipal1599.com) tamamen öldüyse sonraki numaraları dener; açılan ilkini döndürür."""
+    m = NUMARALI.match(host(adres))
+    if not m:
+        return None
+    www, onek, sayi, uzanti = m.group(1) or "", m.group(2), int(m.group(3)), m.group(4)
+    for n in range(sayi + 1, sayi + 1 + kac):
+        aday_host = f"{www}{onek}{n}.{uzanti}"
+        if not doh_cozuluyor(aday_host):
+            continue
+        s = _denetle(f"https://{aday_host}")
+        if s["durum"] == "AYNI":
+            return f"https://{aday_host}"
+        if s["durum"] == "DEGISTI" and ad_koku(host(s["yeni"])) == onek.lower().strip("-"):
+            return s["yeni"]
+    return None
+
+
 def denetle(adres):
-    """{'durum': AYNI|DEGISTI|OLU|ERISILEMIYOR, 'yeni': ..., 'not': ...}"""
+    """{'durum': AYNI|DEGISTI|OLU|ERISILEMIYOR, 'yeni': ..., 'not': ...}
+
+    Yeni adres de başka yere yönlendiriyorsa zincir sonuna kadar izlenir (1601 -> 1602 -> 1603).
+    Numaralı adres tamamen öldüyse (alan adı hiç çözülmüyor) sonraki numaralar denenir."""
+    s = _denetle(adres)
+    if s["durum"] == "DEGISTI":
+        gorulen = {host(adres), host(s["yeni"])}
+        for _ in range(5):
+            s2 = _denetle(s["yeni"])
+            if s2["durum"] != "DEGISTI" or host(s2["yeni"]) in gorulen:
+                break
+            gorulen.add(host(s2["yeni"]))
+            s = {"durum": "DEGISTI", "yeni": s2["yeni"], "not": f"zincir: {' -> '.join(sorted(gorulen))}"}
+    elif s["durum"] in ("OLU", "ERISILEMIYOR") and not doh_cozuluyor(host(adres)):
+        aday = numarali_ara(adres)
+        if aday:
+            return {"durum": "DEGISTI", "yeni": kok_adres(aday), "not": "eski alan adı ölü; sıradaki numara açık"}
+    return s
+
+
+def _denetle(adres):
     sonuc = ac(adres)
     if isinstance(sonuc, str):
         if DNS_HATASI.search(sonuc) and doh_cozuluyor(host(adres)):
@@ -117,13 +166,26 @@ def denetle(adres):
 
     # HTTP yönlendirmesi başka bir siteye vardıysa
     aday = son if not ayni_site(son, adres) else None
-    # Sayfa içi yönlendirme (meta refresh / kısa JS) — yalnızca küçük sayfalarda güvenilir
-    if not aday and len(govde) < 8000:
-        m = META.search(govde) or JS.search(govde)
-        if m:
-            hedef = urllib.parse.urljoin(son, m.group(1))
-            if not ayni_site(hedef, adres):
-                aday = hedef
+    # Sayfa içi yönlendirme (meta refresh / kısa JS) — yalnızca küçük sayfalarda güvenilir; birkaç adım izlenir
+    sayfa, gvd = son, govde
+    for _ in range(3):
+        if aday or len(gvd) >= 8000:
+            break
+        m = META.search(gvd) or JS.search(gvd)
+        if not m:
+            break
+        hedef = urllib.parse.urljoin(sayfa, m.group(1))
+        if not ayni_site(hedef, adres):
+            aday = hedef
+            break
+        if hedef.rstrip("/") == sayfa.rstrip("/"):
+            break
+        sonraki = ac(hedef)
+        if isinstance(sonraki, str):
+            break
+        sayfa, _, gvd, _ = sonraki
+        if not ayni_site(sayfa, adres):
+            aday = sayfa
 
     if aday:
         if YOK_SAY.search(host(aday)):

@@ -3,6 +3,17 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-12
+
+**İyileştirme**
+- **Tüm eklentiler**: site taşınınca eklenti yeni adresi kendisi buluyor. Açılışta (6 saatte bir, arka planda) kayıtlı adres denetleniyor; aynı adlı yeni bir adrese yönlendiriyorsa (ör. dizipal1602 → dizipal1603) depodaki liste güncellenmeyi beklemeden yeni adres kullanılıyor. Güvenlik için yalnızca adı aynı kalan adreslere geçiliyor.
+- **Tüm eklentiler**: bağlantı hatalarında "Error loading" yerine sebebi Türkçe yazılıyor: site bulunamadı (kapanmış/taşınmış), site yanıt vermedi ya da bağlantıyı kesti (internet sağlayıcısı ya da ülke engeli olabilir), site bu ülkeden erişime kapalı (Cloudflare 1009), yasal engel (HTTP 451). Böylece sorunun eklentiden mi engelden mi geldiği ekrandan anlaşılıyor.
+- **DiziPal Orijinal**: adres `dizipal1603.com` (1599, 1601 ve 1602 eski adres olarak yönlendiriliyor).
+
+**Bakım**
+- Site adresi denetimi artık her gün çalışıyor; yeni adres de taşınmışsa yönlendirme zinciri sonuna kadar izleniyor, numaralı adres (dizipal1599) tamamen öldüyse sonraki numaralar deneniyor.
+- GitHub derlemesinde `actions/setup-java` 6.3.0.
+
 ## 2026-12-05
 
 **İyileştirme**
