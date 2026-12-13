@@ -3,6 +3,11 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-13 (2)
+
+**Düzeltme**
+- **AsyaWatch**: arama artık sitenin kendi arama sayfasını kullanıyor. Önceden yalnızca film ve keşfet listelerinin ilk sayfasında arıyordu; listede o an olmayan dizi ve filmler (ör. "Tantara") bulunamıyordu.
+
 ## 2026-12-13
 
 **Düzeltme**

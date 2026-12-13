@@ -54,6 +54,15 @@ class AsyaWatch : MainAPI() {
     override suspend fun search(query: String): List<SearchResponse> {
         val q = query.trim().lowercase()
         if (q.length < 2) return emptyList()
+        // 13.12.2026: sitenin kendi arama sayfası (/ara?q=) bütün arşivde arıyor; liste
+        // sayfalarını süzmek yalnızca ilk sayfadakileri buluyordu (ör. "Tantara" çıkmıyordu).
+        val aramaHtml = runCatching {
+            EngelAsici.http.get("$mainUrl/ara?q=${java.net.URLEncoder.encode(query.trim(), "UTF-8")}").text
+        }.getOrNull()
+        if (aramaHtml != null) {
+            val bulunan = parseFilms(aramaHtml).map { it.toSearchResponse() } + parseSeries(aramaHtml)
+            if (bulunan.isNotEmpty()) return bulunan.take(40)
+        }
         val films = parseFilms(EngelAsici.http.get("$mainUrl/film-izle").text).map { it.toSearchResponse() }
         val series = parseSeries(EngelAsici.http.get("$mainUrl/kesfet").text)
         return (films + series).filter { it.name.lowercase().contains(q) }.take(40)
