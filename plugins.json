@@ -23,10 +23,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/AsyaWatch.png",
-        "fileHash": "sha256-2cb682a7a8ebcbd76de6ede7dc99c269b38fe6c7f2ca3cd8feef21857ef62f84",
+        "fileHash": "sha256-b33362473c1e2a4b1a5bb304b5e91100e05049ae60f963e60a0f590249543d2d",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 104695,
+        "fileSize": 105371,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -37,9 +37,9 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 15,
+        "version": 16,
         "internalName": "AsyaWatch",
-        "description": "Asyawatch. Son de\u011fi\u015fiklik (13.12.2026): yeniden \u00e7al\u0131\u015f\u0131yor. Site kart tasar\u0131m\u0131n\u0131 ve oynat\u0131c\u0131n\u0131n yerini de\u011fi\u015ftirmi\u015fti: ana sayfa ve arama bo\u015f geliyordu, diziler film gibi a\u00e7\u0131l\u0131p b\u00f6l\u00fcmleri\u2026",
+        "description": "Asyawatch. Son de\u011fi\u015fiklik (13.12.2026): arama art\u0131k sitenin kendi arama sayfas\u0131n\u0131 kullan\u0131yor. \u00d6nceden yaln\u0131zca film ve ke\u015ffet listelerinin ilk sayfas\u0131nda ar\u0131yordu; listede o an olmayan dizi ve\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/AsyaWatch.cs3",
         "name": "AsyaWatch"
     },
