@@ -3,16 +3,29 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-13
+
+**Düzeltme**
+- **AsyaWatch**: yeniden çalışıyor. Site kart tasarımını ve oynatıcının yerini değiştirmişti: ana sayfa ve arama boş geliyordu, diziler film gibi açılıp bölümleri görünmüyordu, video bulunamıyordu. Üçü de düzeldi (diziler sezon/bölüm listesiyle açılıyor, video ve altyazılar geliyor).
+- **Dizilla**: video yeniden açılıyor. Video sunucusu (pichive) her sayfada değişen bir doğrulama şifresi istiyor; eklenti şifrenin eski halini sabit kullandığı için bağlantı çıkmıyordu. Artık şifre her seferinde sayfadan okunuyor (AsyaWatch ile ortak çözücü; sunucu yine değişirse tek yerden düzeltilecek).
+- **DiziPal**: site yeni bir oynatıcıya geçmişti, bölümlerde video bulunamıyordu. Yeni oynatıcı destekleniyor; Türkçe altyazı da geliyor.
+- **SporTV**: yayın saatleri dışındaki kanallarda (ör. TJK TV gece) anlamsız oynatıcı hatası yerine "kanal bu saatte yayında olmayabilir" mesajı çıkıyor; yayının görüntü akışı da denetleniyor.
+- **DiziPal Orijinal**: arama TV'de bazen hiç sonuç vermiyordu (Cloudflare doğrulama isteyince arama sessizce boş dönüyordu). Arama da artık sayfalar gibi gerekince görünmez tarayıcıdan yapılıyor.
+
 ## 2026-12-12
 
 **İyileştirme**
 - **Tüm eklentiler**: site taşınınca eklenti yeni adresi kendisi buluyor. Açılışta (6 saatte bir, arka planda) kayıtlı adres denetleniyor; aynı adlı yeni bir adrese yönlendiriyorsa (ör. dizipal1602 → dizipal1603) depodaki liste güncellenmeyi beklemeden yeni adres kullanılıyor. Güvenlik için yalnızca adı aynı kalan adreslere geçiliyor.
 - **Tüm eklentiler**: bağlantı hatalarında "Error loading" yerine sebebi Türkçe yazılıyor: site bulunamadı (kapanmış/taşınmış), site yanıt vermedi ya da bağlantıyı kesti (internet sağlayıcısı ya da ülke engeli olabilir), site bu ülkeden erişime kapalı (Cloudflare 1009), yasal engel (HTTP 451). Böylece sorunun eklentiden mi engelden mi geldiği ekrandan anlaşılıyor.
 - **DiziPal Orijinal**: adres `dizipal1603.com` (1599, 1601 ve 1602 eski adres olarak yönlendiriliyor).
+- **DiziPal Orijinal**: bölümler daha hızlı açılıyor (site bölüm adreslerini http ile veriyordu; https'e çevrilince sayfa iki kez açılmıyor, bölüm başına ~2-3 sn kazanç).
+- **Tüm eklentiler**: uygulama açılırken site adres listesi 25 kez yerine bir kez indiriliyor (eklentiler aynı listeyi paylaşıyor); açılış hızlandı.
 
 **Bakım**
 - Site adresi denetimi artık her gün çalışıyor; yeni adres de taşınmışsa yönlendirme zinciri sonuna kadar izleniyor, numaralı adres (dizipal1599) tamamen öldüyse sonraki numaralar deneniyor.
 - GitHub derlemesinde `actions/setup-java` 6.3.0.
+- Haftalık eklenti testi video kaynağı gelmeyenleri ikiye ayırıyor: gerçek arıza olabilecekler ve testte denenemeyenler (video sunucusu bilgisayara/yurt dışına kapalı, ör. OK.ru; ya da test ortamında kütüphane eksik). Yanlış alarmlar artık "incelenmeli" listesinde görünmüyor.
+- Sürüm numarası kendiliğinden artıyor: kodu (ortak kod dahil) değişen her eklentinin sürümü derlemede bir artıyor, böylece TV'deki CloudStream güncellemeyi görüp indiriyor. Bu ilk derlemede bütün eklentiler bir kez artacak.
 
 ## 2026-12-05
 

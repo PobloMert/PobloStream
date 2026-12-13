@@ -10,6 +10,7 @@ import com.lagradost.cloudstream3.utils.ExtractorApi
 import com.lagradost.cloudstream3.utils.extractorApis
 import com.lagradost.cloudstream3.MainPageRequest
 import com.lagradost.cloudstream3.SearchResponse
+import com.lagradost.cloudstream3.app
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withTimeout
 import org.json.JSONObject
@@ -29,6 +30,8 @@ class EklentiTesti {
     @Test
     fun anaSayfaVeDetay() {
         val sinif = System.getProperty("pobl.api") ?: return
+        // Eklenti oluşmadan: EngelAsici istemcisi app.baseClient'tan türetildiği için gözcüyü de taşısın
+        sunucuGozcusuKur()
         val cikti = System.getProperty("pobl.cikti")?.let { File(it) }
         // Uygulamanın okuyacağı adresler (depodaki domains.json) denensin
         System.getProperty("pobl.alanlar")?.let { File(it) }?.takeIf { it.exists() }?.let { AlanAdi.yukle(it.readText()) }
@@ -78,7 +81,18 @@ class EklentiTesti {
                     // çünkü bazı video sunucuları (Vidmoly, OK.ru...) bilgisayardan/yurt dışından cevap vermiyor.
                     if (detay !is LiveStreamLoadResponse) {
                         eklentiCozuculeriniKaydet(api)
-                        kayit.put("kaynak", kaynakDene(api, detay, tumListe))
+                        denenenSunucular.clear()
+                        gozcuAcik = true
+                        val kaynak = try { kaynakDene(api, detay, tumListe) } finally { gozcuAcik = false }
+                        kayit.put("kaynak", kaynak)
+                        // Kaynak gelmediyse video sunucularının cevabı: raporda "test edilemedi" (sunucu
+                        // bilgisayara/yurt dışına kapalı) ile "gerçek arıza" ayrılır (EKLENTI_TESTI.py)
+                        if (!kaynak.startsWith("OK")) {
+                            val siteHost = runCatching { java.net.URI(api.mainUrl).host }.getOrNull()
+                            val sunucular = JSONObject()
+                            denenenSunucular.filterKeys { it != siteHost }.forEach { (h, c) -> sunucular.put(h, c) }
+                            kayit.put("sunucular", sunucular)
+                        }
                     }
                     // Canlı yayında bağlantı da denenir
                     if (detay is LiveStreamLoadResponse) {
@@ -119,6 +133,26 @@ class EklentiTesti {
         cikti?.apply { parentFile?.mkdirs(); writeText(kayit.toString(2)) }
         println(kayit.toString(2))
         assertTrue(hata ?: "", durum != "BOZUK")
+    }
+
+    /** Kaynak denenirken çözücülerin (app.get) istek attığı sunucular → en iyi cevap (HTTP kodu ya da hata adı). */
+    private val denenenSunucular = java.util.concurrent.ConcurrentHashMap<String, String>()
+
+    @Volatile private var gozcuAcik = false
+
+    private fun sunucuGozcusuKur() {
+        app.baseClient = app.baseClient.newBuilder().addInterceptor { zincir ->
+            if (!gozcuAcik) return@addInterceptor zincir.proceed(zincir.request())
+            val host = zincir.request().url.host
+            try {
+                zincir.proceed(zincir.request()).also { r ->
+                    denenenSunucular.merge(host, r.code.toString()) { eski, yeni -> if (eski.startsWith("2")) eski else yeni }
+                }
+            } catch (e: java.io.IOException) {
+                denenenSunucular.putIfAbsent(host, e.javaClass.simpleName)
+                throw e
+            }
+        }.build()
     }
 
     /** İzlenecek veri: film → dataUrl, dizi → ilk bölüm. */

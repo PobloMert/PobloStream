@@ -148,8 +148,11 @@ class DiziPalOrijinal : MainAPI() {
             val jsonPayload = jacksonObjectMapper().writeValueAsString(
                 mapOf("action" to "searchContent", "params" to listOf(query))
             )
+            // Cloudflare doğrulama isterse arama da görünmez tarayıcının fetch'iyle yapılır
+            // (yoksa çerezin süresi dolunca arama sessizce boş dönüyordu)
             val responseRaw = EngelAsici.http.post(
                 "${mainUrl}/api/mj",
+                interceptor = interceptor,
                 headers = mapOf(
                     "Content-Type" to "application/json",
                     "Accept" to "application/json, text/plain, */*",
@@ -215,7 +218,7 @@ class DiziPalOrijinal : MainAPI() {
                     val epArr = seasonObj.optJSONArray("episode") ?: continue
                     for (eIdx in 0 until epArr.length()) {
                         val epObj = epArr.optJSONObject(eIdx) ?: continue
-                        val epUrl = epObj.optString("url")
+                        val epUrl = httpsYap(epObj.optString("url"))
                         val epName = epObj.optString("name", "${eIdx + 1}. Bölüm")
                         val epNum = epObj.optInt("episodeNumber", eIdx + 1)
                         if (epUrl.isNotBlank()) {
@@ -236,7 +239,7 @@ class DiziPalOrijinal : MainAPI() {
                 if (epArr != null) {
                     for (eIdx in 0 until epArr.length()) {
                         val epObj = epArr.optJSONObject(eIdx) ?: continue
-                        val epUrl = epObj.optString("url")
+                        val epUrl = httpsYap(epObj.optString("url"))
                         val epName = epObj.optString("name", "${eIdx + 1}. Bölüm")
                         val epNum = epObj.optInt("episodeNumber", eIdx + 1)
                         if (epUrl.isNotBlank()) {
@@ -256,7 +259,7 @@ class DiziPalOrijinal : MainAPI() {
             // Fallback: DOM üzerindeki bölüm linkleri
             if (episodes.isEmpty()) {
                 document.select("a[href*='/bolum/']").forEach { link ->
-                    val epHref = fixUrlNull(link.attr("href")) ?: return@forEach
+                    val epHref = httpsYap(fixUrlNull(link.attr("href")) ?: return@forEach)
                     val text = link.text().trim()
                     val sNum = Regex("""(\d+)\.\s*Sezon""").find(text)?.groupValues?.get(1)?.toIntOrNull()
                         ?: Regex("""(\d+)x\d+""").find(epHref)?.groupValues?.get(1)?.toIntOrNull()
@@ -289,6 +292,13 @@ class DiziPalOrijinal : MainAPI() {
             }
         }
     }
+
+    /**
+     * Site, bölüm adreslerini JSON-LD'de http:// ile veriyor; site ise https. Tarayıcı https'te açık
+     * olduğu için http adresi "Failed to fetch" verip sayfayı baştan açtırıyordu (bölüm başına ~2-3 sn).
+     */
+    private fun httpsYap(adres: String): String =
+        if (adres.startsWith("http://") && mainUrl.startsWith("https://")) "https://" + adres.removePrefix("http://") else adres
 
     private fun extractJsonLd(html: String, targetType: String): JSONObject? {
         val typePattern = "\"@type\":\"$targetType\""
@@ -328,7 +338,7 @@ class DiziPalOrijinal : MainAPI() {
         callback: (ExtractorLink) -> Unit
     ): Boolean {
         Log.d("DiziPal", "--> loadLinks ÇAĞRILDI. Gelen URL: $data")
-        val response = EngelAsici.http.get(data, interceptor = interceptor, headers = getHeaders(mainUrl))
+        val response = EngelAsici.http.get(httpsYap(data), interceptor = interceptor, headers = getHeaders(mainUrl))
         val html = response.text
 
         // 1. Yeni Next.js / React RSC içinden şifreli verileri çek

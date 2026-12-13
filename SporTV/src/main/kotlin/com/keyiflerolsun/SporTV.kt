@@ -182,7 +182,8 @@ class SporTV : MainAPI() {
         }.distinct()
 
         val akis = adaylar.firstOrNull { calisiyor(it, referer) }
-            ?: throw ErrorLoadingException("${k.ad} yayını şu an açılmıyor")
+            ?: throw ErrorLoadingException("${k.ad} yayını şu an açılmıyor. Kanal bu saatte yayında olmayabilir " +
+                "(ör. TJK TV ve TAY TV yalnız yarış saatlerinde yayın yapar); biraz sonra tekrar deneyin.")
         Log.d(ETIKET, "${k.ad} → $akis")
 
         callback.invoke(
@@ -216,9 +217,21 @@ class SporTV : MainAPI() {
         else -> k.url
     }
 
-    /** Adres açılıyor ve gerçekten bir HLS listesi mi? */
+    /**
+     * Adres açılıyor ve gerçekten bir HLS listesi mi? Ana liste (kalite seçenekleri) açılıp
+     * görüntü akışı açılmıyorsa (ör. TJK TV yayın dışında: ana liste var, akış 504) yayın
+     * yok sayılır; böylece TV'de anlamsız oynatıcı hatası yerine açık mesaj çıkar.
+     */
     private suspend fun calisiyor(url: String, referer: String): Boolean = runCatching {
-        val y = EngelAsici.http.get(url, referer = referer.ifBlank { null }, timeout = 10)
-        y.code == 200 && y.text.trimStart().startsWith("#EXTM3U")
+        val ref = referer.ifBlank { null }
+        val y = EngelAsici.http.get(url, referer = ref, timeout = 10)
+        val metin = y.text
+        if (y.code != 200 || !metin.trimStart().startsWith("#EXTM3U")) return@runCatching false
+        if (!metin.contains("#EXT-X-STREAM-INF")) return@runCatching true
+        val ilk = metin.lineSequence().map { it.trim() }.firstOrNull { it.isNotEmpty() && !it.startsWith("#") }
+            ?: return@runCatching true
+        val alt = if (ilk.startsWith("http")) ilk else java.net.URI(url).resolve(ilk).toString()
+        val a = EngelAsici.http.get(alt, referer = ref, timeout = 10)
+        a.code == 200 && a.text.trimStart().startsWith("#EXTM3U")
     }.getOrDefault(false)
 }

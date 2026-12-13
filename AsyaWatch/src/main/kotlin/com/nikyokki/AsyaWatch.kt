@@ -2,6 +2,7 @@ package com.nikyokki
 
 import com.keyiflerolsun.AlanAdi
 import com.keyiflerolsun.EngelAsici
+import com.keyiflerolsun.PichiveOynatici
 
 import android.util.Log
 import com.fasterxml.jackson.databind.DeserializationFeature
@@ -11,7 +12,6 @@ import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.LoadResponse.Companion.addActors
 import com.lagradost.cloudstream3.utils.*
 import org.jsoup.Jsoup
-import java.security.MessageDigest
 
 /**
  * 26.11.2026: site Next.js App Router'a geçti. Eski api/bg uçları 404,
@@ -84,14 +84,21 @@ class AsyaWatch : MainAPI() {
             ?.let { (it.groupValues[1].toIntOrNull() ?: 0) * 60 + (it.groupValues[2].toIntOrNull() ?: 0) }
             ?: 0
 
-        val episodes = ld.path("episode").mapNotNull { ep ->
-            val epUrl = ep.path("url").asText().ifBlank { return@mapNotNull null }
-            newEpisode(fixUrl(epUrl)) {
-                this.name = ep.path("name").asText()
-                this.season = 1
-                this.episode = ep.path("episodeNumber").asInt(0)
+        // Bölümler eskiden doğrudan "episode"daydı; 13.12.2026'dan beri sezon sezon "containsSeason" içinde
+        fun liste(n: com.fasterxml.jackson.databind.JsonNode) = if (n.isArray) n.toList() else if (n.isMissingNode || n.isNull) emptyList() else listOf(n)
+        val sezonlar = liste(ld.path("containsSeason")).map { it.path("seasonNumber").asInt(1) to liste(it.path("episode")) }
+            .ifEmpty { listOf(1 to liste(ld.path("episode"))) }
+        val episodes = sezonlar.flatMap { (sezon, bolumler) ->
+            bolumler.mapIndexedNotNull { i, ep ->
+                val epUrl = ep.path("url").asText().ifBlank { return@mapIndexedNotNull null }
+                newEpisode(fixUrl(epUrl)) {
+                    this.name = ep.path("name").asText()
+                    this.season = sezon
+                    this.episode = ep.path("episodeNumber").asInt(0).takeIf { it > 0 }
+                        ?: Regex("""bolum-(\d+)""").find(epUrl)?.groupValues?.get(1)?.toIntOrNull() ?: (i + 1)
+                }
             }
-        }
+        }.distinctBy { it.data }
 
         return if (ld.path("@type").asText() == "TVSeries" && episodes.isNotEmpty()) {
             newTvSeriesLoadResponse(title, url, TvType.TvSeries, episodes) {
@@ -121,7 +128,9 @@ class AsyaWatch : MainAPI() {
         callback: (ExtractorLink) -> Unit
     ): Boolean {
         val html = EngelAsici.http.get(data).text
-        val embeds = EMBED_REGEX.findAll(html).map { it.value }.distinct().toList()
+        // 13.12.2026: oynatıcı iframe'leri sayfada değil, __NEXT_DATA__ içindeki base64
+        // "secureData"da ve adresleri şemasız ("//four.pichive.online/...")
+        val embeds = PichiveOynatici.iframeler(html + "\n" + PichiveOynatici.gizliVeri(html))
         if (embeds.isEmpty()) {
             Log.d("ASYA", "kaynak bulunamadı: $data")
             return false
@@ -129,7 +138,7 @@ class AsyaWatch : MainAPI() {
         var found = false
         for (embed in embeds) {
             found = if (embed.contains("pichive")) {
-                resolvePichive(embed, subtitleCallback, callback) || found
+                PichiveOynatici.coz(embed, data, name, subtitleCallback, callback) || found
             } else {
                 loadExtractor(embed, mainUrl, subtitleCallback, callback) || found
             }
@@ -137,123 +146,39 @@ class AsyaWatch : MainAPI() {
         return found
     }
 
-    /** pichive iframe'i: NP_CONFIG'deki master URL'e PoW token'ı eklenir. */
-    private suspend fun resolvePichive(
-        embed: String,
-        subtitleCallback: (SubtitleFile) -> Unit,
-        callback: (ExtractorLink) -> Unit
-    ): Boolean {
-        val html = EngelAsici.http.get(embed, referer = mainUrl).text
-        val raw = Regex("""window\.NP_CONFIG\s*=\s*(\{.*?\});""").find(html)?.groupValues?.get(1)
-            ?: return false
-        val config = runCatching { mapper.readTree(raw) }.getOrNull() ?: return false
-        val gate = config.path("gate").path("n").asText()
-        val token = if (gate.isNotBlank()) proofOfWork(html, gate) else ""
+    // 13.12.2026: kartlar "a.pc" sınıfını kaybetti, başlık <h2>'de, puan <h4>'te, türler
+    // başlığın altındaki <span>'de. Eski düzen (b / .imdb / small) de okunmaya devam ediyor.
+    private fun kartlar(html: String, onek: String) =
+        Jsoup.parse(html).select("a[href^=$onek]").filter { it.attr("href").count { c -> c == '/' } == 2 }
 
-        config.path("sources").forEach { source ->
-            val master = source.path("master").asText().ifBlank { return@forEach }
-            if (master.isBlank()) return@forEach
-            val url = withToken(master, token)
-            callback.invoke(
-                newExtractorLink(
-                    source = name,
-                    name = source.path("name").asText(name),
-                    url = url,
-                    type = ExtractorLinkType.M3U8
-                ) {
-                    this.referer = embed
-                    this.headers = mapOf("Referer" to embed)
-                    this.quality = getQualityFromName(source.path("quality").asText())
-                }
-            )
-        }
-        config.path("subtitles").forEach { sub ->
-            val subUrl = withToken(sub.path("url").asText(), token)
-            if (subUrl.isNotBlank()) {
-                subtitleCallback.invoke(
-                    newSubtitleFile(sub.path("label").asText("Altyazı"), subUrl) {
-                        this.headers = mapOf("Referer" to embed)
-                    }
-                )
-            }
-        }
-        return config.path("sources").size() > 0
-    }
+    private fun kartBasligi(a: org.jsoup.nodes.Element): String? =
+        a.selectFirst("b, h2, h3")?.text()?.ifBlank { null }
+            ?: a.attr("title").removeSuffix(" izle").ifBlank { null }
+            ?: a.selectFirst("img")?.attr("alt")?.ifBlank { null }
+            ?: a.attr("aria-label").substringBefore(",").ifBlank { null }
 
-    private fun withToken(url: String, token: String): String {
-        if (url.isBlank() || token.isBlank()) return url
-        return url + (if (url.contains("?")) "&" else "?") + "p=$token"
-    }
+    private fun kartResmi(a: org.jsoup.nodes.Element): String? =
+        a.selectFirst("img")?.let { it.attr("src").ifBlank { it.attr("data-src") } }?.ifBlank { null }?.let { cleanImg(it) }
 
-    /**
-     * Sayfa başına değişen NP_GATE fonksiyonunu okur: tuz, sayı tabanı,
-     * birleştirme sırası, hash kelimesi ve maske. SHA-256 PoW token'ı üretir.
-     */
-    private fun proofOfWork(iframeHtml: String, gate: String): String {
-        val fn = GATE_REGEX.find(iframeHtml)?.groupValues ?: return ""
-        val params = fn[1].split(",").map { it.trim() }
-        val body = fn[2]
-        val saltMatch = SALT_REGEX.find(body) ?: return ""
-        val saltVar = saltMatch.groupValues[1]
-        val salt = saltMatch.groupValues[2].split(",")
-            .mapNotNull { it.trim().toIntOrNull()?.toChar() }.joinToString("")
-        val radix = RADIX_REGEX.find(body)?.groupValues?.get(1)?.toIntOrNull() ?: 36
-        val candidateVar = CAND_REGEX.find(body)?.groupValues?.get(1) ?: return ""
-        val wordIndex = WORD_REGEX.find(body)?.groupValues?.get(1)?.toIntOrNull() ?: 2
-        val mask = MASK_REGEX.find(body)?.groupValues?.get(1)?.toIntOrNull() ?: 4095
-        val expr = Regex("""${Regex.escape(params[1])}\(([^)]*)\)""")
-            .find(body)?.groupValues?.get(1) ?: return ""
-        val parts: List<String?> = expr.split("+").map { token ->
-            val t = token.trim()
-            when (t) {
-                params[0] -> gate
-                saltVar -> salt
-                candidateVar -> null
-                else -> t.trim('\'', '"')
-            }
-        }
-        val digest = MessageDigest.getInstance("SHA-256")
-        for (i in 0 until 100_000_000) {
-            val candidate = i.toString(radix)
-            val input = parts.joinToString("") { it ?: candidate }
-            val hash = digest.digest(input.toByteArray(Charsets.UTF_8))
-            val at = wordIndex * 4
-            val word = ((hash[at].toInt() and 0xff) shl 24) or
-                    ((hash[at + 1].toInt() and 0xff) shl 16) or
-                    ((hash[at + 2].toInt() and 0xff) shl 8) or
-                    (hash[at + 3].toInt() and 0xff)
-            if ((word and mask) == 0) return candidate
-        }
-        return ""
-    }
-
-    private fun parseSeries(html: String): List<SearchResponse> {
-        val doc = Jsoup.parse(html)
-        return doc.select("a.pc[href^=/dizi/]").mapNotNull { a ->
-            val href = a.attr("href")
-            if (href.count { it == '/' } > 2) return@mapNotNull null
-            val title = a.selectFirst("b")?.text()?.ifBlank { null }
-                ?: a.attr("aria-label").substringBefore(",").ifBlank { return@mapNotNull null }
-            newTvSeriesSearchResponse(title, fixUrl(href), TvType.TvSeries) {
-                this.posterUrl = a.selectFirst("img")?.attr("src")?.let { cleanImg(it) }
+    private fun parseSeries(html: String): List<SearchResponse> =
+        kartlar(html, "/dizi/").mapNotNull { a ->
+            val title = kartBasligi(a) ?: return@mapNotNull null
+            newTvSeriesSearchResponse(title, fixUrl(a.attr("href")), TvType.TvSeries) {
+                this.posterUrl = kartResmi(a)
             }
         }.distinctBy { it.url }
-    }
 
-    private fun parseFilms(html: String): List<FilmCard> {
-        val doc = Jsoup.parse(html)
-        return doc.select("a.pc[href^=/film/]").mapNotNull { a ->
-            val href = a.attr("href")
-            val title = a.selectFirst("b")?.text()?.ifBlank { null } ?: return@mapNotNull null
+    private fun parseFilms(html: String): List<FilmCard> =
+        kartlar(html, "/film/").mapNotNull { a ->
+            val title = kartBasligi(a) ?: return@mapNotNull null
             FilmCard(
                 title = title,
-                url = fixUrl(href),
-                poster = a.selectFirst("img")?.attr("src")?.let { cleanImg(it) },
-                score = a.selectFirst(".imdb")?.text()?.trim(),
-                genres = a.selectFirst("small")?.text().orEmpty()
+                url = fixUrl(a.attr("href")),
+                poster = kartResmi(a),
+                score = (a.selectFirst(".imdb") ?: a.selectFirst("h4"))?.text()?.trim(),
+                genres = (a.selectFirst("small") ?: a.selectFirst("h2 + span"))?.text().orEmpty()
             )
         }.distinctBy { it.url }
-    }
 
     private fun jsonText(node: com.fasterxml.jackson.databind.JsonNode, key: String): String? {
         val value = node.get(key) ?: return null
@@ -280,12 +205,5 @@ class AsyaWatch : MainAPI() {
     private companion object {
         val mapper: ObjectMapper = ObjectMapper().registerModule(KotlinModule.Builder().build())
             .configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-        val EMBED_REGEX = Regex("""https?://[a-zA-Z0-9.\-]+/iframe\.php\?v=[a-zA-Z0-9_\-]+""")
-        val GATE_REGEX = Regex("""window\.NP_GATE\s*=\s*function\s*\(([^)]*)\)\s*\{(.*?)\};""")
-        val SALT_REGEX = Regex("""var\s+(\w+)\s*=\s*String\.fromCharCode\(([^)]+)\)""")
-        val RADIX_REGEX = Regex("""toString\((\d+)\)""")
-        val CAND_REGEX = Regex("""var\s+(\w+)\s*=\s*\w+\.toString\(\d+\)""")
-        val WORD_REGEX = Regex("""\)\[(\d+)\]""")
-        val MASK_REGEX = Regex("""&(\d+)""")
     }
 }

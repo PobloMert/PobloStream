@@ -310,19 +310,56 @@ object AlanAdi {
         eskiHarita = harita
     }
 
+    // Her eklenti bu dosyanın kendi kopyasını taşır (ayrı sınıf yükleyici): açılışta 25 eklenti listeyi
+    // 25 kez indiriyordu. Uygulama içinde ortak olan System özellikleri üzerinden ilk eklenti indirir,
+    // diğerleri onun sonucunu kullanır. Liste 15 dakikadan eskiyse yeniden indirilir.
+    private const val ORTAK_LISTE = "poblostream.alanadi.liste"
+    private const val ORTAK_ZAMAN = "poblostream.alanadi.zaman"
+    private const val ORTAK_KILIT = "poblostream.alanadi.indiriliyor"
+    private const val ORTAK_OMUR_MS = 15 * 60_000L
+
+    /** Başka bir eklentinin bu süreçte indirdiği taze liste; yoksa null. */
+    private fun ortakListe(): String? {
+        val zaman = System.getProperty(ORTAK_ZAMAN)?.toLongOrNull() ?: return null
+        if (System.currentTimeMillis() - zaman > ORTAK_OMUR_MS) return null
+        return System.getProperty(ORTAK_LISTE)
+    }
+
+    private fun listeyiKullan(metin: String, kaynak: String): Boolean {
+        val j = runCatching { JSONObject(metin) }.getOrNull() ?: return false
+        kaydet(j)
+        liste = j
+        haritayiKur()
+        Log.d(ETIKET, "${j.length()} adres alındı: $kaynak")
+        return true
+    }
+
     private fun indir() {
         try {
+            ortakListe()?.let { if (listeyiKullan(it, "başka eklentinin indirdiği liste")) return }
+            val simdi = System.currentTimeMillis()
+            val kilit = System.getProperties().putIfAbsent(ORTAK_KILIT, simdi.toString()) as? String
+            val bayatKilit = kilit != null && simdi - (kilit.toLongOrNull() ?: 0L) > 20_000
+            if (kilit != null && !bayatKilit) {
+                // Başka eklenti indiriyor: en çok 6 sn onu bekle
+                val son = simdi + 6_000
+                while (System.currentTimeMillis() < son) {
+                    ortakListe()?.let { if (listeyiKullan(it, "başka eklentinin indirdiği liste")) return }
+                    Thread.sleep(100)
+                }
+            } else if (bayatKilit) {
+                System.setProperty(ORTAK_KILIT, simdi.toString())
+            }
             for (kaynak in KAYNAKLAR) {
-                val j = runCatching { JSONObject(oku(kaynak)) }
+                val metin = runCatching { oku(kaynak).also { JSONObject(it) } }
                     .onFailure { Log.w(ETIKET, "$kaynak okunamadı: ${it.message}") }
                     .getOrNull() ?: continue
-                kaydet(j)
-                liste = j
-                haritayiKur()
-                Log.d(ETIKET, "${j.length()} adres alındı: $kaynak")
-                return
+                System.setProperty(ORTAK_LISTE, metin)
+                System.setProperty(ORTAK_ZAMAN, System.currentTimeMillis().toString())
+                if (listeyiKullan(metin, kaynak)) return
             }
         } finally {
+            System.getProperties().remove(ORTAK_KILIT)
             bitti.countDown()
         }
     }

@@ -377,18 +377,25 @@ class DiziPal : MainAPI() {
         val episodesDataJson = Regex("""window\.episodesData\s*=\s*(\{.*?\});\s*window\.""", RegexOption.DOT_MATCHES_ALL)
             .find(htmlText)?.groupValues?.get(1)
 
-        if (episodesDataJson != null && curSeason != null && curEpisode != null) {
+        // 13.12.2026: episodesData yerine oynatıcı adresi doğrudan sayfada
+        // (iframe#player-iframe data-src ya da etkin bölüm kartının data-iframe-url'i)
+        val sayfadakiEmbed = document.selectFirst("iframe#player-iframe")?.attr("data-src")?.takeIf { it.isNotBlank() }
+            ?: document.selectFirst("a.watch-episode-item.is-active")?.attr("data-iframe-url")?.takeIf { it.isNotBlank() }
+            ?: document.select("[data-iframe-url]").firstOrNull { it.attr("href") == data }?.attr("data-iframe-url")
+
+        if ((episodesDataJson != null && curSeason != null && curEpisode != null) || sayfadakiEmbed != null) {
             try {
-                val epObj = JSONObject(episodesDataJson).optJSONObject(curSeason)?.optJSONObject(curEpisode)
+                val epObj = runCatching { JSONObject(episodesDataJson!!).optJSONObject(curSeason!!)?.optJSONObject(curEpisode!!) }.getOrNull()
                 val encPath = epObj?.optString("iframe_url_encrypted")?.takeIf { it.isNotBlank() }
                     ?: epObj?.optString("iframe_url")?.takeIf { it.isNotBlank() }
+                    ?: sayfadakiEmbed?.substringBefore("&autoplay")
                 if (!encPath.isNullOrEmpty()) {
                     val tokenUrl = if (encPath.startsWith("http")) encPath else "${mainUrl.trimEnd('/')}/${encPath.trimStart('/')}"
                     val tokenHtml = EngelAsici.http.get(url = tokenUrl, referer = data, headers = iframeHeaders).text
                     val chunksMatch = Regex("""var\s+_\s*=\s*\[(.*?)\]""", RegexOption.DOT_MATCHES_ALL).find(tokenHtml)?.groupValues?.get(1)
                     val playerUrl = if (chunksMatch != null) {
                         Regex(""""([^"]+)"""").findAll(chunksMatch).mapNotNull { m ->
-                            b64ToBytes(m.groupValues[1])?.toString(Charsets.UTF_8)
+                            b64ToBytes(m.groupValues[1].replace("\\/", "/"))?.toString(Charsets.UTF_8)
                         }.joinToString("")
                     } else {
                         Regex("""<iframe[^>]+src=["']([^"']+)["']""").find(tokenHtml)?.groupValues?.get(1) ?: ""
@@ -408,7 +415,7 @@ class DiziPal : MainAPI() {
                             callback.invoke(
                                 newExtractorLink(
                                     source = this.name,
-                                    name   = "Dizipal (Yedek)",
+                                    name   = "Dizipal",
                                     url    = finalStreamUrl,
                                     type   = if (isDirect) ExtractorLinkType.VIDEO else ExtractorLinkType.M3U8
                                 ) {
@@ -422,6 +429,18 @@ class DiziPal : MainAPI() {
                                 }
                             )
                             foundAny = true
+                            // Oynatıcının altyazıları: var subtitlesData = [{"url":"...","label":"Türkçe"}]
+                            Regex("""var\s+subtitlesData\s*=\s*(\[.*?\]);""", RegexOption.DOT_MATCHES_ALL).find(playerResp)?.groupValues?.get(1)?.let { js ->
+                                runCatching { org.json.JSONArray(js) }.getOrNull()?.let { dizi ->
+                                    for (i in 0 until dizi.length()) {
+                                        val a = dizi.optJSONObject(i) ?: continue
+                                        val u = a.optString("url").ifBlank { continue }
+                                        subtitleCallback.invoke(newSubtitleFile(a.optString("label").ifBlank { "Türkçe" }, u) {
+                                            this.headers = mapOf("Referer" to playerUrl, "User-Agent" to userAgent)
+                                        })
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -728,7 +747,9 @@ class DiziPal : MainAPI() {
 private fun b64ToBytes(s: String): ByteArray? = try {
     val normalized = s.replace('-', '+').replace('_', '/')
         .padEnd((s.length + 3) / 4 * 4, '=')
-    Base64.decode(normalized, Base64.DEFAULT)
+    // Android'in çözücüsü; test ortamında (Android'siz JVM) boş/hata döner, o zaman Java'nınki
+    runCatching { Base64.decode(normalized, Base64.DEFAULT) }.getOrNull()?.takeIf { it.isNotEmpty() }
+        ?: java.util.Base64.getDecoder().decode(normalized)
 } catch (e: Exception) { null }
 
 private fun xorBytes(a: ByteArray, b: ByteArray): ByteArray {

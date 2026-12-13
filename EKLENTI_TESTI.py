@@ -35,6 +35,36 @@ def sonuclar(kaynak=None):
             pass
 
 
+# Bilgisayardan/yurt dışından açılınca 200 dönüp video vermeyen sunucular (TV'de Türkiye'den çalışıyor)
+BILGISAYARDA_VIDEO_VERMEYEN = ("ok.ru", "odnoklassniki.ru", "vidmoly")
+# Kaynak ararken istenen ama video sunucusu olmayan adresler (sonucu etkilemez)
+SITE_DISI_YARDIMCI = ("cloudflare-dns.com", "dns.google", "jsdelivr.net", "githubusercontent.com")
+
+
+def kaynak_sinifi(kaynak, sunucular):
+    """Kaynak gelmemesinin sebebi: ("denenemedi", açıklama) eklenti hatası sayılmaz; ("ariza", açıklama) incelenmeli.
+
+    - Test ortamında eksik kütüphane (NoClassDefFoundError): uygulamada var, testte yok.
+    - Video sunucuları istek aldı ama hiçbiri 2xx vermedi (403, 451, zaman aşımı...): sunucu bilgisayara ya da
+      yurt dışına kapalı (OK.ru, Vidmoly gibi); TV'de denenmeli.
+    - Hiç sunucuya gidilmediyse (oynatıcı bulunamadı) ya da sunucu 2xx verip bağlantı çıkmadıysa: gerçek arıza olabilir.
+    """
+    k = str(kaynak)
+    if "NoClassDefFoundError" in k or "ClassNotFoundException" in k:
+        return "denenemedi", "test ortamında kütüphane eksik (uygulamada var)"
+    sunucular = {h: c for h, c in (sunucular or {}).items() if not h.endswith(SITE_DISI_YARDIMCI)}
+    bilinen = [h for h in sunucular if any(b in h for b in BILGISAYARDA_VIDEO_VERMEYEN)]
+    if bilinen and not any(str(c).startswith("2") for h, c in sunucular.items() if h not in bilinen):
+        return "denenemedi", f"{', '.join(bilinen[:3])} bilgisayardan video vermiyor (TV'de çalışıyor)"
+    if sunucular and not any(str(c).startswith("2") for c in sunucular.values()):
+        ozet = ", ".join(f"{h}: {c}" for h, c in list(sunucular.items())[:4])
+        return "denenemedi", f"video sunucusu bilgisayardan cevap vermedi ({ozet})"
+    if not sunucular:
+        return "ariza", "oynatıcı bulunamadı ya da çözücüsü yok (hiç video sunucusuna gidilmedi)"
+    ozet = ", ".join(f"{h}: {c}" for h, c in list(sunucular.items())[:4])
+    return "ariza", f"sunucu cevap verdi ama bağlantı çıkmadı ({ozet})"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--durum", action="store_true", help="build.gradle.kts status değerini güncelle")
@@ -42,7 +72,7 @@ def main():
     ap.add_argument("--sonuclar", help="test sonuçlarının bulunduğu kopya klasör (varsayılan: bu depo)")
     a = ap.parse_args()
 
-    satirlar, degisen, arama_sorun, kanal_sorun, kaynak_sorun = [], [], [], [], []
+    satirlar, degisen, arama_sorun, kanal_sorun, kaynak_sorun, kaynak_denenemedi = [], [], [], [], [], []
     for s in sonuclar(a.sonuclar):
         ad, durum = s.get("eklenti"), s.get("durum")
         g = KOK / ad / "build.gradle.kts"
@@ -64,7 +94,9 @@ def main():
         satirlar.append((ad, durum, s.get("adres", ""), str(ayrinti).replace("|", "/")[:160], str(arama).replace("|", "/"),
                          str(kaynak).replace("|", "/")))
         if durum == "CALISIYOR" and str(kaynak).startswith(("YOK", "HATA")):
-            kaynak_sorun.append((ad, s.get("ilk", ""), kaynak))
+            sinif, neden = kaynak_sinifi(kaynak, s.get("sunucular"))
+            (kaynak_denenemedi if sinif == "denenemedi" else kaynak_sorun).append((ad, s.get("ilk", ""), neden))
+            kaynak = f"{kaynak} ({'DENENEMEDİ' if sinif == 'denenemedi' else 'ARIZA?'})"
         for kanal, sonuc in (s.get("kanallar") or {}).items():
             if sonuc != "OK":
                 kanal_sorun.append((ad, kanal, sonuc))
@@ -94,8 +126,11 @@ def main():
         if kaynak_sorun:
             r += ["## Video kaynağı gelmeyenler", "", "| Eklenti | İçerik | Sonuç |", "|---|---|---|"]
             r += [f"| {ad} | {i} | {str(k).replace('|', '/')} |" for ad, i, k in kaynak_sorun]
-            r += ["", "Sayfa açılıyor ama oynatıcı kaynağı gelmiyor; site oynatıcısını değiştirmiş olabilir. "
-                  "Bazı video sunucuları bilgisayardan/yurt dışından cevap vermediği için eklenti \"çalışmıyor\" sayılmaz; TV'de deneyin.", ""]
+            r += ["", "Sayfa açılıyor ama oynatıcı kaynağı gelmiyor; site oynatıcısını değiştirmiş olabilir. İncelenmeli.", ""]
+        if kaynak_denenemedi:
+            r += ["## Kaynağı testte denenemeyenler (arıza sayılmaz)", "", "| Eklenti | İçerik | Sebep |", "|---|---|---|"]
+            r += [f"| {ad} | {i} | {str(k).replace('|', '/')} |" for ad, i, k in kaynak_denenemedi]
+            r += ["", "Video sunucusu bilgisayara/yurt dışına kapalı ya da test ortamında bir kütüphane yok; TV'de deneyin.", ""]
         r += ["## Test sonuçları", "", "| Eklenti | Durum | Arama | Kaynak | Adres | Ayrıntı |", "|---|---|---|---|---|---|"]
         r += [f"| {ad} | {d} | {ar} | {kn} | `{adr}` | {ay} |" for ad, d, adr, ay, ar, kn in satirlar]
         r += ["", "Test her eklentide ana sayfadan liste çeker, ilk içeriğin detay sayfasını açar (dizide bölüm listesi boşsa BOZUK) "
@@ -108,7 +143,9 @@ def main():
         with open(cikti, "a", encoding="utf-8") as f:
             f.write(f"degisti={1 if degisen else 0}\n")
     for ad, i, k in kaynak_sorun:
-        print(f"  kaynak gelmeyen: {ad} / {i}: {k}")
+        print(f"  kaynak gelmeyen (incelenmeli): {ad} / {i}: {k}")
+    for ad, i, k in kaynak_denenemedi:
+        print(f"  kaynak denenemedi (arıza değil): {ad} / {i}: {k}")
     for ad, k, sn in kanal_sorun:
         print(f"  açılmayan kanal: {ad} / {k}: {sn}")
     print(f"\n{len(satirlar)} eklenti, durumu değişen: {len(degisen)}")

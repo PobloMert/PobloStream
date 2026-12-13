@@ -189,7 +189,10 @@ class CizgiMaxDonor : MainAPI() {
         return try {
             var padded = rawB64.replace("\\/", "/").replace("\\", "").trim()
             while (padded.length % 4 != 0) padded += "="
-            String(Base64.decode(padded, Base64.DEFAULT), Charsets.UTF_8)
+            // Android'in çözücüsü; test ortamında (Android'siz JVM) boş döner, o zaman Java'nınki
+            val bytes = runCatching { Base64.decode(padded, Base64.DEFAULT) }.getOrNull()?.takeIf { it.isNotEmpty() }
+                ?: java.util.Base64.getDecoder().decode(padded)
+            String(bytes, Charsets.UTF_8)
         } catch (e: Exception) {
             Log.e("CZGM", "Base64 decode error: ${e.message}")
             null
