@@ -1,10 +1,10 @@
 [
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/AnimeciX.png",
-        "fileHash": "sha256-74f5fd5dea5e3a69980e2191d4c8109eaa5e098337cd4a9bf6d2cca47753e2f2",
+        "fileHash": "sha256-27cb494308f9b193e07814d96c53aff5923457fd81a8bdf4e3a8dfa32c206dfb",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 91375,
+        "fileSize": 98278,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -15,7 +15,7 @@
         "tvTypes": [
             "Anime"
         ],
-        "version": 25,
+        "version": 26,
         "internalName": "AnimeciX",
         "description": "AnimeciX, animeleri ke\u015ffedebilece\u011finiz ve animeler hakk\u0131nda her \u015feyi \u00f6\u011frenebilece\u011finiz bir payla\u015f\u0131m platformudur.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/AnimeciX.cs3",
@@ -23,10 +23,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/AsyaWatch.png",
-        "fileHash": "sha256-eb2d0cf672d16ae09ed59154b2789d28187e181a9c1c86f4e597660d76815119",
+        "fileHash": "sha256-2cb682a7a8ebcbd76de6ede7dc99c269b38fe6c7f2ca3cd8feef21857ef62f84",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 100608,
+        "fileSize": 104695,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -37,18 +37,18 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 14,
+        "version": 15,
         "internalName": "AsyaWatch",
-        "description": "Asyawatch. Son de\u011fi\u015fiklik (26.11.2026): v8\u2013v11: yeni site yap\u0131s\u0131, sayfa korumas\u0131 ve oynat\u0131c\u0131 d\u00fczeltmeleri.",
+        "description": "Asyawatch. Son de\u011fi\u015fiklik (13.12.2026): yeniden \u00e7al\u0131\u015f\u0131yor. Site kart tasar\u0131m\u0131n\u0131 ve oynat\u0131c\u0131n\u0131n yerini de\u011fi\u015ftirmi\u015fti: ana sayfa ve arama bo\u015f geliyordu, diziler film gibi a\u00e7\u0131l\u0131p b\u00f6l\u00fcmleri\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/AsyaWatch.cs3",
         "name": "AsyaWatch"
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/BelgeselX.png",
-        "fileHash": "sha256-daa3463b7fa345e25c01429a8b8f8ad71760cc6f2287817aef93d5f29ef57637",
+        "fileHash": "sha256-6416e38e2c4e9326a2698462056ef9f8265508e1de0a9bdb8d5c6377e85331bd",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 91089,
+        "fileSize": 98495,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -58,7 +58,7 @@
         "tvTypes": [
             "Documentary"
         ],
-        "version": 18,
+        "version": 19,
         "internalName": "BelgeselX",
         "description": "En yeni belgeseller, t\u00fcrk\u00e7e altyaz\u0131l\u0131 yada dublaj olarak 1080p kalitesinde HD belgesel izle. Son de\u011fi\u015fiklik (26.11.2026): b\u00f6l\u00fcm y\u00f6nlendirmesinde 403 hatas\u0131 giderildi.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/BelgeselX.cs3",
@@ -66,10 +66,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/CizgiMax.png",
-        "fileHash": "sha256-09a726cb8d97f5c704d6b5fd0d6e51f5db3ae2e00204f91d372b9822de8501c5",
+        "fileHash": "sha256-d939c6f2f5703ad8b00e9e75bb60d6a5a4e318ec81a08478875789a14d9ac8fe",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 121189,
+        "fileSize": 128762,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -78,7 +78,7 @@
         "tvTypes": [
             "Cartoon"
         ],
-        "version": 13,
+        "version": 14,
         "internalName": "CizgiMax",
         "description": "\u00c7izgiMax ile \u00c7izgi Film izlemek art\u0131k daha kolay, donmadan full hd ve reklams\u0131z bir sitedir, i\u00e7erisinde 700 den fazla \u00e7izgi film olan, Bu site bu i\u015fi profesyonelce yap\u0131yor.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/CizgiMax.cs3",
@@ -86,10 +86,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/Ddizi.png",
-        "fileHash": "sha256-2200baf4e19145f50db237f02070aa1a35468aeaa8109a031c50761ca25b6fac",
+        "fileHash": "sha256-bc570af3f169c9d85de569ef7608b0ffaf3f639e28f44a24c2ff37e04c21dcef",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 86018,
+        "fileSize": 92959,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -99,7 +99,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 15,
+        "version": 16,
         "internalName": "Ddizi",
         "description": "DDizi.tel i\u00e7in Cloudstream eklentisi",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/Ddizi.cs3",
@@ -107,10 +107,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziBox.png",
-        "fileHash": "sha256-84d662adb80b6fe712b2ad19914b11cc3ee4b0604f9047f8b8c18813c58e406d",
+        "fileHash": "sha256-173ff78b9ee27965f32930962476ffde5f4b23a1be0e1d7573a9fae9f785488b",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 87882,
+        "fileSize": 94572,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -119,7 +119,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 29,
+        "version": 30,
         "internalName": "DiziBox",
         "description": "Yabanc\u0131 Dizi izle, T\u00fcm yabanc\u0131 dizilerin yeni ve eski sezonlar\u0131n\u0131 full hd izleyebilece\u011finiz elit site. Son de\u011fi\u015fiklik (29.11.2026): TV art\u0131k sitenin masa\u00fcst\u00fc sayfas\u0131n\u0131 al\u0131yor; a\u00e7\u0131klama ve oyuncular g\u00f6r\u00fcn\u00fcyor. Sayfalar eklentiye ~800 KB yerine ~35\u201375 KB olarak aktar\u0131l\u0131yor (sitenin g\u00f6m\u00fcl\u00fc\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziBox.cs3",
@@ -127,10 +127,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziKorea.png",
-        "fileHash": "sha256-491bf36b4c8fdc976695447a93ecafc7ff0e1ca3dcdeac87ebcc2090816fc05f",
+        "fileHash": "sha256-67f4a11f541468cf0e734c8776f6673be674e9ed59b97fdfe0514b1fe58bc027",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 86326,
+        "fileSize": 93239,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -141,7 +141,7 @@
         "tvTypes": [
             "AsianDrama"
         ],
-        "version": 45,
+        "version": 46,
         "internalName": "DiziKorea",
         "description": "En G\u00fcncel Kore Dizileri izleme Sitesi. Son de\u011fi\u015fiklik (05.12.2026): site yeni oynat\u0131c\u0131ya (vixolity) ge\u00e7ince filmler/b\u00f6l\u00fcmler a\u00e7\u0131lm\u0131yordu; art\u0131k oynat\u0131l\u0131yor, T\u00fcrk\u00e7e/\u0130ngilizce/Almanca altyaz\u0131larla.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziKorea.cs3",
@@ -149,10 +149,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/Dizilla.png",
-        "fileHash": "sha256-6fa63cf4c9de4a4fe931694bf2254c879f19a0a35bc74a3bc9b4d2276ddc1fa9",
+        "fileHash": "sha256-2f0ca58fed61c248ad6862f823cc7fac7ee4be630116cc72452ded09b3dcb7b4",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 93405,
+        "fileSize": 96398,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -162,18 +162,18 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 48,
+        "version": 49,
         "internalName": "Dizilla",
-        "description": "Dizilla t\u00fcm yabanc\u0131 dizileri \u00fccretsiz olarak T\u00fcrk\u00e7e Dublaj ve altyaz\u0131l\u0131 se\u00e7enekleri ile 1080P kalite izleyebilece\u011finiz yeni nesil yabanc\u0131 dizi izleme siteniz. Son de\u011fi\u015fiklik (05.12.2026): \"Yeni Eklenen B\u00f6l\u00fcmler\" raf\u0131ndaki diziler b\u00f6l\u00fcms\u00fcz a\u00e7\u0131l\u0131yordu (b\u00f6l\u00fcm adresi dizi adresi san\u0131l\u0131yordu); art\u0131k dizi t\u00fcm b\u00f6l\u00fcmleriyle a\u00e7\u0131l\u0131yor.",
+        "description": "Dizilla t\u00fcm yabanc\u0131 dizileri \u00fccretsiz olarak T\u00fcrk\u00e7e Dublaj ve altyaz\u0131l\u0131 se\u00e7enekleri ile 1080P kalite izleyebilece\u011finiz yeni nesil yabanc\u0131 dizi izleme siteniz. Son de\u011fi\u015fiklik (13.12.2026): video yeniden a\u00e7\u0131l\u0131yor. Video sunucusu (pichive) her sayfada de\u011fi\u015fen bir do\u011frulama \u015fifresi istiyor; eklenti \u015fifrenin eski halini sabit kulland\u0131\u011f\u0131 i\u00e7in\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/Dizilla.cs3",
         "name": "Dizilla"
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziMom.png",
-        "fileHash": "sha256-e40131c3ea0eb3bdaf5454daa383819cf8dd7f2c39bb5325db601299fb4d4dc3",
+        "fileHash": "sha256-3f6dfdd8069b6d94b0d52485520e060c7d910e3df0ea5ed8147a46e0631b618b",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 96316,
+        "fileSize": 104470,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -183,7 +183,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 46,
+        "version": 47,
         "internalName": "DiziMom",
         "description": "Binlerce yerli yabanc\u0131 dizi ar\u015fivi, t\u00fcm sezonlar, kesintisiz b\u00f6l\u00fcmler. Sadece dizi izle, Dizimom heryerde seninle!. Son de\u011fi\u015fiklik (05.12.2026): site yeni video sunucusuna (hlsmoly) ge\u00e7ince b\u00f6l\u00fcmler a\u00e7\u0131lm\u0131yordu; art\u0131k oynat\u0131l\u0131yor.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziMom.cs3",
@@ -191,10 +191,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziPal.png",
-        "fileHash": "sha256-8dba7d56a93af297f5e2a55ff9b1d383223d42ea6ec01e68001ec3504227e3ef",
+        "fileHash": "sha256-4f33fe2ece343cbeae889c3fd9adbdcb794677d1f5d691e6370a2f61ad975226",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 108636,
+        "fileSize": 118923,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -206,18 +206,18 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 38,
+        "version": 39,
         "internalName": "DiziPal",
-        "description": "en yeni dizileri g\u00fcvenli ve h\u0131zl\u0131 \u015fekilde sunar.",
+        "description": "en yeni dizileri g\u00fcvenli ve h\u0131zl\u0131 \u015fekilde sunar. Son de\u011fi\u015fiklik (13.12.2026): site yeni bir oynat\u0131c\u0131ya ge\u00e7mi\u015fti, b\u00f6l\u00fcmlerde video bulunam\u0131yordu. Yeni oynat\u0131c\u0131 destekleniyor; T\u00fcrk\u00e7e altyaz\u0131 da geliyor.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziPal.cs3",
         "name": "DiziPal"
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziPalOrijinal.png",
-        "fileHash": "sha256-861a7c6dc692246f666465ce1556b50eb0c021dc19437cf15426b9e38e5ec278",
+        "fileHash": "sha256-5cb19f47ecd95bd5a5f2e876891cf780e162d71bccde0deb139216fa8e6ea7c1",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 102584,
+        "fileSize": 110263,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -230,18 +230,18 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 4,
+        "version": 5,
         "internalName": "DiziPalOrijinal",
-        "description": "Dizipal Orijinal (dizipal1599.com): yabanc\u0131 dizi ve filmler. Cloudflare do\u011frulamas\u0131 uygulama taraf\u0131ndan ge\u00e7ilir. Son de\u011fi\u015fiklik (12.12.2026): adres dizipal1603.com (1599, 1601 ve 1602 eski adres olarak y\u00f6nlendiriliyor).",
+        "description": "Dizipal Orijinal (dizipal1599.com): yabanc\u0131 dizi ve filmler. Cloudflare do\u011frulamas\u0131 uygulama taraf\u0131ndan ge\u00e7ilir. Son de\u011fi\u015fiklik (13.12.2026): arama TV'de bazen hi\u00e7 sonu\u00e7 vermiyordu (Cloudflare do\u011frulama isteyince arama sessizce bo\u015f d\u00f6n\u00fcyordu). Arama da art\u0131k sayfalar gibi gerekince g\u00f6r\u00fcnmez\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziPalOrijinal.cs3",
         "name": "DiziPalOrijinal"
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziYou.png",
-        "fileHash": "sha256-304ee54d946de7f876c4b9b8b97e3da6cb2395948c48d9fff2faef85af93cfdc",
+        "fileHash": "sha256-2481c29db2fa02bfe98ab9cfe67bd22880e6f1ea557b22eaec23f955db1bc3aa",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 81615,
+        "fileSize": 89371,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -252,7 +252,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 28,
+        "version": 29,
         "internalName": "DiziYou",
         "description": "Diziyou en kaliteli T\u00c3\u00bcrk\u00c3\u00a7e dublaj ve altyaz\u00c4\u00b1l\u00c4\u00b1 yabanc\u00c4\u00b1 dizi izleme sitesidir. G\u00c3\u00bcncel ve efsanevi dizileri 1080p Full HD kalitede izlemek i\u00c3\u00a7in hemen t\u00c4\u00b1kla!",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziYou.cs3",
@@ -260,10 +260,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DMax.png",
-        "fileHash": "sha256-d6a862a34cb4314f96414cb2830dd142e93fe4ed75c5b1c75dac51411af73dfe",
+        "fileHash": "sha256-b80e42c5dfb081d1be4760d0c7acb24dc8b71f67e6b9d316382bfc2da9ff7e07",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 80093,
+        "fileSize": 87896,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -273,7 +273,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 6,
+        "version": 7,
         "internalName": "DMax",
         "description": "DMAX dizi ve programlar\u0131n\u0131 takip etmek i\u00e7in ziyaret edin. DMAX dizi ve programlar\u0131n\u0131 tek par\u00e7a ve hd kalitesiyle izleyin.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DMax.cs3",
@@ -281,10 +281,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/FullHDFilm.png",
-        "fileHash": "sha256-61952d41558ba0ec6672f58a2cd6925485d31eaeb09731f4ff1192c6af90cf71",
+        "fileHash": "sha256-5edabf1b557b18fbd587fa36debc0d07a45c424356fff08874e1dbce8a020674",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 85556,
+        "fileSize": 92421,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -294,7 +294,7 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 40,
+        "version": 41,
         "internalName": "FullHDFilm",
         "description": "Fullhdfilm ile en yeni vizyon filmler Full HD ve kesintisiz film sizlerle. \u00d6zg\u00fcn film ar\u015fivimizle en \u00fcst\u00fcn kaliteli film izle keyfini sunuyoruz. Son de\u011fi\u015fiklik (05.12.2026): filmdeki t\u00fcm oynat\u0131c\u0131 se\u00e7enekleri (dublaj ve altyaz\u0131l\u0131 ayr\u0131) kaynak olarak geliyor. Yeni raflar: Son Eklenenler, T\u00fcrk\u00e7e Dublaj, K\u00fclt Filmler, M\u00fczikal, Spor,\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/FullHDFilm.cs3",
@@ -302,10 +302,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/FullHDFilmizlesene.png",
-        "fileHash": "sha256-c8bf80dde1cd9c25f928a2078a6bbbb22cfe9d362c72fba5e63a5351d9ce90ed",
+        "fileHash": "sha256-d08ee81c86dbc8785e9fc42f54f8167ee1793c6a0b3f657a4da7566e1d53641c",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 105666,
+        "fileSize": 113374,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -314,7 +314,7 @@
         "tvTypes": [
             "Movie"
         ],
-        "version": 33,
+        "version": 34,
         "internalName": "FullHDFilmizlesene",
         "description": "Sinema zevkini evinize kadar getirdik. T\u00fcrkiye'nin lider Film sitesinde, en yeni filmleri Full HD izleyin. Son de\u011fi\u015fiklik (05.12.2026): site adresleri de\u011fi\u015fince bo\u015falan raflar yeni adreslerle d\u00fczeldi (En \u00c7ok \u0130zlenen kald\u0131r\u0131ld\u0131, site sildi); T\u00fcrk\u00e7e Dublaj, T\u00fcrk\u00e7e Altyaz\u0131l\u0131, Dual, 4K ve yeni\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/FullHDFilmizlesene.cs3",
@@ -322,10 +322,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/HDFilmCehennemi.png",
-        "fileHash": "sha256-bc57c093d681ad880b3181de4d77694682cfc74b33db6c1c54cd569992a329af",
+        "fileHash": "sha256-007fbf42d7a55aee9bf2b4522875024677c3b61e8673940877ac31c794163ea4",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 216490,
+        "fileSize": 224067,
         "status": 0,
         "language": "tr",
         "authors": [
@@ -337,7 +337,7 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 69,
+        "version": 70,
         "internalName": "HDFilmCehennemi",
         "description": "T\u00c3\u00bcrkiye'nin en h\u00c4\u00b1zl\u00c4\u00b1 hd film izleme sitesi. Son de\u011fi\u015fiklik (29.11.2026): Cloudflare \u00e7\u0131k\u0131nca kullan\u0131lan g\u00f6r\u00fcnmez taray\u0131c\u0131 masa\u00fcst\u00fc kimli\u011fiyle geziniyor; TV, eklentilerin yaz\u0131ld\u0131\u011f\u0131 ve test edildi\u011fi sayfan\u0131n ayn\u0131s\u0131n\u0131 al\u0131yor (mobil\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/HDFilmCehennemi.cs3",
@@ -345,10 +345,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/JetFilmizle.png",
-        "fileHash": "sha256-1de1e4bdea253db9823f3bacf3378e3916e0ad48378f0d784875a557d32213eb",
+        "fileHash": "sha256-cd400f6ba0c0e6c887bf03eeb9715595d783f26d612b08d64e140b6e9752c4a9",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 97151,
+        "fileSize": 105402,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -359,7 +359,7 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 50,
+        "version": 51,
         "internalName": "JetFilmizle",
         "description": "Binlerce Film \u0130zleme Se\u00e7ene\u011fiyle En \u0130yi Film \u0130zleme Sitesi. Son de\u011fi\u015fiklik (05.12.2026): diziler de a\u00e7\u0131l\u0131yor (Yabanc\u0131/Yerli Diziler raflar\u0131, b\u00f6l\u00fcmler). Her filmde sitenin b\u00fct\u00fcn kaynaklar\u0131 ayr\u0131 ayr\u0131 listeleniyor (\"Dublaj \u00b7 \u2026\" / \"Altyaz\u0131l\u0131 \u00b7 \u2026\"):\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/JetFilmizle.cs3",
@@ -367,10 +367,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/KisaDiziler.png",
-        "fileHash": "sha256-ce7fd4b92b8235c123d3051ad306ff50c9eba191c9a42b1f6e1b1e8243c8d809",
+        "fileHash": "sha256-fbc884ed8604050f51eb1b48e4aefc8a5f7299525e2afe9382bfa79d203164c2",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 117857,
+        "fileSize": 124702,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -380,7 +380,7 @@
             "TvSeries",
             "AsianDrama"
         ],
-        "version": 3,
+        "version": 4,
         "internalName": "KisaDiziler",
         "description": "K\u0131sa diziler (dikey mini diziler): Shortizle, Mini Dizi \u0130zle ve DramaDizim. T\u00fcrk\u00e7e altyaz\u0131l\u0131 ve dublajl\u0131, siteler \u00fccretsiz yay\u0131nl\u0131yor. Son de\u011fi\u015fiklik (29.11.2026): ana sayfan\u0131n ba\u015f\u0131nda \u00fc\u00e7 sitenin dublajl\u0131 dizilerini toplayan T\u00fcrk\u00e7e Dublaj raf\u0131. Ayn\u0131 dizi birden \u00e7ok sitede varsa tek dizi olarak g\u00f6r\u00fcn\u00fcyor; b\u00f6l\u00fcmde her\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/KisaDiziler.cs3",
@@ -388,10 +388,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/KultFilmler.png",
-        "fileHash": "sha256-340abc39d9f76b433717a521ea109800e4edbcb6f58c5ae9b6734eafd438dd44",
+        "fileHash": "sha256-fc3ab6f19fbbc7d975ec6e6e161cfb05f91bcb41b84174d1407e62cce2f88c75",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 86666,
+        "fileSize": 93496,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -401,7 +401,7 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 20,
+        "version": 21,
         "internalName": "KultFilmler",
         "description": "K\u00fclt Filmler \u00f6zenle en iyi filmleri derler ve iyi bir altyaz\u0131l\u0131 film izleme deneyimi sunmay\u0131 ama\u00e7lar. Son de\u011fi\u015fiklik (05.12.2026): Diziler, Mini Diziler ve Western raflar\u0131 eklendi. Site yeni tasar\u0131ma ge\u00e7ince dizilerin b\u00f6l\u00fcm listesi ve t\u00fcrler bo\u015f geliyordu, d\u00fczeldi.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/KultFilmler.cs3",
@@ -409,10 +409,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/RareFilmm.png",
-        "fileHash": "sha256-e7f6f52aaaca2326281f5ed9c3cdc45ec2ad0af9aed7b4507ac91bbe58cb3f33",
+        "fileHash": "sha256-dc0ea8f619cf66fd1cf1a520e456b946c7354ca30b3ce1431e80ac9d0bdebc5c",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 76848,
+        "fileSize": 84879,
         "status": 1,
         "language": "en",
         "authors": [
@@ -421,7 +421,7 @@
         "tvTypes": [
             "Movie"
         ],
-        "version": 6,
+        "version": 7,
         "internalName": "RareFilmm",
         "description": "The Cave of Forgotten Films",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/RareFilmm.cs3",
@@ -429,10 +429,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/SinemaCX.png",
-        "fileHash": "sha256-040d5da23f28e9a4f163d9e9239bf59814d9f2c9fa332df6f29161e9504add38",
+        "fileHash": "sha256-a4824263d04016302fc212c485222382e7d198e6761413bb7dfb6907db4949a1",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 87121,
+        "fileSize": 93849,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -443,7 +443,7 @@
         "tvTypes": [
             "Movie"
         ],
-        "version": 29,
+        "version": 30,
         "internalName": "SinemaCX",
         "description": "G\u00fcncel ve en iyi yabanc\u0131 filmleri y\u00fcksek g\u00f6r\u00fcnt\u00fc kalitesinde, T\u00fcrk\u00e7e dublaj ve altyaz\u0131 se\u00e7enekleriyle filmleri full izleyin. Son de\u011fi\u015fiklik (05.12.2026): T\u00fcrk\u00e7e Dublaj, T\u00fcrk\u00e7e Altyaz\u0131l\u0131, Netflix, Marvel, HBO, Amazon raflar\u0131 ve eksik t\u00fcrler eklendi.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/SinemaCX.cs3",
@@ -451,10 +451,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/SporTV.png",
-        "fileHash": "sha256-aa79a992cb82760e08c325b97dbe0628da4121b7caff9c2f8b525814fe49ebb1",
+        "fileHash": "sha256-e38ca5bdd74153f8416386501c2dc1d0ba9abd277a2cd0b405c5cbaf71f36d18",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 94099,
+        "fileSize": 102814,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -463,18 +463,18 @@
         "tvTypes": [
             "Live"
         ],
-        "version": 4,
+        "version": 5,
         "internalName": "SporTV",
-        "description": "Spor kanallar\u0131n\u0131n kendi sitelerinden \u00fccretsiz yay\u0131nlad\u0131\u011f\u0131 canl\u0131 yay\u0131nlar: TRT Spor, TRT Spor Y\u0131ld\u0131z, A Spor, HT Spor, TRT 1, TV8, TJK TV, TAY TV. Kanal listesi depodaki JSON'dan okunur. Son de\u011fi\u015fiklik (28.11.2026): TRT 1 (milli ma\u00e7lar) ve TV8 (Avrupa kupas\u0131 ma\u00e7lar\u0131) eklendi; \"Ma\u00e7 Yay\u0131nlayan Kanallar\" grubu.",
+        "description": "Spor kanallar\u0131n\u0131n kendi sitelerinden \u00fccretsiz yay\u0131nlad\u0131\u011f\u0131 canl\u0131 yay\u0131nlar: TRT Spor, TRT Spor Y\u0131ld\u0131z, A Spor, HT Spor, TRT 1, TV8, TJK TV, TAY TV. Kanal listesi depodaki JSON'dan okunur. Son de\u011fi\u015fiklik (13.12.2026): yay\u0131n saatleri d\u0131\u015f\u0131ndaki kanallarda (\u00f6r. TJK TV gece) anlams\u0131z oynat\u0131c\u0131 hatas\u0131 yerine \"kanal bu saatte yay\u0131nda olmayabilir\" mesaj\u0131 \u00e7\u0131k\u0131yor; yay\u0131n\u0131n g\u00f6r\u00fcnt\u00fc\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/SporTV.cs3",
         "name": "SporTV"
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/TLCtr.png",
-        "fileHash": "sha256-6a1633c849c132aa3c58be8644e4784a6ee1bd531f357abf5e571a61e388329d",
+        "fileHash": "sha256-86dbc024f0b25b085b02192f347dcaa5b79ee2eaffc7d0d26a45de3e5a4d6b2f",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 80169,
+        "fileSize": 87938,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -485,7 +485,7 @@
         "tvTypes": [
             "Movie"
         ],
-        "version": 21,
+        "version": 22,
         "internalName": "TLCtr",
         "description": "TLC tr",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/TLCtr.cs3",
@@ -493,10 +493,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/TurkAnime.png",
-        "fileHash": "sha256-1e62f4567414c6617313328d42c7996712b284266f0d2065dc03991e35fe1c47",
+        "fileHash": "sha256-7a7e02b8a763e5921d7e3f6dcda6f322e408fce0a71c5014d8603656ebab0f8d",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 79425,
+        "fileSize": 87188,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -506,7 +506,7 @@
         "tvTypes": [
             "Anime"
         ],
-        "version": 20,
+        "version": 21,
         "internalName": "TurkAnime",
         "description": "T\u00fcrk Anime TV - T\u00fcrkiye'nin Online Anime izleme sitesi.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/TurkAnime.cs3",
@@ -514,10 +514,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/TvDiziler.png",
-        "fileHash": "sha256-223a013740db4a57486c080c2fdbaf5bcc2950abf2174c0809fd4f120ad2b511",
+        "fileHash": "sha256-03315bbde7ae404c31ebf6c61906c5cd4d462d544312e617bbc064d4765fb7a1",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 93118,
+        "fileSize": 100435,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -527,7 +527,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 8,
+        "version": 9,
         "internalName": "TvDiziler",
         "description": "\u00dccretsiz yerli dizi izleme sitesi en pop\u00fcler dizileri tek par\u00e7a hd kalitesiyle ve reklams\u0131z bedava olarak buradan tv dizileri izleyin.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/TvDiziler.cs3",
