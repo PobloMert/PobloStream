@@ -7,11 +7,6 @@ class Hotlinger : ContentX() {
     override var mainUrl = "https://hotlinger.com"
 }
 
-class FourCX : ContentX() {
-    override var name    = "FourCX"
-    override var mainUrl = "https://four.contentx.me"
-}
-
 class PlayRu : ContentX() {
     override var name    = "PlayRu"
     override var mainUrl = "https://playru.net"

@@ -3,7 +3,7 @@ version = 69
 cloudstream {
     authors     = listOf("hexated", "keyiflerolsun", "Ahmet")
     language    = "tr"
-    description = "TÃ¼rkiye'nin en hÄ±zlÄ± hd film izleme sitesi"
+    description = "Türkiye'nin en hızlı hd film izleme sitesi"
 
     /**
      * Status int as the following:

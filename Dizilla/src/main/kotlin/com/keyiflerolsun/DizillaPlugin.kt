@@ -11,9 +11,7 @@ class DizillaPlugin: Plugin() {
         openSettings = { AlanAdi.ayarEkrani(it, "Dizilla") } // eklenti ayarı: site adresini elle değiştirme
         WebViewVekili.kur(context) // TarayiciGetir (Cloudflare) için
         registerMainAPI(Dizilla())
-        registerExtractorAPI(ContentX())
         registerExtractorAPI(Hotlinger())
-        registerExtractorAPI(FourCX())
         registerExtractorAPI(PlayRu())
         registerExtractorAPI(FourPlayRu())
         registerExtractorAPI(FourPichive())

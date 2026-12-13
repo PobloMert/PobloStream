@@ -8,6 +8,8 @@ import com.lagradost.cloudstream3.SubtitleFile
 import com.lagradost.cloudstream3.app
 import com.lagradost.cloudstream3.utils.*
 
+// 13.12.2026: contentx.me ve four.contentx.me alan adları artık yok (NXDOMAIN); ContentX ve FourCX
+// kayıttan çıkarıldı. Sınıf, aynı oynatıcıyı kullanan Hotlinger / PlayRu / Pichive için taban olarak duruyor.
 open class ContentX : ExtractorApi() {
     override val name            = "ContentX"
     override val mainUrl         = "https://contentx.me"
