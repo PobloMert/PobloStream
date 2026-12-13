@@ -149,10 +149,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/Dizilla.png",
-        "fileHash": "sha256-2f0ca58fed61c248ad6862f823cc7fac7ee4be630116cc72452ded09b3dcb7b4",
+        "fileHash": "sha256-b2b4bcdbedf7824d82e71973d22e0f1dd16db4327bde6c324dad4d33f1f8302e",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 96398,
+        "fileSize": 96246,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -162,7 +162,7 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 49,
+        "version": 50,
         "internalName": "Dizilla",
         "description": "Dizilla t\u00fcm yabanc\u0131 dizileri \u00fccretsiz olarak T\u00fcrk\u00e7e Dublaj ve altyaz\u0131l\u0131 se\u00e7enekleri ile 1080P kalite izleyebilece\u011finiz yeni nesil yabanc\u0131 dizi izleme siteniz. Son de\u011fi\u015fiklik (13.12.2026): video yeniden a\u00e7\u0131l\u0131yor. Video sunucusu (pichive) her sayfada de\u011fi\u015fen bir do\u011frulama \u015fifresi istiyor; eklenti \u015fifrenin eski halini sabit kulland\u0131\u011f\u0131 i\u00e7in\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/Dizilla.cs3",
@@ -238,7 +238,7 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziYou.png",
-        "fileHash": "sha256-2481c29db2fa02bfe98ab9cfe67bd22880e6f1ea557b22eaec23f955db1bc3aa",
+        "fileHash": "sha256-22bc611ab5919b2dc77abe37b8efbecb6ff99ca1bc8869141d92cf135a73ea9e",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
         "fileSize": 89371,
@@ -252,9 +252,9 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 29,
+        "version": 30,
         "internalName": "DiziYou",
-        "description": "Diziyou en kaliteli T\u00c3\u00bcrk\u00c3\u00a7e dublaj ve altyaz\u00c4\u00b1l\u00c4\u00b1 yabanc\u00c4\u00b1 dizi izleme sitesidir. G\u00c3\u00bcncel ve efsanevi dizileri 1080p Full HD kalitede izlemek i\u00c3\u00a7in hemen t\u00c4\u00b1kla!",
+        "description": "Diziyou en kaliteli T\u00fcrk\u00e7e dublaj ve altyaz\u0131l\u0131 yabanc\u0131 dizi izleme sitesidir. G\u00fcncel ve efsanevi dizileri 1080p Full HD kalitede izlemek i\u00e7in hemen t\u0131kla!",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziYou.cs3",
         "name": "DiziYou"
     },
@@ -322,7 +322,7 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/HDFilmCehennemi.png",
-        "fileHash": "sha256-007fbf42d7a55aee9bf2b4522875024677c3b61e8673940877ac31c794163ea4",
+        "fileHash": "sha256-63c618f57a34debee8321cb5d69a2b228c2e18b707e3fd64e941366bf21f364d",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
         "fileSize": 224067,
@@ -337,9 +337,9 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 70,
+        "version": 71,
         "internalName": "HDFilmCehennemi",
-        "description": "T\u00c3\u00bcrkiye'nin en h\u00c4\u00b1zl\u00c4\u00b1 hd film izleme sitesi. Son de\u011fi\u015fiklik (29.11.2026): Cloudflare \u00e7\u0131k\u0131nca kullan\u0131lan g\u00f6r\u00fcnmez taray\u0131c\u0131 masa\u00fcst\u00fc kimli\u011fiyle geziniyor; TV, eklentilerin yaz\u0131ld\u0131\u011f\u0131 ve test edildi\u011fi sayfan\u0131n ayn\u0131s\u0131n\u0131 al\u0131yor (mobil\u2026",
+        "description": "T\u00fcrkiye'nin en h\u0131zl\u0131 hd film izleme sitesi. Son de\u011fi\u015fiklik (29.11.2026): Cloudflare \u00e7\u0131k\u0131nca kullan\u0131lan g\u00f6r\u00fcnmez taray\u0131c\u0131 masa\u00fcst\u00fc kimli\u011fiyle geziniyor; TV, eklentilerin yaz\u0131ld\u0131\u011f\u0131 ve test edildi\u011fi sayfan\u0131n ayn\u0131s\u0131n\u0131 al\u0131yor (mobil\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/HDFilmCehennemi.cs3",
         "name": "HDFilmCehennemi"
     },
