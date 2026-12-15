@@ -3,7 +3,7 @@ version = 4
 cloudstream {
     authors     = listOf("keyiflerolsun", "muratcesmecioglu", "feroxx", "Ahmet")
     language    = "tr"
-    description = "Dizipal Orijinal (dizipal1599.com): yabancı dizi ve filmler. Cloudflare doğrulaması uygulama tarafından geçilir."
+    description = "Dizipal Orijinal: yabancı dizi ve filmler. Türkçe ses için oynatıcıda Parçalar > Ses parçaları > Türkçe. Cloudflare doğrulaması uygulama tarafından geçilir."
 
     /**
      * Status int as the following:

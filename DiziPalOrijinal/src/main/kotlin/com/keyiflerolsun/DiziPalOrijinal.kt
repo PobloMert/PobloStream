@@ -33,7 +33,7 @@ import org.jsoup.Jsoup
 import org.jsoup.nodes.Element
 
 class DiziPalOrijinal : MainAPI() {
-    override var mainUrl              = AlanAdi.al("DiziPalOrijinal", "https://dizipal1599.com")
+    override var mainUrl              = AlanAdi.al("DiziPalOrijinal", "https://dizipal1604.com")
     override var name                 = "DiziPal Orijinal"
     override val hasMainPage          = true
     override var lang                 = "tr"
