@@ -62,14 +62,13 @@ class Dizilla : MainAPI() {
         "${mainUrl}/tum-bolumler"       to "Yeni Eklenen Bölümler",
         "${mainUrl}/arsiv"              to "Yeni Eklenen Diziler",
         "${mainUrl}/dizi-turu/aile"     to "Aile",
-        "${mainUrl}/dizi-turu/aksiyon"  to "Aksiyon",
-        "${mainUrl}/dizi-turu/bilim-kurgu" to "Bilim Kurgu",
+        // Site Aksiyon/Macera ve Bilim Kurgu/Fantastik türlerinde aynı listeyi gösteriyor: tek satır
+        "${mainUrl}/dizi-turu/aksiyon"  to "Aksiyon & Macera",
+        "${mainUrl}/dizi-turu/bilim-kurgu" to "Bilim Kurgu & Fantastik",
         "${mainUrl}/dizi-turu/dram"     to "Dram",
-        "${mainUrl}/dizi-turu/fantastik" to "Fantastik",
         "${mainUrl}/dizi-turu/gerilim"  to "Gerilim",
         "${mainUrl}/dizi-turu/komedi"   to "Komedi",
         "${mainUrl}/dizi-turu/korku"    to "Korku",
-        "${mainUrl}/dizi-turu/macera"   to "Macera",
         "${mainUrl}/dizi-turu/romantik" to "Romantik",
     )
 

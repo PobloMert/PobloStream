@@ -43,7 +43,8 @@ class DMax : MainAPI() {
         "${mainUrl}/kesfet/spor"      to "Spor",
         "${mainUrl}/kesfet/belgesel"      to "Belgesel",
         "${mainUrl}/kesfet/nasil-yapiliyor"      to "Nasıl Yapılıyor?",
-        "${mainUrl}/kesfet/popcorn-kusagi"      to "Popcorn Kuşağı",    )
+        "${mainUrl}/kesfet/filmler"      to "Filmler",   // 2026-12: Popcorn Kuşağı kaldırıldı
+    )
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         if (page > 1) {

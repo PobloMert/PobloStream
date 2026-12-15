@@ -30,12 +30,12 @@ class DiziKorea : MainAPI() {
 
 
     override val mainPage = mainPageOf(
-        "${mainUrl}/kore-dizileri-izle-dq1/sayfa/"  to "Kore Dizileri",   // 2026-11: -dq → -dq1
-        "${mainUrl}/japon-dizileri/sayfa/"          to "Japon Dizileri",
+        "${mainUrl}/kore-dizileri-izle-dq2/sayfa/"  to "Kore Dizileri",   // 2026-12: -dq1 → -dq2
+        "${mainUrl}/japon-dizileri-izle/sayfa/"     to "Japon Dizileri",
         "${mainUrl}/kore-filmleri-izle-dq/sayfa/" to "Kore Filmleri",
-        "${mainUrl}/tayland-dizileri/sayfa/"    to "Tayland Dizileri",
+        "${mainUrl}/tayland-dizileri-izle/sayfa/" to "Tayland Dizileri",
         "${mainUrl}/tayland-filmleri/sayfa/"    to "Tayland Filmleri",
-        "${mainUrl}/cin-dizileri/sayfa/"        to "Çin Dizileri",
+        "${mainUrl}/cin-dizileri-izle/sayfa/"   to "Çin Dizileri",
         "${mainUrl}/cin-filmleri/sayfa/"        to "Çin Filmleri"
     )
 

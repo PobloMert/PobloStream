@@ -73,6 +73,7 @@ def main():
     a = ap.parse_args()
 
     satirlar, degisen, arama_sorun, kanal_sorun, kaynak_sorun, kaynak_denenemedi = [], [], [], [], [], []
+    satir_sorun = []
     for s in sonuclar(a.sonuclar):
         ad, durum = s.get("eklenti"), s.get("durum")
         g = KOK / ad / "build.gradle.kts"
@@ -100,6 +101,12 @@ def main():
         for kanal, sonuc in (s.get("kanallar") or {}).items():
             if sonuc != "OK":
                 kanal_sorun.append((ad, kanal, sonuc))
+        if durum == "CALISIYOR":
+            bos = [ad_ for ad_, n in (s.get("satirlar") or {}).items() if n == 0 or str(n).startswith("HATA")]
+            if bos:
+                satir_sorun.append((ad, "boş / hatalı", ", ".join(f"{b} ({s['satirlar'][b]})" for b in bos)))
+            if s.get("tekrar_satirlar"):
+                satir_sorun.append((ad, "aynı içerik", "; ".join(s["tekrar_satirlar"])))
         if str(arama).startswith(("BOS", "HATA")):
             arama_sorun.append((ad, s.get("arama_sorgu", ""), arama))
         print(f"{ad:20} {durum:14} arama={arama:12} kaynak={kaynak:28} {ayrinti}")
@@ -123,6 +130,11 @@ def main():
             r += ["## Araması sonuç vermeyenler", "", "| Eklenti | Sorgu | Sonuç |", "|---|---|---|"]
             r += [f"| {ad} | `{q}` | {a} |" for ad, q, a in arama_sorun]
             r += ["", "Arama bozuk olsa da eklenti \"çalışmıyor\" sayılmaz; seçicileri elle kontrol edin.", ""]
+        if satir_sorun:
+            r += ["## Ana sayfada boş ya da tekrarlı satırlar", "", "| Eklenti | Sorun | Satırlar |", "|---|---|---|"]
+            r += [f"| {ad} | {t} | {str(x).replace('|', '/')} |" for ad, t, x in satir_sorun]
+            r += ["", "Eklenti çalışıyor ama bu satırlar boş geliyor ya da başka bir satırla aynı içeriği gösteriyor; "
+                  "kategori adresi değişmiş olabilir.", ""]
         if kaynak_sorun:
             r += ["## Video kaynağı gelmeyenler", "", "| Eklenti | İçerik | Sonuç |", "|---|---|---|"]
             r += [f"| {ad} | {i} | {str(k).replace('|', '/')} |" for ad, i, k in kaynak_sorun]
@@ -146,6 +158,8 @@ def main():
         print(f"  kaynak gelmeyen (incelenmeli): {ad} / {i}: {k}")
     for ad, i, k in kaynak_denenemedi:
         print(f"  kaynak denenemedi (arıza değil): {ad} / {i}: {k}")
+    for ad, t, x in satir_sorun:
+        print(f"  ana sayfa satırı ({t}): {ad}: {x}")
     for ad, k, sn in kanal_sorun:
         print(f"  açılmayan kanal: {ad} / {k}: {sn}")
     print(f"\n{len(satirlar)} eklenti, durumu değişen: {len(degisen)}")

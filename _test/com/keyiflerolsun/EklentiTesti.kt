@@ -47,11 +47,14 @@ class EklentiTesti {
                     var tumListe: List<SearchResponse> = emptyList()
                     // İlk 3 ana sayfa bölümünden biri dolu gelmeli
                     for (s in api.mainPage.take(3)) {
-                        val liste = runCatching {
+                        val yanit = runCatching {
                             api.getMainPage(1, MainPageRequest(s.name, s.data, s.horizontalImages))
                         }.onFailure { kayit.put("bolum_hatasi", "${s.name}: ${it.javaClass.simpleName}: ${it.message}") }
-                            .getOrNull()?.items?.flatMap { it.list }.orEmpty()
-                        if (liste.isNotEmpty()) { ilk = liste.first(); tumListe = liste; bolum = s.name; kayit.put("liste", liste.size); break }
+                            .getOrNull()
+                        val liste = yanit?.items?.flatMap { it.list }.orEmpty()
+                        // Satırlarını kendisi kuran eklentide (DiziYou, SporTV) istek adı boş: ilk satırın adı yazılsın
+                        val ad = s.name.ifBlank { yanit?.items?.firstOrNull()?.name.orEmpty() }
+                        if (liste.isNotEmpty()) { ilk = liste.first(); tumListe = liste; bolum = ad; kayit.put("liste", liste.size); break }
                     }
                     val icerik = ilk ?: error("ana sayfa boş (${api.mainPage.take(3).joinToString { it.name }})")
                     kayit.put("bolum", bolum).put("ilk", icerik.name).put("ilk_url", icerik.url)
@@ -122,6 +125,39 @@ class EklentiTesti {
             }
         } catch (t: Throwable) {
             hata = "${t.javaClass.simpleName}: ${t.message}".take(300)
+        }
+        // Ana sayfanın bütün satırları: boş gelen ya da başka bir satırla aynı içeriği gösteren satır raporda
+        // ayrı tabloda görünür (eklentiyi bozuk saydırmaz; kategori adresi değişmiş olabilir)
+        if (hata == null) {
+            val satirlar = JSONObject()
+            val tekrar = org.json.JSONArray()
+            val imzalar = HashMap<String, String>()
+            runCatching {
+                runBlocking {
+                    withTimeout(180_000) {
+                        for (s in api.mainPage.take(30)) {
+                            val r = runCatching {
+                                withTimeout(30_000) { api.getMainPage(1, MainPageRequest(s.name, s.data, s.horizontalImages)) }
+                            }
+                            val listeler = r.getOrNull()?.items.orEmpty()
+                            val istekAdi = s.name.ifBlank { "(adsız)" }
+                            when {
+                                r.isFailure -> satirlar.put(istekAdi, "HATA: ${r.exceptionOrNull()?.javaClass?.simpleName}")
+                                listeler.isEmpty() || listeler.all { it.list.isEmpty() } -> satirlar.put(istekAdi, 0)
+                                else -> for (l in listeler) {
+                                    val ad = l.name.ifBlank { istekAdi }
+                                    satirlar.put(ad, l.list.size)
+                                    if (l.list.size < 3) continue
+                                    val imza = l.list.map { it.url }.sorted().joinToString("|")
+                                    imzalar[imza]?.let { onceki -> if (onceki != ad) tekrar.put("$ad = $onceki") } ?: imzalar.put(imza, ad)
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            kayit.put("satirlar", satirlar)
+            if (tekrar.length() > 0) kayit.put("tekrar_satirlar", tekrar)
         }
         // Cloudflare doğrulaması isteyen site bilgisayarda (WebView yok) denenemez: bozuk sayılmaz
         val durum = when {

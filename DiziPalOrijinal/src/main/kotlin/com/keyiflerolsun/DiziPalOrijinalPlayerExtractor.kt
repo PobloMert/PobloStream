@@ -115,19 +115,22 @@ class DiziPalOrijinalPlayer : ExtractorApi() {
 
                             Log.d("DiziPal", "--> Çözülen Master Video URL: $masterUrl")
 
+                            val basliklar = mapOf(
+                                "Origin" to domain,
+                                "Referer" to url,
+                                "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+                            )
+                            // Türkçe ve İngilizce ses aynı videonun içinde; kaynak adında görünsün
+                            val ses = sesEki(hlsSesDilleri(masterUrl, basliklar))
                             callback.invoke(
                                 newExtractorLink(
                                     source = name,
-                                    name = etiket?.let { "$it · $title" } ?: "$name ($title)",
+                                    name = (etiket?.let { "$it · $title" } ?: "$name ($title)") + ses,
                                     url = masterUrl,
                                     type = ExtractorLinkType.M3U8
                                 ) {
                                     this.referer = url
-                                    this.headers = mapOf(
-                                        "Origin" to domain,
-                                        "Referer" to url,
-                                        "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
-                                    )
+                                    this.headers = basliklar
                                     this.quality = Qualities.Unknown.value
                                 }
                             )

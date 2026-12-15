@@ -8,6 +8,12 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 **Düzeltme**
 - **DiziPal Orijinal**: Türkçe dublaj ayrı bir kaynak değil; videonun içinde Türkçe ve İngilizce ses parçası birlikte geliyor. Oynatıcı İngilizce'yi açarsa **Parçalar → Ses parçaları → Türkçe** seçip Uygula'ya basın; seçim sonraki bölüm ve filmlerde hatırlanıyor. (Bir önceki sürümde eklenen, aynı videoyu açan ikinci "Türkçe Dublaj" kaynağı kaldırıldı.)
 - **DiziPal Orijinal**: site adresi `dizipal1604.com` oldu.
+- **DiziPal Orijinal**: kaynak adında videodaki ses dilleri görünüyor ("· Ses: Türkçe/İngilizce").
+- **DiziKorea**: Kore, Japon, Çin ve Tayland dizileri satırları boş geliyordu; sitenin değişen kategori adresleri güncellendi.
+- **DiziPal**: Disney+ ve HBO Max satırları boş geliyordu; platform adresleri güncellendi.
+- **AsyaWatch**: Bilim Kurgu (ve diğer tür) satırları artık filmin bütün türlerine bakıyor; Bilim Kurgu satırı boş geliyordu.
+- **Dizilla**: site Aksiyon/Macera ve Bilim Kurgu/Fantastik türlerinde aynı listeyi gösterdiği için bu satırlar birleştirildi ("Aksiyon & Macera", "Bilim Kurgu & Fantastik").
+- **DMax**: kaldırılan Popcorn Kuşağı satırının yerine Filmler satırı geldi.
 
 ## 2026-12-13 (2)
 

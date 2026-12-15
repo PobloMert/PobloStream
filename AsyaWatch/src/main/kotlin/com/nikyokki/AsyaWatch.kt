@@ -40,8 +40,11 @@ class AsyaWatch : MainAPI() {
             it[0] to it.getOrNull(1).orEmpty()
         }
         val list: List<SearchResponse> = if (kind == "film") {
-            parseFilms(EngelAsici.http.get("$mainUrl/film-izle").text)
-                .filter { genre.isBlank() || it.genres.contains(genre, ignoreCase = true) }
+            val html = EngelAsici.http.get("$mainUrl/film-izle").text
+            // Kartta yalnız ilk tür yazıyor ("2026 · Aksiyon"); tür satırları sayfadaki film verisinden
+            // (bütün türleriyle ~240 film) süzülür, veri okunamazsa kartlara düşülür.
+            val filmler = if (genre.isBlank()) parseFilms(html) else parseFilmVerisi(html).ifEmpty { parseFilms(html) }
+            filmler.filter { genre.isBlank() || it.genres.contains(genre, ignoreCase = true) }
                 .map { it.toSearchResponse() }
         } else {
             parseSeries(EngelAsici.http.get("$mainUrl/kesfet").text)
@@ -188,6 +191,26 @@ class AsyaWatch : MainAPI() {
                 genres = (a.selectFirst("small") ?: a.selectFirst("h2 + span"))?.text().orEmpty()
             )
         }.distinctBy { it.url }
+
+    /** Sayfaya gömülü film verisi: {"id":..,"t":"Colony","g":["Aksiyon","Bilim Kurgu"],"p":"…","u":"/film/colony"} */
+    private fun parseFilmVerisi(html: String): List<FilmCard> {
+        fun alan(kayit: String, ad: String) =
+            Regex("""\\"$ad\\":\\"((?:[^"\\]|\\\\.)*?)\\"""").find(kayit)?.groupValues?.get(1)
+        return Regex("""\{\\"id\\":\d+,([^{}]*)\}""").findAll(html).mapNotNull { m ->
+            val kayit = m.groupValues[1]
+            val baslik = alan(kayit, "t") ?: return@mapNotNull null
+            val yol = alan(kayit, "u")?.takeIf { it.startsWith("/film/") } ?: return@mapNotNull null
+            val turler = Regex("""\\"g\\":\[([^\]]*)]""").find(kayit)?.groupValues?.get(1)
+                ?.replace("\\\"", "")?.replace(",", ", ").orEmpty()
+            FilmCard(
+                title = baslik,
+                url = fixUrl(yol),
+                poster = alan(kayit, "p")?.replace("\\/", "/"),
+                score = Regex("""\\"im\\":([\d.]+)""").find(kayit)?.groupValues?.get(1),
+                genres = turler
+            )
+        }.distinctBy { it.url }.toList()
+    }
 
     private fun jsonText(node: com.fasterxml.jackson.databind.JsonNode, key: String): String? {
         val value = node.get(key) ?: return null
