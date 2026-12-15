@@ -3,6 +3,12 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-15
+
+**Düzeltme**
+- **DiziPal Orijinal**: Türkçe dublaj artık geliyor. Site her bölüm ve filmde yalnızca varsayılan oynatıcıyı (Türkçe Altyazı) sayfaya gömüyor, dublajı ayrı bir oynatıcı olarak listeliyor; eklenti şimdiye kadar yalnızca ilkini açıyordu. Kaynak listesinde dublaj "Türkçe Dublaj", altyazılı sürüm "Türkçe Altyazı" diye görünüyor.
+- **DiziPal Orijinal**: site adresi `dizipal1604.com` oldu.
+
 ## 2026-12-13 (2)
 
 **Düzeltme**

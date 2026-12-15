@@ -16,6 +16,9 @@ class DiziPalOrijinalPlayer : ExtractorApi() {
     override var mainUrl = "dplayer82.site"
     override val requiresReferer = true
 
+    /** Sitenin oynatıcı dili ("Türkçe Dublaj", "Türkçe Altyazı"); bağlantı adının başına yazılır. */
+    var etiket: String? = null
+
     override suspend fun getUrl(
         url: String,
         referer: String?,
@@ -115,7 +118,7 @@ class DiziPalOrijinalPlayer : ExtractorApi() {
                             callback.invoke(
                                 newExtractorLink(
                                     source = name,
-                                    name = "$name ($title)",
+                                    name = etiket?.let { "$it · $title" } ?: "$name ($title)",
                                     url = masterUrl,
                                     type = ExtractorLinkType.M3U8
                                 ) {
@@ -196,7 +199,7 @@ class DiziPalOrijinalPlayer : ExtractorApi() {
                     callback.invoke(
                         newExtractorLink(
                             source = name,
-                            name = "DPlayer (Auto)",
+                            name = etiket ?: "DPlayer (Auto)",
                             url = fileUrl,
                             type = ExtractorLinkType.M3U8
                         ) {

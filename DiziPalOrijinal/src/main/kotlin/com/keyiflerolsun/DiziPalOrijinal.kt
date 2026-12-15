@@ -340,7 +340,35 @@ class DiziPalOrijinal : MainAPI() {
         Log.d("DiziPal", "--> loadLinks ÇAĞRILDI. Gelen URL: $data")
         val response = EngelAsici.http.get(httpsYap(data), interceptor = interceptor, headers = getHeaders(mainUrl))
         val html = response.text
+        oynaticiyiGonder(html, response.document, data, dilEtiketi(html), subtitleCallback, callback)
 
+        // Sayfa yalnızca varsayılan oynatıcıyı (çoğunlukla Türkçe Altyazı) gömüyor. Türkçe Dublaj gibi diğer
+        // oynatıcılar listede "?player=<kimlik>" adresiyle duruyor; her birini ayrıca açıp çözüyoruz.
+        val digerleri = Regex("""\\*"label\\*"\s*:\s*\\*"([^"\\]+)\\*"[^{}]*?\\*"href\\*"\s*:\s*\\*"([^"\\]*\?player=[0-9a-fA-F]+)\\*"[^{}]*?\\*"on\\*"\s*:\s*false""")
+            .findAll(html).map { it.groupValues[1] to it.groupValues[2] }.distinctBy { it.second }.toList()
+        for ((etiket, yol) in digerleri) {
+            runCatching {
+                val adres = if (yol.startsWith("http")) yol else mainUrl.trimEnd('/') + yol
+                val yanit = EngelAsici.http.get(httpsYap(adres), interceptor = interceptor, headers = getHeaders(mainUrl))
+                val sayfa = yanit.text
+                oynaticiyiGonder(sayfa, yanit.document, adres, dilEtiketi(sayfa) ?: etiket.substringAfter("· ").trim(), subtitleCallback, callback)
+            }.onFailure { Log.e("DiziPal", "--> $etiket oynatıcısı açılamadı: ${it.message}") }
+        }
+        return true
+    }
+
+    /** Sayfadaki oynatıcının dili: "Türkçe Dublaj", "Türkçe Altyazı"... */
+    private fun dilEtiketi(html: String): String? =
+        Regex("""\\*"language\\*"\s*:\s*\\*"([^"\\]+)\\*"\s*,\s*\\*"dub\\*"""").find(html)?.groupValues?.get(1)
+
+    private suspend fun oynaticiyiGonder(
+        html: String,
+        document: org.jsoup.nodes.Document,
+        data: String,
+        etiket: String?,
+        subtitleCallback: (SubtitleFile) -> Unit,
+        callback: (ExtractorLink) -> Unit
+    ) {
         // 1. Yeni Next.js / React RSC içinden şifreli verileri çek
         val ctMatch   = Regex("""\\*"ciphertext\\*"\s*:\s*\\*"([^\\"]+)\\*"""").find(html)?.groupValues?.get(1)
         val ivMatch   = Regex("""\\*"iv\\*"\s*:\s*\\*"([^\\"]+)\\*"""").find(html)?.groupValues?.get(1)
@@ -355,12 +383,12 @@ class DiziPalOrijinal : MainAPI() {
             decryptDizipalParams(ctMatch, ivMatch, saltMatch, passphrase)
         } else {
             // Fallback: Eski DOM veya doğrudan iframe ara
-            val encryptedText = response.document.selectFirst("div[data-rm-k=true]")?.text() ?: ""
+            val encryptedText = document.selectFirst("div[data-rm-k=true]")?.text() ?: ""
             if (encryptedText.isNotEmpty()) {
                 decryptDizipalData(encryptedText)
             } else {
                 Log.w("DiziPal", "--> DİKKAT: Şifreli veri DOM'da YOK! Fallback iframe aranıyor...")
-                response.document.selectFirst("iframe")?.attr("src") ?: ""
+                document.selectFirst("iframe")?.attr("src") ?: ""
             }
         }
 
@@ -376,7 +404,7 @@ class DiziPalOrijinal : MainAPI() {
             }
             Log.d("DiziPal", "--> Extractor'a gönderilen Final URL: $iframeUrl")
 
-            DiziPalOrijinalPlayer().getUrl(
+            DiziPalOrijinalPlayer().also { it.etiket = etiket }.getUrl(
                 url = iframeUrl,
                 referer = data,
                 subtitleCallback = subtitleCallback,
@@ -385,7 +413,6 @@ class DiziPalOrijinal : MainAPI() {
         } else {
             Log.e("DiziPal", "--> HATA: iframeUrl tamamen BOŞ. Video linki bulunamadı!")
         }
-        return true
     }
 
     private fun String.decodeHex(): ByteArray {
