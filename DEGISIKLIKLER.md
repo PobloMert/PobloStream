@@ -6,7 +6,7 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 ## 2026-12-15
 
 **Düzeltme**
-- **DiziPal Orijinal**: Türkçe dublaj artık geliyor. Site her bölüm ve filmde yalnızca varsayılan oynatıcıyı (Türkçe Altyazı) sayfaya gömüyor, dublajı ayrı bir oynatıcı olarak listeliyor; eklenti şimdiye kadar yalnızca ilkini açıyordu. Kaynak listesinde dublaj "Türkçe Dublaj", altyazılı sürüm "Türkçe Altyazı" diye görünüyor.
+- **DiziPal Orijinal**: Türkçe dublaj ayrı bir kaynak değil; videonun içinde Türkçe ve İngilizce ses parçası birlikte geliyor. Oynatıcı İngilizce'yi açarsa **Parçalar → Ses parçaları → Türkçe** seçip Uygula'ya basın; seçim sonraki bölüm ve filmlerde hatırlanıyor. (Bir önceki sürümde eklenen, aynı videoyu açan ikinci "Türkçe Dublaj" kaynağı kaldırıldı.)
 - **DiziPal Orijinal**: site adresi `dizipal1604.com` oldu.
 
 ## 2026-12-13 (2)
