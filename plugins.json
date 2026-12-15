@@ -214,10 +214,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziPalOrijinal.png",
-        "fileHash": "sha256-5cb19f47ecd95bd5a5f2e876891cf780e162d71bccde0deb139216fa8e6ea7c1",
+        "fileHash": "sha256-64a804e6c334f25d4a43da5b9d75c04afb33b2cc1fe0a5587304f7570989db0c",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 110263,
+        "fileSize": 112896,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -230,9 +230,9 @@
             "TvSeries",
             "Movie"
         ],
-        "version": 5,
+        "version": 6,
         "internalName": "DiziPalOrijinal",
-        "description": "Dizipal Orijinal (dizipal1599.com): yabanc\u0131 dizi ve filmler. Cloudflare do\u011frulamas\u0131 uygulama taraf\u0131ndan ge\u00e7ilir. Son de\u011fi\u015fiklik (13.12.2026): arama TV'de bazen hi\u00e7 sonu\u00e7 vermiyordu (Cloudflare do\u011frulama isteyince arama sessizce bo\u015f d\u00f6n\u00fcyordu). Arama da art\u0131k sayfalar gibi gerekince g\u00f6r\u00fcnmez\u2026",
+        "description": "Dizipal Orijinal (dizipal1599.com): yabanc\u0131 dizi ve filmler. Cloudflare do\u011frulamas\u0131 uygulama taraf\u0131ndan ge\u00e7ilir. Son de\u011fi\u015fiklik (15.12.2026): T\u00fcrk\u00e7e dublaj art\u0131k geliyor. Site her b\u00f6l\u00fcm ve filmde yaln\u0131zca varsay\u0131lan oynat\u0131c\u0131y\u0131 (T\u00fcrk\u00e7e Altyaz\u0131) sayfaya g\u00f6m\u00fcyor, dublaj\u0131 ayr\u0131 bir oynat\u0131c\u0131 olarak\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziPalOrijinal.cs3",
         "name": "DiziPalOrijinal"
     },
