@@ -10,12 +10,13 @@
   "DiziMom": "https://www.dizidad.com",
   "DiziPal": "https://dizipal1.rest",
   "DiziPalOrijinal": {
-    "adres": "https://dizipal1604.com",
+    "adres": "https://dizipal1607.com",
     "eski": [
       "https://dizipal1599.com",
       "https://dizipal1601.com",
       "https://dizipal1602.com",
-      "https://dizipal1603.com"
+      "https://dizipal1603.com",
+      "https://dizipal1604.com"
     ]
   },
   "DiziYou": "https://www.diziyou.love",
@@ -24,14 +25,20 @@
   "FullHDFilmizlesene": "https://www.fullhdfilmizlesene.now",
   "HDFilmCehennemi": "https://www.hdfilmcehennemi.nl",
   "JetFilmizle": {
-    "adres": "https://jetfilmizle.eu",
+    "adres": "https://jetfilmizle.uk",
     "eski": [
-      "https://jetfilmizle.app"
+      "https://jetfilmizle.app",
+      "https://jetfilmizle.eu"
     ]
   },
   "KisaDiziler": "https://shortizle.com",
   "KisaDizilerMinidizi": "https://minidiziizle.com",
-  "KisaDizilerDramadizim": "https://dramadizim.org",
+  "KisaDizilerDramadizim": {
+    "adres": "https://dramadizi.app",
+    "eski": [
+      "https://dramadizim.org"
+    ]
+  },
   "KultFilmler": "https://kultfilmler.net",
   "RareFilmm": "https://rarefilmm.com",
   "SinemaCX": "https://sinemacc.com",
