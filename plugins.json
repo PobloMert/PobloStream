@@ -191,10 +191,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziPal.png",
-        "fileHash": "sha256-bea962ae2ac29c2098b03c7b133ad766e276f037d266230fccd6bf2bd0242c54",
+        "fileHash": "sha256-2467efa74b56219f723fd0d1ef26638c1ca8ae34a51e7e5466d5453e5648374e",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 120155,
+        "fileSize": 112349,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -204,11 +204,12 @@
         ],
         "tvTypes": [
             "TvSeries",
-            "Movie"
+            "Movie",
+            "Anime"
         ],
-        "version": 40,
+        "version": 41,
         "internalName": "DiziPal",
-        "description": "en yeni dizileri g\u00fcvenli ve h\u0131zl\u0131 \u015fekilde sunar. Son de\u011fi\u015fiklik (15.12.2026): Disney+ ve HBO Max sat\u0131rlar\u0131 bo\u015f geliyordu; platform adresleri g\u00fcncellendi.",
+        "description": "DiziPal (dizipal2334.com): yabanc\u0131 dizi, film ve anime. T\u00fcrk\u00e7e ses i\u00e7in oynat\u0131c\u0131da Par\u00e7alar > Ses par\u00e7alar\u0131 > T\u00fcrk\u00e7e. Son de\u011fi\u015fiklik (21.12.2026): eski site (dizipal1.rest) videolar\u0131 yaln\u0131z \u00fccretli \u00fcyeli\u011fe a\u00e7t\u0131\u011f\u0131 i\u00e7in hi\u00e7bir film ya da b\u00f6l\u00fcm oynam\u0131yordu. Eklenti dizipal2334.com'a ta\u015f\u0131nd\u0131; ana sayfa,\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziPal.cs3",
         "name": "DiziPal"
     },
