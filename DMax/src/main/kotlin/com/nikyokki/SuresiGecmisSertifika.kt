@@ -3,11 +3,8 @@ package com.nikyokki
 import com.lagradost.cloudstream3.app
 import com.lagradost.nicehttp.Requests
 import java.security.KeyStore
-import java.security.cert.CertPathValidator
 import java.security.cert.CertificateException
 import java.security.cert.CertificateFactory
-import java.security.cert.PKIXParameters
-import java.security.cert.TrustAnchor
 import java.security.cert.X509Certificate
 import java.util.Date
 import javax.net.ssl.SSLContext
@@ -18,9 +15,8 @@ import javax.net.ssl.X509TrustManager
  * dmax.com.tr'nin güvenlik sertifikasının süresi 14 Kas 2026'da doldu ve site yenilemedi; ayrıca sunucu
  * zincirin ara sertifikasını göndermiyor. Uygulama bu yüzden bağlantıyı kesiyordu. Burada yalnızca bir
  * dmax.com.tr sertifikası için, eksik ara sertifika GlobalSign'dan alınmış haliyle (aşağıda) eklenir ve
- * süresi geçmişse sertifika yine de kabul edilir:
- * sertifika zinciri, sertifikanın geçerli olduğu son an itibarıyla sistemin güvendiği kök sertifikalara
- * kadar tam doğrulanır; adres (hostname) denetimi OkHttp'de aynen sürer. Başka her hata ve başka her
+ * süresi geçmişse sertifika yine de kabul edilir: site sertifikasının bu ara sertifikayla imzalı olduğu
+ * denetlenir; adres (hostname) denetimi OkHttp'de aynen sürer. Başka her hata ve başka her
  * site için varsayılan denetim değişmeden uygulanır. Site sertifikasını yenileyince bu kod devreye girmez.
  */
 object SuresiGecmisSertifika {
@@ -84,21 +80,23 @@ YobQp2l8RrcOdsRwg9Aakk1OBDk=
 -----END CERTIFICATE-----
 """
 
-    /** Sertifika dmax.com.tr'nin ve (gerekirse son geçerli anı itibarıyla) zincir sistem köklerine kadar doğrulanıyor mu? */
+    /**
+     * Sertifika dmax.com.tr'nin mi ve gömülü GlobalSign ara sertifikasıyla imzalanmış mı?
+     * (Android'de varsayılan güven yöneticisinin kök listesi PKIX doğrulamasına uygun gelmediği için
+     * imzalar doğrudan denetlenir.) Ara sertifika, bulunursa sistemdeki GlobalSign kökünün imzasıyla da
+     * denetlenir; ara sertifikanın kendisi kaynakta sabit (parmak izi yukarıda).
+     */
     private fun yalnizSuresiGecmis(chain: Array<X509Certificate>): Boolean = runCatching {
         val yaprak = chain.firstOrNull() ?: return false
         val adlar = yaprak.subjectAlternativeNames.orEmpty().mapNotNull { it.getOrNull(1) as? String }
         if (adlar.none { it.removePrefix("*.") == ALAN || it.endsWith(".$ALAN") }) return false
-        val kokler = varsayilan.acceptedIssuers.map { TrustAnchor(it, null) }.toSet()
-        val zincir = chain.filter { it.subjectX500Principal != it.issuerX500Principal }.toMutableList()
-        if (zincir.none { it.subjectX500Principal == ARA.subjectX500Principal }) zincir.add(ARA)
-        val yol = CertificateFactory.getInstance("X.509").generateCertPath(zincir)
-        val ayar = PKIXParameters(kokler).apply {
-            isRevocationEnabled = false
-            // Süresi geçmişse sertifikanın geçerli olduğu son an itibarıyla doğrula
-            date = minOf(Date(), Date(yaprak.notAfter.time - 60_000))
-        }
-        CertPathValidator.getInstance("PKIX").validate(yol, ayar)
+        if (yaprak.issuerX500Principal != ARA.subjectX500Principal) return false
+        if (yaprak.notBefore.after(Date())) return false       // yalnız süresi GEÇMİŞ olana göz yumulur
+        yaprak.verify(ARA.publicKey)                           // site sertifikası GlobalSign ara sertifikasınca imzalı
+        ARA.checkValidity()                                    // ara sertifika (2028'e kadar) geçerli
+        varsayilan.acceptedIssuers.filter { it.subjectX500Principal == ARA.issuerX500Principal }
+            .takeIf { it.isNotEmpty() }
+            ?.let { kokler -> check(kokler.any { k -> runCatching { ARA.verify(k.publicKey) }.isSuccess }) }
         true
     }.getOrDefault(false)
 
