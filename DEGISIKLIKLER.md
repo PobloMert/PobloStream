@@ -3,6 +3,11 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-21
+
+**Düzeltme**
+- **DiziPal**: eski site (dizipal1.rest) videoları yalnız ücretli üyeliğe açtığı için hiçbir film ya da bölüm oynamıyordu. Eklenti `dizipal2334.com`'a taşındı; ana sayfa, arama, diziler, filmler ve anime yeniden çalışıyor. Türkçe ses için oynatıcıda **Parçalar → Ses parçaları → Türkçe**.
+
 ## 2026-12-15
 
 **Düzeltme**

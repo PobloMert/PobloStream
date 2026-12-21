@@ -8,7 +8,12 @@
   "DiziKorea": "https://dizikorea3.com",
   "Dizilla": "https://dizilla.la",
   "DiziMom": "https://www.dizidad.com",
-  "DiziPal": "https://dizipal1.rest",
+  "DiziPal": {
+    "adres": "https://dizipal2334.com",
+    "eski": [
+      "https://dizipal1.rest"
+    ]
+  },
   "DiziPalOrijinal": {
     "adres": "https://dizipal1604.com",
     "eski": [
