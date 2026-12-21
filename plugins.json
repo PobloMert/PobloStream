@@ -261,10 +261,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DMax.png",
-        "fileHash": "sha256-f4849dbc157da1ed31ee26987a7e25b6f96285d210e85c8f41b6b01cf6387ec6",
+        "fileHash": "sha256-78e58ca372b1d27dabbe9d8c0ded6cf72842ca20bf109cf9bddc5a196de13f3b",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 89150,
+        "fileSize": 94290,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -274,9 +274,9 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 8,
+        "version": 9,
         "internalName": "DMax",
-        "description": "DMAX dizi ve programlar\u0131n\u0131 takip etmek i\u00e7in ziyaret edin. DMAX dizi ve programlar\u0131n\u0131 tek par\u00e7a ve hd kalitesiyle izleyin. Son de\u011fi\u015fiklik (15.12.2026): kald\u0131r\u0131lan Popcorn Ku\u015fa\u011f\u0131 sat\u0131r\u0131n\u0131n yerine Filmler sat\u0131r\u0131 geldi.",
+        "description": "DMAX dizi ve programlar\u0131n\u0131 takip etmek i\u00e7in ziyaret edin. DMAX dizi ve programlar\u0131n\u0131 tek par\u00e7a ve hd kalitesiyle izleyin. Son de\u011fi\u015fiklik (21.12.2026): a\u00e7\u0131lm\u0131yordu (\"ba\u011flant\u0131y\u0131 yar\u0131da kesti\"). Sebep engel de\u011fil, sitenin kendisi: g\u00fcvenlik sertifikas\u0131n\u0131n s\u00fcresi 14 Kas\u0131m'da dolmu\u015f ve sunucu sertifika zincirini\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DMax.cs3",
         "name": "DMax"
     },
