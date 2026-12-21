@@ -6,6 +6,7 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 ## 2026-12-21
 
 **Düzeltme**
+- **DMax**: açılmıyordu ("bağlantıyı yarıda kesti"). Sebep engel değil, sitenin kendisi: güvenlik sertifikasının süresi 14 Kasım'da dolmuş ve sunucu sertifika zincirini eksik gönderiyor. Eklenti yalnızca dmax.com.tr için bu sertifikayı (zinciri GlobalSign'a kadar doğrulayarak) kabul ediyor; ana sayfa, arama ve videolar yeniden çalışıyor. Site kartlarda program adını vermediği için adlar adresten türetiliyor (Türkçe harfsiz görünebilir).
 - **DiziPal**: eski site (dizipal1.rest) videoları yalnız ücretli üyeliğe açtığı için hiçbir film ya da bölüm oynamıyordu. Eklenti `dizipal2334.com`'a taşındı; ana sayfa, arama, diziler, filmler ve anime yeniden çalışıyor. Türkçe ses için oynatıcıda **Parçalar → Ses parçaları → Türkçe**.
 
 ## 2026-12-15
