@@ -3,6 +3,18 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-22
+
+**Yeni**
+- **DiziPod**: yabancı ve Asya dizileriyle filmler (dizipod.com). Orijinal dilinde; Türkçe altyazı videonun içinde. Ana sayfada yeni bölümler, platformlar, ülkeler ve türler; diziler bütün sezonlarıyla açılıyor. Site bazı dizileri yalnız üyelerine gösteriyor, onlarda bunu söyleyen bir mesaj çıkıyor.
+
+**İyileştirme**
+- **TurkAnime**: ana sayfada 8 yerine 51 satır var: Bu Sezon, Yeni Eklenen Animeler ve sitenin 48 türü.
+
+**Düzeltme**
+- **TurkAnime**: satırlarda ilerleyince hep aynı ilk 24 anime tekrarlanıyordu; artık sonraki sayfalar geliyor.
+- **HDFilmCehennemi**: sitenin yeni adresi (`hdfilmcehennemi.is`) ve yeni oynatıcı yolları (`/__hdc/`) eklendi. Eklenti hâlâ kapalı: site uygulamadan gelen istekleri engelliyor.
+
 ## 2026-12-21
 
 **Düzeltme**

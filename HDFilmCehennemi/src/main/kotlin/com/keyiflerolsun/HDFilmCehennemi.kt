@@ -49,8 +49,10 @@ class HDFilmCehennemi : MainAPI() {
     // ! varsayılan sayfası, hdfilmcehennemi7.com satışta. Eklentinin ayrıştırıcısıyla
     // ! uyumlu canlı site .nl (images/list/poster). Yedekler sırayla denenir; cPanel,
     // ! satış sayfası ve WordPress klonu sabitlenmez.
-    override var mainUrl              = AlanAdi.al("HDFilmCehennemi", "https://www.hdfilmcehennemi.nl")
+    // ! 19-20 Aralık 2026: site .nl → .ws → .is olarak taşındı (Kekik deposundaki adres takibinden).
+    override var mainUrl              = AlanAdi.al("HDFilmCehennemi", "https://www.hdfilmcehennemi.is")
     private val domainCandidates      = listOf(
+        "https://www.hdfilmcehennemi.is",
         "https://www.hdfilmcehennemi.nl",
         "https://hdfilmcehennemi.nl",
         "https://www.hdfilmcehennemi.la",

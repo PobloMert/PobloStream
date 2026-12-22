@@ -15,23 +15,69 @@ class TurkAnime : MainAPI() {
     override val hasQuickSearch       = false
     override val supportedTypes       = setOf(TvType.Anime)
 
+    // Türler sitenin menüsünden; içi boş olanlar (Şeytanlar, Shoujo Ai, Yaoi) alınmadı
     override val mainPage = mainPageOf(
-        "${mainUrl}/anime-turu/aksiyon/"     to "Aksiyon",
-        "${mainUrl}/anime-turu/macera/"      to "Macera",
-        "${mainUrl}/anime-turu/fantastik/"   to "Fantastik",
-        "${mainUrl}/anime-turu/komedi/"      to "Komedi",
-        "${mainUrl}/anime-turu/dram/"        to "Dram",
-        "${mainUrl}/anime-turu/romantizm/"   to "Romantizm",
-        "${mainUrl}/anime-turu/bilim-kurgu/" to "Bilim Kurgu",
-        "${mainUrl}/harf/A/"                 to "A ile Başlayanlar",
+        "${mainUrl}/ajax/sezonlukanime"              to "Bu Sezon",
+        "${mainUrl}/ajax/yenieklenenseriler"         to "Yeni Eklenen Animeler",
+        "${mainUrl}/anime-turu/aksiyon/"             to "Aksiyon",
+        "${mainUrl}/anime-turu/macera/"              to "Macera",
+        "${mainUrl}/anime-turu/fantastik/"           to "Fantastik",
+        "${mainUrl}/anime-turu/komedi/"              to "Komedi",
+        "${mainUrl}/anime-turu/dram/"                to "Dram",
+        "${mainUrl}/anime-turu/romantizm/"           to "Romantizm",
+        "${mainUrl}/anime-turu/bilim-kurgu/"         to "Bilim Kurgu",
+        "${mainUrl}/anime-turu/isekai/"              to "Isekai",
+        "${mainUrl}/anime-turu/shounen/"             to "Shounen",
+        "${mainUrl}/anime-turu/seinen/"              to "Seinen",
+        "${mainUrl}/anime-turu/gizem/"               to "Gizem",
+        "${mainUrl}/anime-turu/gerilim/"             to "Gerilim",
+        "${mainUrl}/anime-turu/korku/"               to "Korku",
+        "${mainUrl}/anime-turu/psikolojik/"          to "Psikolojik",
+        "${mainUrl}/anime-turu/dogaustu-gucler/"     to "Doğaüstü Güçler",
+        "${mainUrl}/anime-turu/super-gucler/"        to "Süper Güçler",
+        "${mainUrl}/anime-turu/dovus-sanatlari/"     to "Dövüş Sanatları",
+        "${mainUrl}/anime-turu/okul/"                to "Okul",
+        "${mainUrl}/anime-turu/yasamdan-kesitler/"   to "Yaşamdan Kesitler",
+        "${mainUrl}/anime-turu/spor/"                to "Spor",
+        "${mainUrl}/anime-turu/muzik/"               to "Müzik",
+        "${mainUrl}/anime-turu/oyun/"                to "Oyun",
+        "${mainUrl}/anime-turu/buyu/"                to "Büyü",
+        "${mainUrl}/anime-turu/mitoloji/"            to "Mitoloji",
+        "${mainUrl}/anime-turu/vampir/"              to "Vampir",
+        "${mainUrl}/anime-turu/tarihi/"              to "Tarihi",
+        "${mainUrl}/anime-turu/samuray/"             to "Samuray",
+        "${mainUrl}/anime-turu/askeri/"              to "Askeri",
+        "${mainUrl}/anime-turu/uzay/"                to "Uzay",
+        "${mainUrl}/anime-turu/mecha/"               to "Mecha",
+        "${mainUrl}/anime-turu/polisiye/"            to "Polisiye",
+        "${mainUrl}/anime-turu/organize-suc/"        to "Organize Suç",
+        "${mainUrl}/anime-turu/hayatta-kalma/"       to "Hayatta Kalma",
+        "${mainUrl}/anime-turu/zaman-yolculugu/"     to "Zaman Yolculuğu",
+        "${mainUrl}/anime-turu/reenkarnasyon/"       to "Reenkarnasyon",
+        "${mainUrl}/anime-turu/shoujo/"              to "Shoujo",
+        "${mainUrl}/anime-turu/josei/"               to "Josei",
+        "${mainUrl}/anime-turu/ask-ucgeni/"          to "Aşk Üçgeni",
+        "${mainUrl}/anime-turu/harem/"               to "Harem",
+        "${mainUrl}/anime-turu/ecchi/"               to "Ecchi",
+        "${mainUrl}/anime-turu/parodi/"              to "Parodi",
+        "${mainUrl}/anime-turu/gurme/"               to "Gurme",
+        "${mainUrl}/anime-turu/idol/"                to "İdol",
+        "${mainUrl}/anime-turu/cocuklar/"            to "Çocuklar",
+        "${mainUrl}/anime-turu/arabalar/"            to "Arabalar",
+        "${mainUrl}/anime-turu/avangart/"            to "Avangart",
+        "${mainUrl}/anime-turu/boys-love/"           to "Boys Love",
+        "${mainUrl}/anime-turu/yuri/"                to "Yuri",
+        "${mainUrl}/harf/A/"                         to "A ile Başlayanlar",
     )
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse? {
-        val url      = if (page > 1) "${request.data}?sayfa=$page" else request.data
+        // Sitenin kendi sekmeleri (/ajax/…) tek sayfadır: ?page=2 aynı listeyi tekrar verir
+        val tekSayfa = "/ajax/" in request.data
+        val url      = if (page > 1) "${request.data}?page=$page" else request.data
         val document = EngelAsici.http.get(url).document
         val items    = document.select("article.panel-card").mapNotNull { it.toSearchResult() }
 
-        return newHomePageResponse(request.name, items)
+        return newHomePageResponse(request.name, items, hasNext = !tekSayfa && items.isNotEmpty())
     }
 
     private fun Element.toSearchResult(): SearchResponse? {

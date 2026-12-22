@@ -43,11 +43,12 @@ Son değişiklikler: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | DiziMom | Dizi | dizidad.com |
 | DiziPal | Dizi ve film | dizipal1.rest |
 | DiziPal Orijinal 🆕 | Dizi ve film | dizipal1599.com |
+| DiziPod 🆕 | Yabancı ve Asya dizisi, film (altyazılı) | dizipod.com |
 | DiziYou 🆕 | Yabancı dizi (dublaj ve altyazı) | diziyou.love |
 | DMax | DMAX programları | dmax.com.tr |
 | FullHDFilm | Film | hdfilm.us |
 | FullHDFilmizlesene | Film | fullhdfilmizlesene.now |
-| HDFilmCehennemi | Film ve dizi | hdfilmcehennemi.nl |
+| HDFilmCehennemi | Film ve dizi | hdfilmcehennemi.is |
 | JetFilmizle | Film | jetfilmizle.app |
 | KisaDiziler 🆕 | Kısa diziler (dikey mini diziler), Türkçe altyazılı ve dublajlı | shortizle.com, minidiziizle.com, dramadizim.org |
 | KultFilmler | Film ve dizi | kultfilmler.net |
@@ -140,7 +141,7 @@ Bir eklenti çalışmıyorsa ya da sitesi yeni adrese taşındıysa [yeni bir is
 
 - **[@keyiflerolsun](https://github.com/keyiflerolsun)**: Eklentilerin büyük çoğunluğunun asıl yazarı. [Kekik-cloudstream](https://github.com/keyiflerolsun/Kekik-cloudstream) projesi bu deponun temelidir.
 - **[@feroxx](https://github.com/feroxx)**: [Kekik-cloudstream çatalı](https://github.com/feroxx/Kekik-cloudstream). DiziKorea, DiziPal Orijinal, DiziYou, SinemaCX ve TLCtr eklentileri bu depodan aktarılıp güncellendi.
-- **Eklenti katkıcıları:** hexated (HDFilmCehennemi), inatchii ve JustRelaxable (AnimeciX, BelgeselX), muratcesmecioglu (DiziPal), nikyokki (AsyaWatch, DMax, TvDiziler) ve diğer Kekik katkıcıları.
+- **Eklenti katkıcıları:** hexated (HDFilmCehennemi), inatchii ve JustRelaxable (AnimeciX, BelgeselX), muratcesmecioglu (DiziPal), nikyokki (AsyaWatch, DMax, TvDiziler), patr0n (DiziPod) ve diğer Kekik katkıcıları.
 - **[CloudStream](https://github.com/recloudstream/cloudstream)** ekibi: Uygulama ve eklenti altyapısı.
 - **Bakım:** Ahmet ([@PobloMert](https://github.com/PobloMert)): güncel adresler, erişim engeli katmanı, onarımlar.
 

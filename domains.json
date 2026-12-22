@@ -23,11 +23,18 @@
       "https://dizipal1603.com"
     ]
   },
+  "DiziPod": "https://dizipod.com",
   "DiziYou": "https://www.diziyou.love",
   "DMax": "https://www.dmax.com.tr",
   "FullHDFilm": "https://hdfilm.us",
   "FullHDFilmizlesene": "https://www.fullhdfilmizlesene.now",
-  "HDFilmCehennemi": "https://www.hdfilmcehennemi.nl",
+  "HDFilmCehennemi": {
+    "adres": "https://www.hdfilmcehennemi.is",
+    "eski": [
+      "https://www.hdfilmcehennemi.nl",
+      "https://www.hdfilmcehennemi.ws"
+    ]
+  },
   "JetFilmizle": {
     "adres": "https://jetfilmizle.eu",
     "eski": [
