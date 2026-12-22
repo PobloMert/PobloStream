@@ -64,6 +64,8 @@ object TarayiciGetir {
     /** Bu iş parçacığındaki son tarayıcı isteği HTTP hata koduyla mı döndü (site engeli)? */
     private val sonEngelKodu = ThreadLocal<Int?>()
     private val ENGEL_KODLARI = setOf(401, 403, 429, 503)
+    /** Tarayıcının en az bir sayfasını açabildiği siteler: tek bir isteğin hatası "site engelliyor" sayılmasın. */
+    private val acilanSiteler: MutableSet<String> = ConcurrentHashMap.newKeySet()
     /** Site (host sonu) → tarayıcıda atılacak öğelerin CSS seçicisi. Bkz. [kirp]. */
     private val kirpmalar = ConcurrentHashMap<String, String>()
 
@@ -110,8 +112,9 @@ object TarayiciGetir {
                 else fetch(istek.url.toString(), istek.method, basliklar, govde, tur)
             if (metin == null) {
                 // Tarayıcı da HTTP hata kodu aldıysa (ör. 403 "Bu uygulama desteklenmiyor") anlaşılır mesaj ver;
-                // zaman aşımı gibi durumlarda eski davranış (sitenin kendi yanıtı)
-                sonEngelKodu.get()?.let { kod ->
+                // zaman aşımı gibi durumlarda ve sitenin başka sayfaları açılıyorsa sitenin kendi yanıtı döner
+                // (CloudStream'de tek ana sayfa satırının hatası bütün ana sayfayı düşürür)
+                sonEngelKodu.get()?.takeIf { koken(istek.url.toString()) !in acilanSiteler }?.let { kod ->
                     sonEngelKodu.remove()
                     throw SiteEngeli("$host şu an bu uygulamayı engelliyor (Cloudflare, HTTP $kod). " +
                         "Bu sitenin kendi koruması; eklenti hatası değil. Daha sonra tekrar deneyin.")
@@ -281,6 +284,7 @@ object TarayiciGetir {
                 val html = calistir("/html|xml/.test(document.contentType)?document.documentElement.outerHTML:document.body.innerText")
                 if (html != null && !dogrulamaSayfasi(html)) {
                     Log.d(ETIKET, "sayfa alındı (${html.length} karakter): $url")
+                    koken(url)?.let { acilanSiteler += it }
                     return html
                 }
             }

@@ -3,6 +3,12 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-23
+
+**Düzeltme**
+- **DiziBox, DiziKorea, DiziMom, DiziPal, DiziPal Orijinal, Dizilla, HDFilmCehennemi, JetFilmizle, KultFilmler**: site uygulamayı reddettiğinde ekranda "Error loading" yerine nedeni yazıyor.
+- **HDFilmCehennemi**: TV'de denendi, eklenti kapalı kalıyor. Site, film sayfalarını uygulamalara kapatıyor ("Bu uygulama desteklenmiyor"). TV'nin internet tarayıcısında site açılıyor ve film oynuyor.
+
 ## 2026-12-22
 
 **Yeni**
@@ -13,7 +19,7 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 
 **Düzeltme**
 - **TurkAnime**: satırlarda ilerleyince hep aynı ilk 24 anime tekrarlanıyordu; artık sonraki sayfalar geliyor.
-- **HDFilmCehennemi**: yeni adres (`hdfilmcehennemi.is`) ve yeni oynatıcı yolları eklendi; ana sayfa ve arama artık sitenin korumalı ana sayfasını beklemiyor. Boş gelen "Tavsiye Filmler" satırının yerinde "Nette İlk Filmler" var. Uygulama, sitenin gerçek sayfasını doğrulama ekranı sanıp atıyordu; bu da düzeltildi. Eklenti hâlâ kapalı: videoların oynadığı TV'de henüz doğrulanmadı.
+- **HDFilmCehennemi**: yeni adres (`hdfilmcehennemi.is`) ve yeni oynatıcı yolları eklendi; ana sayfa ve arama artık sitenin korumalı ana sayfasını beklemiyor. Boş gelen "Tavsiye Filmler" satırının yerinde "Nette İlk Filmler" var. Uygulama, sitenin gerçek sayfasını doğrulama ekranı sanıp atıyordu; bu da düzeltildi. Eklenti hâlâ kapalı; nedeni 2026-12-23 notunda.
 
 ## 2026-12-21
 

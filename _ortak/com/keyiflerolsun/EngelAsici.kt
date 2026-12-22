@@ -208,7 +208,8 @@ object EngelAsici {
         try {
             chain.proceed(chain.request())
         } catch (e: IOException) {
-            if (chain.call().isCanceled()) throw e
+            // Site uygulamayı reddetti: yeniden denemek boşuna, açıklaması da kaybolur ("Error loading" görünür)
+            if (chain.call().isCanceled() || e is TarayiciGetir.SiteEngeli) throw e
             app.baseClient.newCall(chain.request()).execute()
         }
     }
