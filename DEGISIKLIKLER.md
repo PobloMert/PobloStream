@@ -13,7 +13,7 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 
 **Düzeltme**
 - **TurkAnime**: satırlarda ilerleyince hep aynı ilk 24 anime tekrarlanıyordu; artık sonraki sayfalar geliyor.
-- **HDFilmCehennemi**: sitenin yeni adresi (`hdfilmcehennemi.is`) ve yeni oynatıcı yolları (`/__hdc/`) eklendi. Eklenti hâlâ kapalı: site uygulamadan gelen istekleri engelliyor.
+- **HDFilmCehennemi**: yeni adres (`hdfilmcehennemi.is`) ve yeni oynatıcı yolları eklendi; ana sayfa ve arama artık sitenin korumalı ana sayfasını beklemiyor. Boş gelen "Tavsiye Filmler" satırının yerinde "Nette İlk Filmler" var. Uygulama, sitenin gerçek sayfasını doğrulama ekranı sanıp atıyordu; bu da düzeltildi. Eklenti hâlâ kapalı: videoların oynadığı TV'de henüz doğrulanmadı.
 
 ## 2026-12-21
 

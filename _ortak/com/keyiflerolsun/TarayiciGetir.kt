@@ -131,7 +131,7 @@ object TarayiciGetir {
         private fun dogrulamaMi(y: Response): Boolean {
             if (y.code != 403 && y.code != 503 && y.code != 429) return false
             val bas = runCatching { y.peekBody(64 * 1024).string() }.getOrDefault("")
-            return bas.contains("Just a moment") || bas.contains("challenge-platform") || y.header("cf-mitigated") == "challenge"
+            return dogrulamaSayfasi(bas) || y.header("cf-mitigated") == "challenge"
         }
     }
 
@@ -233,8 +233,13 @@ object TarayiciGetir {
 
     private fun koken(url: String) = Regex("""^(https?://[^/]+)""").find(url)?.value
 
+    /**
+     * Cloudflare doğrulama sayfası mı? "challenge-platform" ölçü olamaz: Cloudflare aynı yoldan yüklenen
+     * ölçüm betiğini sitelerin normal sayfalarına da ekliyor (ör. hdfilmcehennemi.is, kultfilmler.net);
+     * gerçek sayfa doğrulama sanılıp atılıyordu. _cf_chl_opt yalnızca doğrulama sayfasında bulunur.
+     */
     private fun dogrulamaSayfasi(html: String) =
-        html.contains("challenge-platform") || html.contains("<title>Just a moment", true)
+        html.contains("_cf_chl_opt") || html.contains("<title>Just a moment", true)
 
     @SuppressLint("SetJavaScriptEnabled")
     private fun sayfaYukle(url: String, sureMs: Long): String? {
@@ -274,7 +279,7 @@ object TarayiciGetir {
                 // Doğrulama bittiği hâlde sayfa hata koduyla geldiyse (ör. "Bu uygulama desteklenmiyor" 403) başarısız say
                 if (kod >= 400) { Log.w(ETIKET, "tarayıcı da HTTP $kod aldı: $url"); if (kod in ENGEL_KODLARI) sonEngelKodu.set(kod); return null }
                 val html = calistir("/html|xml/.test(document.contentType)?document.documentElement.outerHTML:document.body.innerText")
-                if (html != null && !html.contains("challenge-platform")) {
+                if (html != null && !dogrulamaSayfasi(html)) {
                     Log.d(ETIKET, "sayfa alındı (${html.length} karakter): $url")
                     return html
                 }

@@ -45,25 +45,10 @@ private const val TMDB_API_KEY = "c4ffcab48dfaa7b41625ac13d61aec31"
 private const val USER_AGENT   = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
 
 class HDFilmCehennemi : MainAPI() {
-    // ! 12 Ekim kaydı .biz'i canlı sanıyordu; 18 Ekim 2026'da .biz cPanel
-    // ! varsayılan sayfası, hdfilmcehennemi7.com satışta. Eklentinin ayrıştırıcısıyla
-    // ! uyumlu canlı site .nl (images/list/poster). Yedekler sırayla denenir; cPanel,
-    // ! satış sayfası ve WordPress klonu sabitlenmez.
-    // ! 19-20 Aralık 2026: site .nl → .ws → .is olarak taşındı (Kekik deposundaki adres takibinden).
+    // ! Adres domains.json'dan gelir (19-20 Aralık 2026: .nl → .ws → .is). Site yine taşınırsa AlanAdi
+    // ! yeni adresi yönlendirmeden kendisi bulur. Ana sayfa burada yoklanmaz: Cloudflare doğrulaması
+    // ! istiyor, eklentinin kullandığı /load/, /search ve /video/ adresleri ise istemiyor.
     override var mainUrl              = AlanAdi.al("HDFilmCehennemi", "https://www.hdfilmcehennemi.is")
-    private val domainCandidates      = listOf(
-        "https://www.hdfilmcehennemi.is",
-        "https://www.hdfilmcehennemi.nl",
-        "https://hdfilmcehennemi.nl",
-        "https://www.hdfilmcehennemi.la",
-        "https://hdfilmcehennemi.la",
-        "https://www.hdfilmcehennemi.com",
-        "https://www.hdfilmcehennemi.com.tr",
-        "https://www.hdfilmcehennemi.biz",
-        "https://hdfilmcehennemi.biz",
-        "https://hdfilmcehennemi7.com",
-    )
-    private var domainResolved        = false
     override var name                 = "HDFilmCehennemi"
     override val hasMainPage          = true
     override var lang                 = "tr"
@@ -82,12 +67,11 @@ class HDFilmCehennemi : MainAPI() {
 
 
 
-    // ! Yollar göreli: domain sonradan çözülse de istek doğru host'a gider.
+    // ! Yollar göreli: adres sonradan değişse de istek doğru siteye gider.
     override val mainPage = mainPageOf(
         "/load/page/sayfano/home/"                                       to "Yeni Eklenen Filmler",
-        //"/load/page/sayfano/categories/nette-ilk-filmler/"               to "Nette İlk Filmler",
         "/load/page/sayfano/home-series/"                                to "Yeni Eklenen Diziler",
-        "/load/page/sayfano/categories/tavsiye-filmler-izle3/"           to "Tavsiye Filmler",
+        "/load/page/sayfano/categories/nette-ilk-filmler-4/"             to "Nette İlk Filmler", // "Tavsiye Filmler" /load/ üzerinden 404 veriyor (22.12.2026)
         "/load/page/sayfano/imdb7/"                                      to "IMDB 7+ Filmler",
         "/load/page/sayfano/mostCommented/"                              to "En Çok Yorumlananlar",
         "/load/page/sayfano/mostLiked/"                                  to "En Çok Beğenilenler",
@@ -101,44 +85,7 @@ class HDFilmCehennemi : MainAPI() {
         //"${mainUrl}/load/page/sayfano/genres/romantik-filmleri-izle-2/"            to "Romantik Filmleri"
     )
 
-    private suspend fun resolveDomain() {
-        if (domainResolved) return
-        for (candidate in domainCandidates) {
-            try {
-                val res = EngelAsici.http.get(
-                    candidate,
-                    headers = mapOf(
-                        "User-Agent" to USER_AGENT,
-                        "Referer" to "$candidate/"
-                    ),
-                    interceptor = interceptor,
-                    cacheTime = 60
-                )
-                if (!res.isSuccessful) continue
-                val pinned = originOf(res.url) ?: continue
-                if (!siteLooksAlive(
-                        pinned,
-                        res.text,
-                        "hdfilmcehennemi",
-                        // ! GÜNCELLEME (2026-10-19): Site SPA'ya geçti, yeni aria-label'lar da canlı kabul edilir.
-                        listOf("images/list/poster", "alternative-link", "Alternative tab content", "load/page", "post-info", "Player", "section-title")
-                    )
-                ) continue
-                mainUrl = pinned
-                domainResolved = true
-                Log.d("HDCH", "domain sabitlendi: $mainUrl")
-                return
-            } catch (e: Exception) {
-                Log.d("HDCH", "domain adayi olmadi: $candidate (${e.message})")
-            }
-        }
-        Log.w("HDCH", "hicbir domain ayakta degil, varsayilan kaldi: $mainUrl")
-        // Her kategori/aramada 9 adayı yeniden denememek için varsayılanla devam et
-        // (ana sayfa Cloudflare doğrulaması istese de /load/ uç noktaları doğrudan açılıyor)
-        domainResolved = true
-    }
-
-    /** Eski domaindeki kayıtlı içerik/bölüm adresini çözülen host'a taşır. */
+    /** Eski alan adıyla kayıtlı içerik/bölüm adresini güncel adrese taşır. */
     private fun migrateUrl(url: String): String {
         val host = runCatching { java.net.URI(url).host?.lowercase().orEmpty() }.getOrDefault("")
         if (!host.contains("hdfilmcehennemi")) return url
@@ -161,34 +108,12 @@ class HDFilmCehennemi : MainAPI() {
         }
     }
 
-    private fun siteLooksAlive(finalUrl: String, body: String, marker: String, required: List<String>): Boolean {
-        val host = runCatching { java.net.URI(finalUrl).host?.lowercase().orEmpty() }.getOrDefault("")
-        if (!host.contains(marker)) return false
-        val lower = body.lowercase()
-        val dead = listOf(
-            "yasal nedenlerle",
-            "unavailable for legal reasons",
-            "domain for sale",
-            "buy this domain",
-            "is for sale",
-            "godaddy",
-            "default web site page",
-            "cgi-sys/defaultwebpage",
-            "wp-content",
-            "wp-login.php",
-        )
-        if (dead.any { lower.contains(it) }) return false
-        if (body.length < 300) return false
-        return required.any { lower.contains(it.lowercase()) }
-    }
-
     private fun absoluteUrl(path: String): String {
         if (path.startsWith("http://") || path.startsWith("https://")) return path
         return mainUrl.trimEnd('/') + "/" + path.trimStart('/')
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
-        resolveDomain()
         val objectMapper = ObjectMapper().registerModule(KotlinModule.Builder().build())
         objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
         val url = absoluteUrl(request.data.replace("sayfano", page.toString()))
@@ -220,7 +145,6 @@ class HDFilmCehennemi : MainAPI() {
     override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
 
     override suspend fun search(query: String): List<SearchResponse> {
-        resolveDomain()
         val encoded = java.net.URLEncoder.encode(query, "UTF-8")
         val response      = EngelAsici.http.get(
             "${mainUrl}/search?q=$encoded",
@@ -325,7 +249,6 @@ class HDFilmCehennemi : MainAPI() {
     }
 
     override suspend fun load(url: String): LoadResponse? {
-        resolveDomain()
         val pageUrl = migrateUrl(url)
         val document = EngelAsici.http.get(
             pageUrl,
@@ -544,7 +467,6 @@ class HDFilmCehennemi : MainAPI() {
         subtitleCallback: (SubtitleFile) -> Unit,
         callback: (ExtractorLink) -> Unit
     ): Boolean {
-        resolveDomain()
         val requestedUrl = migrateUrl(data)
         val response = EngelAsici.http.get(
             requestedUrl,

@@ -12,7 +12,7 @@ cloudstream {
      * 2: Slow
      * 3: Beta only
     **/
-    status  = 0 // 2026-11-28: site detay sayfalarında uygulama tarayıcısını engelliyor; haftalık test düzelince 1 yapar
+    status  = 0 // 2026-12-22: ana sayfa ve arama çalışıyor; film sayfası ve oynatıcı Cloudflare doğrulaması istediği için yalnız TV'de denenebilir (haftalık test göremez). TV'de video açılırsa 1 yap
     tvTypes = listOf("Movie", "TvSeries")
     iconUrl = "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/HDFilmCehennemi.png"
 }
