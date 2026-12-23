@@ -24,7 +24,6 @@ import com.lagradost.cloudstream3.newTvSeriesSearchResponse
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
 import com.lagradost.cloudstream3.utils.Qualities
-import com.lagradost.cloudstream3.utils.loadExtractor
 import com.lagradost.cloudstream3.utils.newExtractorLink
 import com.lagradost.cloudstream3.syncproviders.SyncIdName
 import okhttp3.Headers
@@ -144,6 +143,16 @@ class Dizilla : MainAPI() {
 
     override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
 
+    /** Sayfanın Next.js verisindeki (self.__next_f.push([1,"…"])) dizi kaydı: {"id":…,"slug":…,"year":…,"overview":…,"poster":…} */
+    private fun diziVerisi(html: String, slug: String): JsonNode? = runCatching {
+        val okuyucu = ObjectMapper()
+        val metin = Regex("""self\.__next_f\.push\((\[1,".*?"])\)</script>""").findAll(html)
+            .mapNotNull { m -> runCatching { okuyucu.readTree(m.groupValues[1]).path(1).textValue() }.getOrNull() }
+            .joinToString("")
+        val yer = metin.indexOf("\"slug\":\"$slug\",\"path\":\"/dizi/")
+        if (yer < 0) null else okuyucu.readTree(metin.substring(metin.lastIndexOf('{', yer)))
+    }.getOrNull()
+
     // --- Dizi detay (load) ---
     override suspend fun load(url: String): LoadResponse? {
         // Eski sürümden kalan favoriler bölüm adresini tutuyor olabilir: dizi sayfasına çevir
@@ -158,9 +167,15 @@ class Dizilla : MainAPI() {
         val document = Jsoup.parse(html)
 
         val title = document.selectFirst("h1")?.text()?.trim() ?: return null
-        val poster = document.selectFirst(".pimg img, .v4-epgrid img")?.let { fixUrlNull(it.attr("src") ?: it.attr("data-src")) }
-        val description = document.selectFirst("meta[name=description]")?.attr("content")?.trim()
-        val year = description?.let { Regex("""\b(19|20)\d{2}\b""").find(it)?.groupValues?.get(0)?.toIntOrNull() }
+        // 23.12.2026: ".pimg img" artık "Benzer Diziler" kutusunun ilk afişini, meta description da kalıp bir cümleyi
+        // veriyor; dizinin kendi afişi, konusu ve yılı sayfanın Next.js verisinde
+        val veri = diziVerisi(html, url.trimEnd('/').substringAfterLast("/"))
+        val poster = fixUrlNull(veri?.path("poster")?.textValue()?.replace("/images/0/0/100/", "/images/256/384/85/")
+            ?: document.selectFirst("meta[property=og:image]")?.attr("content"))
+        val aciklama = document.selectFirst("meta[name=description]")?.attr("content")?.trim()
+        val description = veri?.path("overview")?.textValue()?.trim()?.ifBlank { null } ?: aciklama
+        val year = veri?.path("year")?.asInt(0)?.takeIf { it > 0 }
+            ?: aciklama?.let { Regex("""\b(19|20)\d{2}\b""").find(it)?.groupValues?.get(0)?.toIntOrNull() }
 
         val tags = document.select(".v4-rich a, .tags a").map { it.text() }.distinct()
 
@@ -213,7 +228,7 @@ class Dizilla : MainAPI() {
         var bulundu = false
         for (iframe in iframeler) {
             bulundu = if (iframe.contains("pichive")) PichiveOynatici.coz(iframe, data, name, subtitleCallback, callback) || bulundu
-                      else loadExtractor(iframe, data, subtitleCallback, callback) || bulundu
+                      else ortakCoz(iframe, data, subtitleCallback, callback) || bulundu
         }
         return bulundu
     }

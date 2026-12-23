@@ -258,78 +258,55 @@ class TvDiziler : MainAPI() {
             fixUrlNull(document.selectFirst("li.series-alter-active button")?.attr("data-hhs")) ?: return false
         Log.d("TVD", "Iframe -> $iframe")
         if (iframe.contains("youtube.com")) {
-            val id = iframe.substringAfter("/embed/").substringBefore("?")
-            loadExtractor(
-                "https://youtube.com/watch?v=$id",
-                subtitleCallback,
-                callback
-            )
-            callback(
-                newExtractorLink(
-                    "Youtube",
-                    "Youtube",
-                    "https://nyc1.ivc.ggtyler.dev/api/manifest/dash/id/$id",
-                    ExtractorLinkType.DASH
-                ) {
-                    this.referer = ""
-                    this.headers = mapOf()
-                    this.quality = Qualities.Unknown.value
-                    this.extractorData = null
-                }
-            )
+            return youtubeAc(iframe, subtitleCallback, callback)
         } else {
+            val tarayici = "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:136.0) Gecko/20100101 Firefox/136.0"
             val ifDoc = EngelAsici.http.get(
                 iframe,
-                headers = mapOf("User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:136.0) Gecko/20100101 Firefox/136.0",
+                headers = mapOf("User-Agent" to tarayici,
                     "Accept" to "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
                     "Accept-Language" to "en-US,en;q=0.5"),
                 referer = mainUrl
             ).document
-            val script = ifDoc.select("script").find { it.data().contains("sources:") }?.data() ?: ""
-            val videoData = script.substringAfter("sources: [")
-                .substringBefore("],").addMarks("file").addMarks("type").addMarks("label")
-            val objectMapper = ObjectMapper().registerModule(KotlinModule.Builder().build())
-            objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
+            // 23.12.2026: bazı dizilerde (ör. Kusursuz Kiracı) ara sayfada yalnız YouTube videosu var
+            ifDoc.selectFirst("iframe[src*=youtube.com/embed/]")?.let { return youtubeAc(it.attr("src"), subtitleCallback, callback) }
 
-            val source: TvDiziFile = objectMapper.readValue(videoData)
-            if (source.type == "hls") {
+            // sources: [{file:"…", label: "auto", type: "hls", safarihlsjs: isTVDevice ? true : undefined},]
+            // Liste geçerli JSON değil (23.12.2026): alanlar tek tek okunuyor
+            val script    = ifDoc.select("script").find { it.data().contains("sources:") }?.data() ?: return false
+            val kaynaklar = Regex("""sources:\s*\[(.*?)]""", RegexOption.DOT_MATCHES_ALL).find(script)?.groupValues?.get(1) ?: return false
+            // 23.12.2026: oynatıcı sayfası "no-referrer" diyorsa (Yandex, Twitter) video sunucusu site adresini görünce
+            // 403 veriyor; demiyorsa (streambox) tersine adresi ve sayfayı açan tarayıcı kimliğini istiyor.
+            val adresGizli = ifDoc.selectFirst("meta[name=referrer][content=no-referrer]") != null
+            var bulundu    = false
+            Regex("""\{[^{}]*}""").findAll(kaynaklar).forEach { m ->
+                fun alan(ad: String) = Regex("""\b$ad["']?\s*:\s*["']([^"']+)["']""").find(m.value)?.groupValues?.get(1)
+                val dosya = alan("file")?.replace("\\/", "/") ?: return@forEach
+                val hls   = alan("type") == "hls" || dosya.contains(".m3u8")
                 callback.invoke(
                     newExtractorLink(
                         source = this.name,
                         name = this.name,
-                        url = source.file,
-                        ExtractorLinkType.M3U8
+                        url = dosya,
+                        if (hls) ExtractorLinkType.M3U8 else ExtractorLinkType.VIDEO
                     ) {
-                        this.referer = "$mainUrl/"
-                        this.quality = getQualityFromName(source.label)
+                        this.referer = if (adresGizli) "" else "$mainUrl/"
+                        this.headers = mapOf("User-Agent" to tarayici)
+                        this.quality = getQualityFromName(alan("label"))
                     }
                 )
-            } else if (source.type == "mp4") {
-                callback.invoke(
-                    newExtractorLink(
-                        source = this.name,
-                        name = this.name,
-                        url = source.file,
-                        ExtractorLinkType.VIDEO
-                    ) {
-                        this.referer = "$mainUrl/"
-                        this.quality = getQualityFromName(source.label)
-                    }
-                )
+                bulundu = true
             }
+            return bulundu
         }
-        return true
     }
-    private fun String.addMarks(str: String): String {
-        return this.replace(Regex("\"?$str\"?"), "\"$str\"")
+
+    /** YouTube videosunu CloudStream'in kendi çözücüsü açar (aracı Invidious sunucusu kapandı, kaldırıldı: 23.12.2026). */
+    private suspend fun youtubeAc(adres: String, subtitleCallback: (SubtitleFile) -> Unit, callback: (ExtractorLink) -> Unit): Boolean {
+        val id = adres.substringAfter("/embed/").substringBefore("?")
+        return loadExtractor("https://www.youtube.com/watch?v=$id", subtitleCallback, callback)
     }
 }
-
-data class TvDiziFile(
-    @JsonProperty("file") val file: String,
-    @JsonProperty("label") val label: String,
-    @JsonProperty("type") val type: String
-)
 
 
 class TvDizilerOynat : JWPlayer() {

@@ -17,7 +17,7 @@ import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 
 class JetFilmizle : MainAPI() {
-    override var mainUrl              = AlanAdi.al("JetFilmizle", "https://jetfilmizle.eu")
+    override var mainUrl              = AlanAdi.al("JetFilmizle", "https://jetfilmizle.uk")
     override var name                 = "JetFilmizle"
     override val hasMainPage          = true
     override var lang                 = "tr"
@@ -219,7 +219,7 @@ class JetFilmizle : MainAPI() {
             when {
                 iframe.contains("videopark.") && iframe.contains("/vip/") -> JetOynatici.vip(iframe, mainUrl, etiket, subtitleCallback, topla)
                 iframe.contains("videopark.") || iframe.contains("playerx.") -> JetOynatici.kaynaklar(iframe, mainUrl, etiket, subtitleCallback, topla)
-                else -> loadExtractor(iframe, "${mainUrl}/", subtitleCallback, topla)
+                else -> ortakCoz(iframe, "${mainUrl}/", subtitleCallback, topla)
             }
         }.onFailure { Log.w("JTF", "$etiket açılmadı: ${it.message}") }
         gelen.toList().forEach { callback(it.etiketle(etiket)) }

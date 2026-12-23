@@ -41,16 +41,16 @@ Son değişiklikler: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | DiziKorea 🆕 | Kore, Çin, Japon, Tayland dizileri | dizikorea3.com |
 | Dizilla | Dizi | dizilla.la |
 | DiziMom | Dizi | dizidad.com |
-| DiziPal | Dizi ve film | dizipal1.rest |
-| DiziPal Orijinal 🆕 | Dizi ve film | dizipal1599.com |
+| DiziPal | Dizi ve film | dizipal2334.com |
+| DiziPal Orijinal 🆕 | Dizi ve film | dizipal1610.com |
 | DiziPod 🆕 | Yabancı ve Asya dizisi, film (altyazılı) | dizipod.com |
 | DiziYou 🆕 | Yabancı dizi (dublaj ve altyazı) | diziyou.love |
 | DMax | DMAX programları | dmax.com.tr |
 | FullHDFilm | Film | hdfilm.us |
 | FullHDFilmizlesene | Film | fullhdfilmizlesene.now |
 | HDFilmCehennemi | Film ve dizi | hdfilmcehennemi.is |
-| JetFilmizle | Film | jetfilmizle.app |
-| KisaDiziler 🆕 | Kısa diziler (dikey mini diziler), Türkçe altyazılı ve dublajlı | shortizle.com, minidiziizle.com, dramadizim.org |
+| JetFilmizle | Film | jetfilmizle.uk |
+| KisaDiziler 🆕 | Kısa diziler (dikey mini diziler), Türkçe altyazılı ve dublajlı | shortizle.com, minidiziizle.com, dramadizi.app |
 | KultFilmler | Film ve dizi | kultfilmler.net |
 | RareFilmm | Nadir filmler | rarefilmm.com |
 | SinemaCX 🆕 | Film | sinemacc.com |

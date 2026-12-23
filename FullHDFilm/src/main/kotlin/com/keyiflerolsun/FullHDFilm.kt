@@ -249,7 +249,7 @@ class FullHDFilm : MainAPI() {
         }
 
         if (!bulundu && iframeSrc.isNotEmpty()) {
-            return loadExtractor(iframeSrc, mainUrl, subtitleCallback, callback) // eski yol
+            return ortakCoz(iframeSrc, mainUrl, subtitleCallback, callback) // eski yol
         }
 
         return bulundu

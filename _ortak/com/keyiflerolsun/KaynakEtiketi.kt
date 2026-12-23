@@ -3,7 +3,6 @@ package com.keyiflerolsun
 import com.lagradost.cloudstream3.SubtitleFile
 import com.lagradost.cloudstream3.app
 import com.lagradost.cloudstream3.utils.ExtractorLink
-import com.lagradost.cloudstream3.utils.loadExtractor
 import com.lagradost.cloudstream3.utils.newExtractorLink
 
 /**
@@ -23,7 +22,7 @@ suspend fun ExtractorLink.etiketle(etiket: String): ExtractorLink {
     }
 }
 
-/** loadExtractor + etiket: dönen bağlantıları toplayıp etiketleyerek iletir. Bağlantı geldiyse true. */
+/** ortakCoz + etiket: dönen bağlantıları toplayıp etiketleyerek iletir. Bağlantı geldiyse true. */
 suspend fun etiketliExtractor(
     url: String,
     referer: String?,
@@ -32,7 +31,7 @@ suspend fun etiketliExtractor(
     callback: (ExtractorLink) -> Unit
 ): Boolean {
     val gelen = java.util.Collections.synchronizedList(mutableListOf<ExtractorLink>())
-    runCatching { loadExtractor(url, referer, subtitleCallback) { gelen.add(it) } }
+    runCatching { ortakCoz(url, referer, subtitleCallback) { gelen.add(it) } }
     gelen.toList().forEach { callback(it.etiketle(etiket)) }
     return gelen.isNotEmpty()
 }

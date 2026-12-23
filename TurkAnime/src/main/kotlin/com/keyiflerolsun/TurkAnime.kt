@@ -154,7 +154,7 @@ class TurkAnime : MainAPI() {
             val embed = runCatching { EngelAsici.http.get(source, referer = data).document }.getOrNull() ?: continue
             val iframe = fixUrlNull(embed.selectFirst("iframe")?.attr("src")) ?: continue
 
-            loadExtractor(iframe, "$mainUrl/", subtitleCallback, callback)
+            ortakCoz(iframe, "$mainUrl/", subtitleCallback, callback)
         }
 
         return true

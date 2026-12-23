@@ -53,10 +53,11 @@ open class RapidVid : ExtractorApi() {
         val script = videoReq.select("script").find { it.data().contains("jwSetup.sources") }?.data() ?: ""
 
         if (script.isNotEmpty()) {
-            val jwTrack = script.substringAfter("jwSetup.tracks =").substringBefore(";")
+            val jwTrack = script.substringAfter("jwSetup.tracks =", "").substringBefore(";")
             val objectMapper = ObjectMapper().registerModule(KotlinModule.Builder().build())
             objectMapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false)
-            val tracks: List<CaptionData> = objectMapper.readValue(jwTrack)
+            // Altyazısı olmayan filmlerde liste hiç yok: hata verip videoyu da düşürmesin (23.12.2026)
+            val tracks = runCatching { objectMapper.readValue<List<CaptionData>>(jwTrack) }.getOrDefault(emptyList())
             tracks.forEach { track ->
                 val lang = track.label?.replace("\\u0131", "ı")?.replace("\\u0130", "İ")?.replace("\\u00fc", "ü")?.replace("\\u00e7", "ç")
                 val url  = (track.file.replace("\\", ""))

@@ -67,9 +67,19 @@ class FullHDFilmizlesene : MainAPI() {
     private fun Element.toSearchResult(): SearchResponse? {
         val title     = this.selectFirst("span.film-title")?.text() ?: return null
         val href      = fixUrlNull(this.selectFirst("a")?.attr("href")) ?: return null
-        val posterUrl = fixUrlNull(this.selectFirst("img")?.attr("data-src"))
+        val posterUrl = fixUrlNull(this.afis())
 
         return newMovieSearchResponse(title, href, TvType.Movie) { this.posterUrl = posterUrl }
+    }
+
+    /**
+     * Afiş adresi (23.12.2026): site listelerde src, detay sayfasında data-src, "Benzer Filmler"de yalnız
+     * data-srcset ("adres 1x, adres 2x") kullanıyor; src'deki "data:" adresi boş bir yer tutucu.
+     */
+    private fun Element.afis(): String? = (if (tagName() == "img") this else selectFirst("img"))?.let { img ->
+        listOf("data-src", "src", "data-srcset", "srcset")
+            .map { img.attr(it).trim().substringBefore(" ").trimEnd(',') }
+            .firstOrNull { it.isNotBlank() && !it.startsWith("data:") }
     }
 
     override suspend fun search(query: String): List<SearchResponse> {
@@ -84,7 +94,7 @@ class FullHDFilmizlesene : MainAPI() {
         val document = EngelAsici.http.get(url).document
 
         val title           = document.selectFirst("div[class=izle-titles]")?.text()?.trim() ?: return null
-        val poster          = fixUrlNull(document.selectFirst("div img")?.attr("data-src"))
+        val poster          = fixUrlNull(document.selectFirst("div img")?.afis() ?: document.selectFirst("meta[property=og:image]")?.attr("content"))
         val year            = document.selectFirst("div.dd a.category")?.text()?.split(" ")?.get(0)?.trim()?.toIntOrNull()
         val description     = document.selectFirst("div.ozet-ic > p")?.text()?.trim()
         val tags            = document.select("a[rel='category tag']").map { it.text() }
@@ -98,7 +108,7 @@ class FullHDFilmizlesene : MainAPI() {
         val recommendations = document.selectXpath("//div[span[text()='Benzer Filmler']]/following-sibling::section/ul/li").mapNotNull {
             val recName      = it.selectFirst("span.film-title")?.text() ?: return@mapNotNull null
             val recHref      = fixUrlNull(it.selectFirst("a")?.attr("href")) ?: return@mapNotNull null
-            val recPosterUrl = fixUrlNull(it.selectFirst("img")?.attr("data-src"))
+            val recPosterUrl = fixUrlNull(it.afis())
             newMovieSearchResponse(recName, recHref, TvType.Movie) {
                 this.posterUrl = recPosterUrl
             }

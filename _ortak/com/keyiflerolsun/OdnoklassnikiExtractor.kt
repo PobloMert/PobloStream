@@ -18,7 +18,9 @@ open class Odnoklassniki : ExtractorApi() {
 
         val userAgent = mapOf("User-Agent" to "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36")
 
-        val videoReq  = EngelAsici.http.get(url, headers=userAgent).text.replace("\\&quot;", "\"").replace("\\\\", "\\")
+        // 23.12.2026: ok.ru video listesini artık düz &quot; ile yazıyor (eskiden \&quot; idi); iki biçim de okunur
+        val videoReq  = EngelAsici.http.get(url, headers=userAgent).text
+            .replace("\\&quot;", "\"").replace("&quot;", "\"").replace("&amp;", "&").replace("\\\\", "\\")
             .replace(Regex("\\\\u([0-9A-Fa-f]{4})")) { matchResult ->
                 Integer.parseInt(matchResult.groupValues[1], 16).toChar().toString()
             }

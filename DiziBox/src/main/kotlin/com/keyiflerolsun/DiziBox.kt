@@ -231,7 +231,7 @@ private fun Element.toMainPageResult(): SearchResponse? {
 
             val subFrame = subDoc.selectFirst("div#Player iframe")?.attr("src") ?: return false
 
-            loadExtractor(subFrame, "${mainUrl}/", subtitleCallback, callback)
+            ortakCoz(subFrame, "${mainUrl}/", subtitleCallback, callback)
 
         } else if (iframe.contains("/player/haydi.php")) {
             iframe = iframe.replace("haydi.php?v=", "haydi.php?wmode=opaque&v=")
@@ -255,7 +255,7 @@ private fun Element.toMainPageResult(): SearchResponse? {
 
             val subFrame = subDoc.selectFirst("div#Player iframe")?.attr("src") ?: return false
 
-            loadExtractor(subFrame, "${mainUrl}/", subtitleCallback, callback)
+            ortakCoz(subFrame, "${mainUrl}/", subtitleCallback, callback)
         }
 
         return true

@@ -240,27 +240,9 @@ private fun extractSubtitleUrl(sourceCode: String): String? {
 
         for (iframe in iframes) {
             Log.d("KLT", "iframe » $iframe")
-            if (iframe.contains("vidmoly")) {
-                val headers  = mapOf(
-                    "User-Agent"     to "Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/114.0.0.0 Mobile Safari/537.36",
-                    "Sec-Fetch-Dest" to "iframe"
-                )
-                val iSource = EngelAsici.http.get(iframe, headers=headers, referer="${mainUrl}/").text
-                val m3uLink = Regex("""file:"([^"]+)""").find(iSource)?.groupValues?.get(1) ?: throw ErrorLoadingException("m3u link not found")
-
-                Log.d("Kekik_VidMoly", "m3uLink » $m3uLink")
-
-                callback.invoke(
-                    newExtractorLink(
-                        source  = "VidMoly",
-                        name    = "VidMoly",
-                        url     = m3uLink,
-                        type    = INFER_TYPE
-            ) {
-                quality = Qualities.Unknown.value
-            }
-                )
-            } else {
+            // 23.12.2026: vidmoly de ortak çözücüde. Eski satırlar yalnız çift tırnaklı adresi arıyor, bulamayınca
+            // hata fırlatıyordu; sıradaki kaynaklar da denenmiyordu.
+            if (!iframe.contains("vidmoly")) {
             // Extract subtitle for other iframes
             val subtitleUrl = extractSubtitleFromIframe(data)
             if (subtitleUrl != null) {
@@ -271,8 +253,8 @@ private fun extractSubtitleUrl(sourceCode: String): String? {
                     )
                 )
             }
-                loadExtractor(iframe, "${mainUrl}/", subtitleCallback, callback)
             }
+            ortakCoz(iframe, "${mainUrl}/", subtitleCallback, callback)
         }
 
         return true

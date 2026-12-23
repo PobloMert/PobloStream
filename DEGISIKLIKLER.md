@@ -5,7 +5,28 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 
 ## 2026-12-23
 
-**Düzeltme**
+**Düzeltme: açılmayan videolar**
+- **RareFilmm, TurkAnime, CizgiMax** ve ok.ru kullanan diğer eklentiler: ok.ru videoları yeniden açılıyor.
+- **TurkAnime** ve Mail.ru kullanan diğer eklentiler: Mail.ru videoları yeniden açılıyor.
+- **DiziKorea** ve Vidmoly kullanan diğer eklentiler: Vidmoly videoları yeniden açılıyor.
+- **BelgeselX**: videolar yeniden açılıyor.
+- **FullHDFilmizlesene**: altyazı listesi olmayan filmler de açılıyor (ör. Avengers: Infinity War).
+- **JetFilmizle**: diziler yeniden açılıyor; Apollo ve Gold oynatıcıları da destekleniyor.
+- **TvDiziler, DDizi**: MasterChef, Tuzlu Kahve ve Anne Yarısı gibi programlar yeniden açılıyor. TvDiziler'de videosu YouTube'da olan diziler (ör. Kusursuz Kiracı) CloudStream'in YouTube oynatıcısıyla açılıyor.
+- **CizgiMax**: ok.ru kaynakları yanlış adrese gidiyordu.
+
+**Düzeltme: afişler ve bilgiler**
+- **FullHDFilmizlesene**: kartlarda ve film sayfasında afiş var.
+- **DDizi**: ilk iki satırda afiş var; dizi adıyla bölüm numarası artık bitişik değil. Adı sayıyla başlayan diziler (ör. 20 Dakika) sayısını kaybetmiyor.
+- **Dizilla**: detay sayfasında başka bir dizinin afişi ve konusu çıkmıyor.
+- **AsyaWatch**: filmlerde doğru yıl yazıyor (hep 2026 yazıyordu).
+- **DiziKorea**: detay sayfasında konu ve yıl var.
+- **TLCtr**: kartlarda program adı var. Site adı vermediği için adresten türetiliyor; Türkçe harfler eksik görünebilir.
+
+**Yeni adresler**
+- **JetFilmizle** `jetfilmizle.uk`, **DiziPal Orijinal** `dizipal1610.com`, **Kısa Diziler** (DramaDizim) `dramadizi.app`.
+
+**Düzeltme: diğer**
 - **DiziBox, DiziKorea, DiziMom, DiziPal, DiziPal Orijinal, Dizilla, HDFilmCehennemi, JetFilmizle, KultFilmler**: site uygulamayı reddettiğinde ekranda "Error loading" yerine nedeni yazıyor.
 - **HDFilmCehennemi**: TV'de denendi, eklenti kapalı kalıyor. Site, film sayfalarını uygulamalara kapatıyor ("Bu uygulama desteklenmiyor"). TV'nin internet tarayıcısında site açılıyor ve film oynuyor.
 

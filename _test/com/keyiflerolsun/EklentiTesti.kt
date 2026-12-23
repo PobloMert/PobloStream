@@ -256,7 +256,9 @@ class EklentiTesti {
                 runCatching {
                     val c = Class.forName(ad, false, yukleyici)
                     if (ExtractorApi::class.java.isAssignableFrom(c) && !java.lang.reflect.Modifier.isAbstract(c.modifiers)) {
-                        extractorApis.add(0, c.getDeclaredConstructor().newInstance() as ExtractorApi)
+                        // Uygulamada da eklentinin çözücüleri listenin SONUNA eklenir (registerExtractorAPI); başa eklemek
+                        // uygulamanın kendi çözücüsünün önce seçildiği hataları gizliyordu (23.12.2026)
+                        extractorApis.add(c.getDeclaredConstructor().newInstance() as ExtractorApi)
                         ekli += ad
                     }
                 }

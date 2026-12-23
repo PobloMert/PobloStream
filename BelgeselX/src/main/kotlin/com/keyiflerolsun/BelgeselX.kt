@@ -190,6 +190,20 @@ class BelgeselX : MainAPI() {
         return "$mainUrl/video/data/$f.php?id=$id&sira=$sira"
     }
 
+    private val tarayici = mapOf(
+        "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
+    )
+
+    /**
+     * Google adresini (blogspot, lh3 → googlevideo) Referer'sız sonuna kadar izler; yanıtın url'si asıl video adresidir.
+     * O adres yalnız onu açan tarayıcı kimliğiyle çalışır (başkasıyla 403), bu yüzden oynatıcıya da [tarayici] verilir.
+     */
+    private suspend fun googleAc(adres: String) = EngelAsici.http.get(adres, headers = tarayici + mapOf("Range" to "bytes=0-1"))
+
+    /** 23.12.2026: Google'ın video sunucuları site adresiyle gelen isteğe 403 veriyor; Referer'sız açılıyor. */
+    private fun videoReferer(video: String, sayfa: String): String =
+        if (Regex("""^https?://[^/]*\.(googlevideo|googleusercontent)\.com/""").containsMatchIn(video)) "" else sayfa
+
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,
@@ -235,20 +249,25 @@ class BelgeselX : MainAPI() {
                     }
                     
                     if (embedUrl.contains("photos.google.com") || embedUrl.contains("googleusercontent.com")) {
-                        try {
+                        // Aynı video new4.php'den geldiyse 1 MB'lık Google Fotoğraflar sayfası yeniden açılmaz
+                        if (!linksFound) try {
                             val photosPage = EngelAsici.http.get(embedUrl).text
-                            val streamMatch = Regex(""""(https://video-downloads\.googleusercontent\.com/[^"]+)"""").find(photosPage)
-                            if (streamMatch != null) {
-                                val streamUrl = streamMatch.groupValues[1].replace("\\u003d", "=").replace("\\u0026", "&")
+                            // 23.12.2026: sayfada indirme adresi yok artık; video, data-url'nin sonuna kalite eki konarak açılıyor
+                            val taban = Regex("""data-url="(https://lh3\.googleusercontent\.com/pw/[^"]+)"[^>]*data-isvideo="true"""")
+                                .find(photosPage)?.groupValues?.get(1)
+                            if (taban != null) for ((ek, kalite) in listOf("=m37" to 1080, "=m22" to 720, "=m18" to 360)) {
+                                val yanit = googleAc(taban + ek)
+                                if (!yanit.isSuccessful) continue
                                 callback.invoke(
                                     newExtractorLink(
                                         source = "GooglePhotos",
                                         name = "GooglePhotos",
-                                        url = streamUrl,
+                                        url = yanit.url,
                                         type = ExtractorLinkType.VIDEO
                                     ) {
-                                        this.referer = refererUrl
-                                        this.quality = Qualities.P720.value
+                                        this.referer = ""
+                                        this.headers = tarayici
+                                        this.quality = kalite
                                     }
                                 )
                                 linksFound = true
@@ -257,7 +276,7 @@ class BelgeselX : MainAPI() {
                             Log.e("BLX", "Failed to resolve Google Photos stream: ${e.message}")
                         }
                     } else if (embedUrl.startsWith("http")) {
-                        if (loadExtractor(embedUrl, refererUrl, subtitleCallback, callback)) {
+                        if (ortakCoz(embedUrl, refererUrl, subtitleCallback, callback)) {
                             linksFound = true
                         }
                     }
@@ -285,21 +304,17 @@ class BelgeselX : MainAPI() {
                     // Yönlendirmeyi izlemeyen bağlantılar mpv'de "loading failed" oluyor.
                     var finalVideoUrl = videoUrl
                     if (listOf("belgeselx.php", "belgeselx2.php", "belgeselx3.php").any { videoUrl.contains(it) }) {
+                        // 23.12.2026: site kendi adresini istiyor, Google ise o adresle gelen isteğe 403 veriyor.
+                        // İlk adım Referer ile, sonraki yönlendirmeler Referer'sız izlenir.
                         val resolved = try {
-                            EngelAsici.http.get(
-                                videoUrl,
-                                referer = refererUrl,
-                                headers = mapOf(
-                                    "User-Agent" to "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/142.0.0.0 Safari/537.36"
-                                ),
-                                allowRedirects = true
-                            )
+                            EngelAsici.http.get(videoUrl, referer = refererUrl, headers = tarayici, allowRedirects = false)
+                                .headers["location"]?.takeIf { it.startsWith("http") }?.let { googleAc(it) }
                         } catch (e: Exception) {
                             Log.e("BLX", "Yönlendirme çözülemedi: ${e.message}")
                             null
                         }
                         val target = resolved?.url.orEmpty()
-                        if (resolved?.code != 200 || !target.startsWith("http") || target.contains(mainUrl.substringAfter("://"))) {
+                        if (resolved?.isSuccessful != true || !target.startsWith("http") || target.contains(mainUrl.substringAfter("://"))) {
                             Log.d("BLX", "Ölü kaynak atlandı: $videoUrl (kod=${resolved?.code})")
                             return@forEach
                         }
@@ -316,7 +331,8 @@ class BelgeselX : MainAPI() {
                             url = finalVideoUrl,
                             type = linkType
                         ) {
-                            this.referer = refererUrl
+                            this.referer = videoReferer(finalVideoUrl, refererUrl)
+                            this.headers = tarayici
                             this.quality = getQualityFromName(qualityStr)
                         }
                     )

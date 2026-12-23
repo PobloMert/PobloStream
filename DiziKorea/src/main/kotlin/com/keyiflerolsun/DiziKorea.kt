@@ -84,6 +84,10 @@ class DiziKorea : MainAPI() {
 
         val title       = document.selectFirst("h1.series-title, h1.watch-title")?.text()?.trim() ?: return null
         val poster      = fixUrlNull(document.selectFirst("div.series-hero-poster img, img.sidebar-poster")?.attr("src"))
+        val konu        = document.selectFirst("div.series-about-text")?.text()?.trim()?.ifBlank { null }
+        // Yıl dizide rozet olarak, filmde yalnız sayfa başlığında: "The Shadow's Edge (2025) izle"
+        val yil         = (document.select("span.meta-badge").map { it.text().trim() }.firstOrNull { it.matches(Regex("""(19|20)\d{2}""")) }
+            ?: Regex("""\(((?:19|20)\d{2})\)""").find(document.title())?.groupValues?.get(1))?.toIntOrNull()
 
         if (url.contains("/dizi/")) {
             val episodes    = mutableListOf<Episode>()
@@ -104,10 +108,14 @@ class DiziKorea : MainAPI() {
 
             return newTvSeriesLoadResponse(title, url, TvType.AsianDrama, episodes) {
                 this.posterUrl = poster
+                this.plot      = konu
+                this.year      = yil
             }
         } else {
             return newMovieLoadResponse(title, url, TvType.AsianDrama, url) {
                 this.posterUrl = poster
+                this.plot      = konu
+                this.year      = yil
             }
         }
     }
@@ -128,7 +136,7 @@ class DiziKorea : MainAPI() {
         val iframe = fixUrlNull(rawHhs) ?: return@forEach
         Log.d("DZK", "iframe » $iframe")
 
-        loadExtractor(iframe, "$mainUrl/", subtitleCallback, callback)
+        ortakCoz(iframe, "$mainUrl/", subtitleCallback, callback)
     }
 
     return true

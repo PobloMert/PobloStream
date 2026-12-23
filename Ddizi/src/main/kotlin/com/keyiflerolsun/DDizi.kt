@@ -49,8 +49,7 @@ class DDizi : MainAPI() {
                         val cleanedHref = fixUrl(rawHref.replace(Regex("-\\d*-?son-bolum-izle/?$"), ""))
         
                         val posterDoc = EngelAsici.http.get(cleanedHref, headers = getHeaders(mainUrl)).document
-                        val posterUrl = posterDoc.selectFirst("div.afis img, img.afis, img.img-back, img.img-back-cat")
-                            ?.let { img -> fixUrlNull(img.attr("data-src") ?: img.attr("src")) }
+                        val posterUrl = posterDoc.afis()
         
                         newTvSeriesSearchResponse(title, cleanedHref, TvType.TvSeries) {
                             this.posterUrl = posterUrl
@@ -72,15 +71,22 @@ class DDizi : MainAPI() {
 
     private fun Element.toSearchResult(): SearchResponse? {
         val linkElement = selectFirst("a") ?: return null
-        val title = linkElement.text().trim() ?: return null
+        val title = linkElement.kartAdi().ifBlank { return null }
         val href = fixUrl(linkElement.attr("href") ?: return null)
-        val posterUrl = selectFirst("img.img-back, img.img-back-cat")
-            ?.let { fixUrlNull(it.attr("data-src") ?: it.attr("src")) }
+        val posterUrl = afis()
 
         return newTvSeriesSearchResponse(title, href, TvType.TvSeries) {
             this.posterUrl = posterUrl
         }
     }
+
+    /** Kart adı: bağlantının kendi yazısı. İçindeki <span class="bolum-etiket">26.Bölüm</span> ada yapışıyordu (23.12.2026). */
+    private fun Element.kartAdi(): String = ownText().trim().ifBlank { text().trim() }
+
+    /** Afiş: "img-back-cat" sınıfı artık resimde değil, onu saran <span>'da; asıl adres data-src'de (23.12.2026). */
+    private fun Element.afis(): String? =
+        selectFirst("div.afis img, img.afis, img.img-back, img.img-back-cat, .img-back-cat img")
+            ?.let { fixUrlNull(it.attr("data-src").ifBlank { it.attr("src") }.ifBlank { null }) }
 
     override suspend fun search(query: String): List<SearchResponse> {
         Log.d("DDizi:", "Searching for $query")
@@ -141,15 +147,20 @@ class DDizi : MainAPI() {
 
     override suspend fun load(url: String): LoadResponse {
         val document = EngelAsici.http.get(url, headers = getHeaders(mainUrl)).document
-        val fullTitle = document.selectFirst("h1, h2, div.dizi-boxpost-cat a")?.text()?.trim() ?: ""
+        val fullTitle = document.selectFirst("h1, h2")?.text()?.trim()
+            ?: document.selectFirst("div.dizi-boxpost-cat a")?.kartAdi() ?: ""
 
         // Başlık ayrıştırma için daha basit bir yöntem
-        val (title, season, episode) = parseTitle(fullTitle)
+        val (ad, season, episode) = parseTitle(fullTitle)
+        // Dizi sayfasında ad son bölümün kartından geliyor: "Ahh İstanbul 11.Bölüm Final"
+        val title = if (episode != null) ad.removeSuffix(" Final") else ad
     
-        val posterUrl = document.selectFirst("div.afis img, img.afis, img.img-back, img.img-back-cat")
-            ?.let { fixUrlNull(it.attr("data-src") ?: it.attr("src")) }
+        val posterUrl = fixUrlNull(document.selectFirst("meta[property=og:image]")?.attr("content")?.ifBlank { null }) ?: document.afis()
     
-        val plot = document.selectFirst("div.dizi-aciklama, div.aciklama, p")?.text()?.trim()
+        // Bölüm sayfasında ilk <p> telif satırı; açıklama og:description'da (23.12.2026)
+        val plot = (document.selectFirst("div.dizi-aciklama, div.aciklama")?.text()
+            ?: document.selectFirst("meta[property=og:description]")?.attr("content")
+            ?: document.selectFirst("p")?.text())?.trim()?.ifBlank { null }
 
         val episodes = mutableListOf<Episode>()
     
@@ -164,7 +175,7 @@ class DDizi : MainAPI() {
 
                 val pageEpisodes = pageDoc.select("div.bolumler a, div.sezonlar a, div.dizi-arsiv a, div.dizi-boxpost-cat a")
                     .mapNotNull { ep ->
-                        val name = ep.text().trim()
+                        val name = ep.kartAdi()
                         val href = fixUrl(ep.attr("href"))
                         val (epTitle, epSeason, epEpisode) = parseTitle(name)
                         newEpisode(href) {
@@ -200,7 +211,9 @@ class DDizi : MainAPI() {
         val season = seasonMatch?.groupValues?.get(1)?.toIntOrNull() ?: 1
         val episode = episodeMatch?.groupValues?.get(1)?.toIntOrNull()
 
-        val title = fullTitle.replace(Regex("""^\d+\.?\s*|\d+\.?\s*Sezon\s*|\d+\.?\s*Bölüm\s*|Sezon Finali""", RegexOption.IGNORE_CASE), "").trim()
+        // Baştaki sayı silinmez: "1899", "20 Dakika" gibi adların parçası (23.12.2026)
+        val title = fullTitle.replace(Regex("""\d+\.?\s*Sezon\s*|\d+\.?\s*Bölüm\s*|Sezon Finali""", RegexOption.IGNORE_CASE), "")
+            .replace(Regex("""\s+izle\s*$""", RegexOption.IGNORE_CASE), "").trim()
         return Triple(title, season, episode)
     }
 
@@ -242,24 +255,17 @@ override suspend fun loadLinks(
     val sourcesRegex = Regex("""sources:\s*\[\s*\{(.*?)\}\s*,?\s*\]""", RegexOption.DOT_MATCHES_ALL)
     val fileRegex = Regex("""file:\s*["'](.*?)["']""")
     val sourcesMatch = sourcesRegex.find(jwScript.html()) ?: return false
-    val fileUrl = fileRegex.find(sourcesMatch.groupValues[1])?.groupValues?.get(1) ?: return false
+    val fileUrl = fileRegex.find(sourcesMatch.groupValues[1])?.groupValues?.get(1)?.replace("\\/", "/") ?: return false
 
     val isHls = fileUrl.contains(".m3u8") || fileUrl.contains("hls")
     val quality = Regex("""label:\s*["'](.*?)["']""").find(sourcesMatch.groupValues[1])?.groupValues?.get(1) ?: "Auto"
 
-    // ! 26.11.2026: yayin video.twimg.com (Twitter CDN) oldu. ddizi player Refereri
-    // ! ile 403 donuyor; twitter.com Refereri ile 200 + #EXTM3U (PC'den dogrulandi).
-    val twimg = fileUrl.contains("video.twimg.com", ignoreCase = true)
-    val videoReferer = if (twimg) "https://twitter.com/" else ogVideo
-    val videoHeaders = when {
-        twimg -> mapOf("Referer" to videoReferer, "User-Agent" to USER_AGENT)
-        fileUrl.contains("master.txt") -> mapOf(
-            "accept" to "*/*",
-            "user-agent" to USER_AGENT,
-            "referer" to ogVideo
-        )
-        else -> getHeaders(ogVideo)
-    }
+    // 23.12.2026: oynatıcı sayfası "no-referrer" diyorsa (Yandex, Twitter) video sunucusu site adresini görünce 403
+    // veriyor; demiyorsa (streambox) tersine adresi ve sayfayı açan tarayıcı kimliğini istiyor ("security error").
+    val adresGizli   = playerDoc.selectFirst("meta[name=referrer][content=no-referrer]") != null
+    val videoReferer = if (adresGizli) "" else ogVideo
+    val videoHeaders = mapOf("Accept" to "*/*", "User-Agent" to USER_AGENT) +
+        if (adresGizli) emptyMap() else mapOf("Referer" to ogVideo)
 
     callback.invoke(
         newExtractorLink(
@@ -269,7 +275,7 @@ override suspend fun loadLinks(
             type = if (isHls) ExtractorLinkType.M3U8 else INFER_TYPE
             ) {
             this.quality = getQualityFromName(quality)
-            headers = mapOf("Referer" to videoReferer)
+            this.headers = videoHeaders
           }
     )
 

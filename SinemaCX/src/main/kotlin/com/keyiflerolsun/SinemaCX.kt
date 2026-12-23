@@ -204,7 +204,7 @@ class SinemaCX : MainAPI() {
                     )
                     bulundu = true
                 } else {
-                    if (loadExtractor(iframe, "${mainUrl}/", subtitleCallback, callback)) bulundu = true
+                    if (ortakCoz(iframe, "${mainUrl}/", subtitleCallback, callback)) bulundu = true
                 }
             }.onFailure { Log.d("SCX", "kaynak hatası ($ad): ${it.message}") }
         }

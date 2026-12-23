@@ -186,7 +186,7 @@ class DiziMom : MainAPI() {
 
         for (iframe in iframes) {
             Log.d("DZM", "iframe » $iframe")
-            loadExtractor(iframe, "${mainUrl}/", subtitleCallback, callback)
+            ortakCoz(iframe, "${mainUrl}/", subtitleCallback, callback)
         }
 
         return true

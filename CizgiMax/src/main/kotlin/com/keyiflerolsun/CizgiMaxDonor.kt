@@ -312,7 +312,7 @@ class CizgiMaxDonor : MainAPI() {
         refererUrl: String,
         callback: (ExtractorLink) -> Unit
     ) {
-        val streamUrl = if (rawStreamUrl.startsWith("http")) rawStreamUrl else "${mainUrl}${rawStreamUrl}"
+        val streamUrl = fixUrl(rawStreamUrl)
         var finalUrl  = streamUrl
         var contentType: String? = null
         var bodyStart = ""
@@ -322,7 +322,7 @@ class CizgiMaxDonor : MainAPI() {
             if (headRes.code == 301 || headRes.code == 302) {
                 val redirectLoc = headRes.headers["location"] ?: headRes.headers["Location"]
                 if (!redirectLoc.isNullOrEmpty()) {
-                    finalUrl = if (redirectLoc.startsWith("http")) redirectLoc else "${mainUrl}${redirectLoc}"
+                    finalUrl = fixUrl(redirectLoc)
                 }
             } else if (headRes.code >= 400) {
                 Log.w("CZGM", "Stream returned HTTP ${headRes.code}: $streamUrl")
@@ -366,14 +366,15 @@ class CizgiMaxDonor : MainAPI() {
         callback: (ExtractorLink) -> Unit
     ) {
         val rawSrc = server.src ?: return
-        var iframeSrc = if (rawSrc.startsWith("http")) rawSrc else "${mainUrl}${rawSrc}"
+        // fixUrl "//ok.ru/…" biçimini de bilir; elle birleştirince "cizgimax.online//ok.ru/…" oluyordu (23.12.2026)
+        var iframeSrc = fixUrl(rawSrc)
 
         if (iframeSrc.contains("/oynat/")) {
             try {
                 val redirRes = EngelAsici.http.get(iframeSrc, referer = refererUrl, allowRedirects = false)
                 val loc = redirRes.headers["location"] ?: redirRes.headers["Location"]
                 if (!loc.isNullOrEmpty()) {
-                    iframeSrc = if (loc.startsWith("http")) loc else "${mainUrl}${loc}"
+                    iframeSrc = fixUrl(loc)
                 } else {
                     return
                 }
@@ -402,7 +403,7 @@ class CizgiMaxDonor : MainAPI() {
                 extractStreamRuby(iframeSrc, baseLabel, callback)
             }
             else -> {
-                loadExtractor(iframeSrc, "$mainUrl/", subtitleCallback, callback)
+                ortakCoz(iframeSrc, "$mainUrl/", subtitleCallback, callback)
             }
         }
     }

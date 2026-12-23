@@ -59,8 +59,11 @@ class Tlctr : MainAPI() {
     }
 
     private fun Element.toMainPageResult(): SearchResponse? {
-        val title     = this.selectFirst("img")?.attr("alt") ?: return null
         val href      = fixUrlNull(this.selectFirst("a")?.attr("href")) ?: return null
+        // 23.12.2026: site kartlarda adı vermiyor (img alt boş); ad, DMax'teki gibi adresin sonundan türetilir
+        val title     = this.selectFirst("img")?.attr("alt")?.ifBlank { null }
+            ?: href.trimEnd('/').substringAfterLast('/').split('-').filter { it.isNotEmpty() }
+                .joinToString(" ") { k -> k.replaceFirstChar { it.uppercase() } }.ifBlank { return null }
         val posterUrl = fixUrlNull(this.selectFirst("img")?.attr("src"))
 
         return newTvSeriesSearchResponse(title, href, TvType.TvSeries) { this.posterUrl = posterUrl }

@@ -160,12 +160,12 @@ override suspend fun loadLinks(
         Log.d("ACX", "Redirected final URL » $redirectedUrl")
 
         if (redirectedUrl.contains("tau-video")) {
-            loadExtractor(redirectedUrl, "$mainUrl/", subtitleCallback, callback)
+            ortakCoz(redirectedUrl, "$mainUrl/", subtitleCallback, callback)
         } else {
             Log.d("ACX", "Redirect failed or unexpected URL: $redirectedUrl")
         }
     } else {
-        loadExtractor(iframeLink, "$mainUrl/", subtitleCallback, callback)
+        ortakCoz(iframeLink, "$mainUrl/", subtitleCallback, callback)
     }
 
     return true

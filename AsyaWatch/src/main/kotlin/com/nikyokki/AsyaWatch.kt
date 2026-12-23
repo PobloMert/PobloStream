@@ -2,6 +2,7 @@ package com.nikyokki
 
 import com.keyiflerolsun.AlanAdi
 import com.keyiflerolsun.EngelAsici
+import com.keyiflerolsun.ortakCoz
 import com.keyiflerolsun.PichiveOynatici
 
 import android.util.Log
@@ -84,7 +85,9 @@ class AsyaWatch : MainAPI() {
         val title = ld.path("name").asText().ifBlank { doc.selectFirst("h1")?.text().orEmpty() }
         val poster = jsonText(ld, "image")?.let { cleanImg(it) }
         val plot = ld.path("description").asText().ifBlank { null }
-        val year = ld.path("datePublished").asText().take(4).toIntOrNull()
+        // 23.12.2026: datePublished içeriğin siteye eklendiği gün (hep 2026 çıkıyordu). Filmin yapım yılı
+        // sayfanın Next.js verisinde; dizi sayfalarında yıl yok, boş kalır.
+        val year = Regex("""\\"tax\\":\{\\"year\\":\{\\"name\\":\\"(\d{4})""").find(html)?.groupValues?.get(1)?.toIntOrNull()
         val score = ld.path("aggregateRating").path("ratingValue").asText()
             .takeIf { it.isNotBlank() && it != "0" && it != "0.0" }?.let { Score.from10(it) }
         val actors = ld.path("actor").mapNotNull { actor ->
@@ -152,7 +155,7 @@ class AsyaWatch : MainAPI() {
             found = if (embed.contains("pichive")) {
                 PichiveOynatici.coz(embed, data, name, subtitleCallback, callback) || found
             } else {
-                loadExtractor(embed, mainUrl, subtitleCallback, callback) || found
+                ortakCoz(embed, mainUrl, subtitleCallback, callback) || found
             }
         }
         return found

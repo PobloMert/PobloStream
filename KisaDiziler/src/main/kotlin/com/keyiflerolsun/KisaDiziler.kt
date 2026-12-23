@@ -30,7 +30,7 @@ class KisaDiziler : MainAPI() {
 
     override var mainUrl              = AlanAdi.al(SHORTIZLE, "https://shortizle.com")
     private val miniUrl               = AlanAdi.al(MINIDIZI, "https://minidiziizle.com")
-    private val ddUrl                 = AlanAdi.al(DRAMADIZIM, "https://dramadizim.org")
+    private val ddUrl                 = AlanAdi.al(DRAMADIZIM, "https://dramadizi.app")
     override var name                 = "Kısa Diziler"
     override val hasMainPage          = true
     override var lang                 = "tr"
@@ -321,7 +321,7 @@ class KisaDiziler : MainAPI() {
                             referer = "$mainUrl/"
                             quality = Qualities.Unknown.value
                         })
-                    } else loadExtractor(u, "$mainUrl/", altyazi, callback)
+                    } else ortakCoz(u, "$mainUrl/", altyazi, callback)
                     bulundu = true
                 }
             }
@@ -390,7 +390,7 @@ class KisaDiziler : MainAPI() {
                 "mp4" -> callback(newExtractorLink(name, "$mdIcin · $etiket", u, ExtractorLinkType.VIDEO) {
                     referer = "$miniUrl/"; quality = Qualities.Unknown.value
                 })
-                else -> loadExtractor(u, "$miniUrl/", altyazi, callback)
+                else -> ortakCoz(u, "$miniUrl/", altyazi, callback)
             }
             bulundu = true
         }

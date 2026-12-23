@@ -82,8 +82,6 @@ class RareFilmm : MainAPI() {
         val iframe   = fixUrlNull(document.selectFirst("article iframe")?.attr("src")) ?: return false
         Log.d("RRF", "iframe » $iframe")
 
-        loadExtractor(iframe, "${mainUrl}/", subtitleCallback, callback)
-
-        return true
+        return ortakCoz(iframe, "${mainUrl}/", subtitleCallback, callback)
     }
 }
