@@ -34,7 +34,7 @@ open class VidmolyVideo : ExtractorApi() {
             ?: throw ErrorLoadingException("Video not found")
 
         // Altyazılar: { file: '…vtt', label: 'Turkish', kind: 'captions' }; 'thumbnails' olanlar önizleme resmi
-        Regex("""\{[^{}]*?file\s*:\s*["']([^"']+)["'][^{}]*}""").findAll(sayfa).forEach { m ->
+        Regex("""\{[^{}]*?file\s*:\s*["']([^"']+)["'][^{}]*\}""").findAll(sayfa).forEach { m ->
             val adres = m.groupValues[1]
             if ("thumbnails" in m.value || !Regex("""\.(vtt|srt|ass)(\?|$)""").containsMatchIn(adres)) return@forEach
             val dil = Regex("""label\s*:\s*["']([^"']+)["']""").find(m.value)?.groupValues?.get(1) ?: "Türkçe"

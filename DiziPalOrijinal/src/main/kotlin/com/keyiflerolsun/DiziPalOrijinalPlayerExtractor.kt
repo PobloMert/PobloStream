@@ -124,7 +124,7 @@ class DiziPalOrijinalPlayer : ExtractorApi() {
                             val ses = sesEki(hlsSesDilleri(masterUrl, basliklar))
                             callback.invoke(
                                 newExtractorLink(
-                                    source = name,
+                                    source = "DiziPal Orijinal",   // eklentinin adı: uygulama YedekSunucu'yu bu addan bulur
                                     name = (etiket?.let { "$it · $title" } ?: "$name ($title)") + ses,
                                     url = masterUrl,
                                     type = ExtractorLinkType.M3U8
@@ -201,7 +201,7 @@ class DiziPalOrijinalPlayer : ExtractorApi() {
 
                     callback.invoke(
                         newExtractorLink(
-                            source = name,
+                            source = "DiziPal Orijinal",
                             name = etiket ?: "DPlayer (Auto)",
                             url = fileUrl,
                             type = ExtractorLinkType.M3U8

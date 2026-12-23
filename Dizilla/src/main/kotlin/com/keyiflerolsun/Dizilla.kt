@@ -39,7 +39,7 @@ import javax.crypto.Cipher
 import javax.crypto.spec.SecretKeySpec
 
 class Dizilla : MainAPI() {
-    override var mainUrl = AlanAdi.al("Dizilla", "https://dizilla.la")
+    override var mainUrl = AlanAdi.al("Dizilla", "https://dizilla.so")
     override var name = "Dizilla"
     override val hasMainPage = true
     override var lang = "tr"
@@ -212,6 +212,8 @@ class Dizilla : MainAPI() {
     }
 
     // --- Video linkleri (loadLinks) ---
+    override fun getVideoInterceptor(extractorLink: ExtractorLink) = YedekSunucu
+
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,

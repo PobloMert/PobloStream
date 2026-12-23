@@ -8,13 +8,14 @@ import android.util.Log
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
 import com.lagradost.cloudstream3.LoadResponse.Companion.addActors
+import kotlinx.coroutines.delay
 import org.json.JSONArray
 import org.json.JSONObject
 import org.jsoup.nodes.Document
 import org.jsoup.nodes.Element
 
 class DiziPal : MainAPI() {
-    override var mainUrl              = AlanAdi.al("DiziPal", "https://dizipal2334.com")
+    override var mainUrl              = AlanAdi.al("DiziPal", "https://dizipal2335.com")
     override var name                 = "DiziPal"
     override val hasMainPage          = true
     override var lang                 = "tr"
@@ -43,8 +44,14 @@ class DiziPal : MainAPI() {
         "Accept-Language" to "tr-TR,tr;q=0.9,en;q=0.8",
     )
 
-    private suspend fun sayfa(url: String): Document =
-        EngelAsici.http.get(url, headers = basliklar, referer = "$mainUrl/", interceptor = interceptor).document
+    private suspend fun sayfa(url: String): Document {
+        suspend fun iste() = EngelAsici.http.get(url, headers = basliklar, referer = "$mainUrl/", interceptor = interceptor)
+        // Ana sayfanın 11 satırı aynı anda istenince site arada birini 429 ile geri çeviriyor: satır boş kalıyordu
+        val ilk = iste()
+        if (ilk.code != 429) return ilk.document
+        delay(2000)
+        return iste().document
+    }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         // Sitenin sayfalaması çalışmıyor (2. sayfa 1. sayfanın aynısı); yalnız ilk sayfa gösterilir.
@@ -194,6 +201,8 @@ class DiziPal : MainAPI() {
         DiziPalPlayer().getUrl(url = tamAdres, referer = "$mainUrl/", subtitleCallback = subtitleCallback, callback = callback)
         return true
     }
+
+    override fun getVideoInterceptor(extractorLink: ExtractorLink) = YedekSunucu
 
     /** Sayfadaki {"ciphertext","iv","salt"} verisini çözer (PBKDF2-SHA512 + AES-CBC); sonuç oynatıcı adresi. */
     private fun coz(ham: String): String = runCatching {

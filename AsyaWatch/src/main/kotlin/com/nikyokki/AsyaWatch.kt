@@ -4,6 +4,7 @@ import com.keyiflerolsun.AlanAdi
 import com.keyiflerolsun.EngelAsici
 import com.keyiflerolsun.ortakCoz
 import com.keyiflerolsun.PichiveOynatici
+import com.keyiflerolsun.YedekSunucu
 
 import android.util.Log
 import com.fasterxml.jackson.databind.DeserializationFeature
@@ -135,6 +136,8 @@ class AsyaWatch : MainAPI() {
             }
         }
     }
+
+    override fun getVideoInterceptor(extractorLink: ExtractorLink) = YedekSunucu
 
     override suspend fun loadLinks(
         data: String,

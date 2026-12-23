@@ -27,20 +27,20 @@ open class Odnoklassniki : ExtractorApi() {
         val videosStr = Regex(""""videos":(\[[^]]*])""").find(videoReq)?.groupValues?.get(1) ?: throw ErrorLoadingException("Video not found")
         val videos    = AppUtils.tryParseJson<List<OkRuVideo>>(videosStr) ?: throw ErrorLoadingException("Video not found")
 
+        // Parçalı liste ilk sırada: tek dosya, başındaki birkaç MB'lık dizin inmeden başlamıyor (TV'de 26 sn bekletti)
+        Regex(""""hlsManifestUrl":"([^"]+)"""").find(videoReq)?.groupValues?.get(1)?.let { liste ->
+            callback.invoke(
+                newExtractorLink(source = this.name, name = this.name, url = liste, type = ExtractorLinkType.M3U8) {
+                    headers = userAgent
+                    this.quality = videos.maxOfOrNull { kalite(it.name) } ?: Qualities.Unknown.value
+                }
+            )
+        }
+
         for (video in videos) {
             Log.d("Kekik_${this.name}", "video » $video")
 
             val videoUrl  = if (video.url.startsWith("//")) "https:${video.url}" else video.url
-
-            val quality   = video.name.uppercase()
-                .replace("MOBILE", "144p")
-                .replace("LOWEST", "240p")
-                .replace("LOW",    "360p")
-                .replace("SD",     "480p")
-                .replace("HD",     "720p")
-                .replace("FULL",   "1080p")
-                .replace("QUAD",   "1440p")
-                .replace("ULTRA",  "4k")
 
             callback.invoke(
               newExtractorLink(
@@ -50,7 +50,7 @@ open class Odnoklassniki : ExtractorApi() {
                 type = INFER_TYPE
             ) {
                 headers = userAgent
-                this.quality = getQualityFromName(quality) // `Int` olarak ayarlandı
+                this.quality = kalite(video.name) // `Int` olarak ayarlandı
               /**
               * varsayılan olarak false olması gerekiyor şimdilik böyle kalsın ve ellemeyelim 
               * isM3u8 = false
@@ -59,6 +59,18 @@ open class Odnoklassniki : ExtractorApi() {
     )
         }
     }
+
+    private fun kalite(ad: String) = getQualityFromName(
+        ad.uppercase()
+            .replace("MOBILE", "144p")
+            .replace("LOWEST", "240p")
+            .replace("LOW",    "360p")
+            .replace("SD",     "480p")
+            .replace("HD",     "720p")
+            .replace("FULL",   "1080p")
+            .replace("QUAD",   "1440p")
+            .replace("ULTRA",  "4k")
+    )
 
     data class OkRuVideo(
         @JsonProperty("name") val name: String,

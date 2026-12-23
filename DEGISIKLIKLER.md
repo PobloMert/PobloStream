@@ -3,6 +3,11 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-24
+
+**Düzeltme**
+- **DiziPal, DiziPal Orijinal, AsyaWatch, Dizilla**: film ya da bölüm oynarken yarıda kalmıyor. Video sunucusu arka arkaya çok istek alınca bir süre cevap vermiyordu (DiziPal'de bir film 26. saniyede durdu). Eklenti artık böyle bir durumda sitenin kendi oynatıcısı gibi yedek sunucuya geçiyor.
+
 ## 2026-12-23
 
 **Düzeltme: açılmayan videolar**
@@ -12,8 +17,12 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 - **BelgeselX**: videolar yeniden açılıyor.
 - **FullHDFilmizlesene**: altyazı listesi olmayan filmler de açılıyor (ör. Avengers: Infinity War).
 - **JetFilmizle**: diziler yeniden açılıyor; Apollo ve Gold oynatıcıları da destekleniyor.
-- **TvDiziler, DDizi**: MasterChef, Tuzlu Kahve ve Anne Yarısı gibi programlar yeniden açılıyor. TvDiziler'de videosu YouTube'da olan diziler (ör. Kusursuz Kiracı) CloudStream'in YouTube oynatıcısıyla açılıyor.
+- **TvDiziler, DDizi**: MasterChef, Tuzlu Kahve ve Anne Yarısı gibi programlar yeniden açılıyor. TvDiziler'de videosu YouTube'da olan diziler (ör. Kusursuz Kiracı) da takılmadan oynuyor.
 - **CizgiMax**: ok.ru kaynakları yanlış adrese gidiyordu.
+- **DMax**: TV'de de açılıyor. Android, eklentinin içindeki sertifikayı okuyamadığı için bilgisayarda çalışan düzeltme TV'de işe yaramıyordu.
+- **AsyaWatch, Dizilla**: sitelerin oynatıcısı 23 Aralık'ta değişince videolar açılmaz olmuştu, düzeltildi.
+- **DMax, TLCtr**: bölüm ve sezon numarası aynı olan sezonlarda (ör. Hurda Avcıları 20. sezon) bölümler yanlış adrese gidip açılmıyordu.
+- **RareFilmm** ve ok.ru kullanan diğer eklentiler: film birkaç saniyede başlıyor; TV'de 26 saniye bekletiyordu.
 
 **Düzeltme: afişler ve bilgiler**
 - **FullHDFilmizlesene**: kartlarda ve film sayfasında afiş var.
@@ -21,12 +30,16 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 - **Dizilla**: detay sayfasında başka bir dizinin afişi ve konusu çıkmıyor.
 - **AsyaWatch**: filmlerde doğru yıl yazıyor (hep 2026 yazıyordu).
 - **DiziKorea**: detay sayfasında konu ve yıl var.
+- **BelgeselX**: detay sayfasında konu var.
+- **DiziBox**: "Dizi Arşivi" satırında ve aramada dizi adları boş çıkıyordu.
+- **DiziPal**: ana sayfada arada bir boş kalan satır (ör. Komedi Filmleri) yeniden isteniyor.
 - **TLCtr**: kartlarda program adı var. Site adı vermediği için adresten türetiliyor; Türkçe harfler eksik görünebilir.
 
 **Yeni adresler**
-- **JetFilmizle** `jetfilmizle.uk`, **DiziPal Orijinal** `dizipal1610.com`, **Kısa Diziler** (DramaDizim) `dramadizi.app`.
+- **Dizilla** `dizilla.so`, **JetFilmizle** `jetfilmizle.uk`, **DiziPal** `dizipal2335.com`, **DiziPal Orijinal** `dizipal1610.com`, **Kısa Diziler** (DramaDizim) `dramadizi.app`.
 
 **Düzeltme: diğer**
+- **TLCtr, DMax**: çok sezonlu programların sayfası daha çabuk açılıyor.
 - **DiziBox, DiziKorea, DiziMom, DiziPal, DiziPal Orijinal, Dizilla, HDFilmCehennemi, JetFilmizle, KultFilmler**: site uygulamayı reddettiğinde ekranda "Error loading" yerine nedeni yazıyor.
 - **HDFilmCehennemi**: TV'de denendi, eklenti kapalı kalıyor. Site, film sayfalarını uygulamalara kapatıyor ("Bu uygulama desteklenmiyor"). TV'nin internet tarayıcısında site açılıyor ve film oynuyor.
 

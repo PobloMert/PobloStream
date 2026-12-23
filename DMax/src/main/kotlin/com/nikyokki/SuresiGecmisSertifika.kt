@@ -47,7 +47,8 @@ object SuresiGecmisSertifika {
      *  http://secure.globalsign.com/cacert/gsatlasr3ovtlsca2026q2.crt
      *  SHA-256: 8B:C4:73:66:C0:E8:2A:24:9E:E1:A8:76:98:13:B7:BF:D6:71:8D:25:3D:D6:9A:6C:4B:4B:E7:69:33:62:F1:E9 */
     private val ARA: X509Certificate by lazy {
-        CertificateFactory.getInstance("X.509").generateCertificate(ARA_PEM.byteInputStream()) as X509Certificate
+        // trim(): Android, metin boş satırla başlıyorsa sertifikayı okuyamıyor (bilgisayar okuyor; 23.12.2026, TV'de görüldü)
+        CertificateFactory.getInstance("X.509").generateCertificate(ARA_PEM.trim().byteInputStream()) as X509Certificate
     }
 
     private const val ARA_PEM = """

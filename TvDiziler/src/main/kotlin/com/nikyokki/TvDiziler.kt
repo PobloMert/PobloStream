@@ -16,6 +16,8 @@ import com.lagradost.cloudstream3.LoadResponse.Companion.addActors
 import com.lagradost.cloudstream3.LoadResponse.Companion.addTrailer
 import com.lagradost.cloudstream3.extractors.JWPlayer
 import org.jsoup.Jsoup
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 class TvDiziler : MainAPI() {
     override var mainUrl              = AlanAdi.al("TvDiziler", "https://tvdiziler.tv")
@@ -194,7 +196,7 @@ class TvDiziler : MainAPI() {
 
         val tags = document.selectFirst("div.series-profile-type")?.select("a")
             ?.mapNotNull { it.text().trim() }
-        val trailer = document.selectFirst("div.series-profile-trailer")?.attr("data-yt")
+        val trailer = document.selectFirst("div.series-profile-trailer")?.attr("data-yt")?.ifBlank { null }
         val actors = mutableListOf<Actor>()
         document.select("div.series-profile-cast li").forEach {
             val img = fixUrlNull(it.selectFirst("img")?.attr("data-src"))
@@ -228,7 +230,7 @@ class TvDiziler : MainAPI() {
                 this.tags = tags
                 this.score = Score.from10(rating)
                 addActors(actors)
-                addTrailer("https://www.youtube.com/embed/${trailer}")
+                trailer?.let { addTrailer("https://www.youtube.com/embed/$it") } // fragmanı olmayan dizide "embed/null" açılıyordu
             }
         } else {
             return newMovieLoadResponse(title, url, TvType.Movie, url) {
@@ -239,7 +241,7 @@ class TvDiziler : MainAPI() {
                 this.score = Score.from10(rating)
                 this.duration = duration
                 addActors(actors)
-                addTrailer("https://www.youtube.com/embed/${trailer}")
+                trailer?.let { addTrailer("https://www.youtube.com/embed/$it") } // fragmanı olmayan dizide "embed/null" açılıyordu
             }
         }
     }
@@ -279,7 +281,7 @@ class TvDiziler : MainAPI() {
             // 403 veriyor; demiyorsa (streambox) tersine adresi ve sayfayı açan tarayıcı kimliğini istiyor.
             val adresGizli = ifDoc.selectFirst("meta[name=referrer][content=no-referrer]") != null
             var bulundu    = false
-            Regex("""\{[^{}]*}""").findAll(kaynaklar).forEach { m ->
+            Regex("""\{[^{}]*\}""").findAll(kaynaklar).forEach { m ->
                 fun alan(ad: String) = Regex("""\b$ad["']?\s*:\s*["']([^"']+)["']""").find(m.value)?.groupValues?.get(1)
                 val dosya = alan("file")?.replace("\\/", "/") ?: return@forEach
                 val hls   = alan("type") == "hls" || dosya.contains(".m3u8")
@@ -301,10 +303,20 @@ class TvDiziler : MainAPI() {
         }
     }
 
-    /** YouTube videosunu CloudStream'in kendi çözücüsü açar (aracı Invidious sunucusu kapandı, kaldırıldı: 23.12.2026). */
+    /** YouTube videosunu CloudStream'in kendi çözücüsü açar (aracı Invidious sunucusu kapandı, kaldırıldı: 23.12.2026).
+     *  Çözücünün verdiği tek parça dosyaları YouTube çok yavaş gönderiyor (TV'de bir dakikada 3 sn oynadı); uygulamadaki
+     *  YouTube kütüphanesi parçalı yayın listesi (HLS) veriyorsa o başa konur. Kütüphane derlemede yok, adıyla çağrılır. */
     private suspend fun youtubeAc(adres: String, subtitleCallback: (SubtitleFile) -> Unit, callback: (ExtractorLink) -> Unit): Boolean {
-        val id = adres.substringAfter("/embed/").substringBefore("?")
-        return loadExtractor("https://www.youtube.com/watch?v=$id", subtitleCallback, callback)
+        val video = "https://www.youtube.com/watch?v=" + adres.substringAfter("/embed/").substringBefore("?")
+        val liste = withContext(Dispatchers.IO) {
+            runCatching {
+                val bilgi = Class.forName("org.schabi.newpipe.extractor.stream.StreamInfo")
+                bilgi.getMethod("getHlsUrl").invoke(bilgi.getMethod("getInfo", String::class.java).invoke(null, video)) as? String
+            }.onFailure { Log.d("TVD", "YouTube listesi yok: $it") }.getOrNull()?.ifBlank { null }
+        }
+        Log.d("TVD", "YouTube listesi -> $liste")
+        liste?.let { callback.invoke(newExtractorLink("YouTube", "YouTube", it, ExtractorLinkType.M3U8) { this.quality = Qualities.P1080.value }) }
+        return loadExtractor(video, subtitleCallback, callback) || liste != null
     }
 }
 

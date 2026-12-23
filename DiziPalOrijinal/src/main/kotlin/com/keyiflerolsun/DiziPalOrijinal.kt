@@ -331,6 +331,8 @@ class DiziPalOrijinal : MainAPI() {
     }
 
     // 2. LOAD LINKS: Şifre çözme ve Iframe yakalama işlemi
+    override fun getVideoInterceptor(extractorLink: ExtractorLink) = YedekSunucu
+
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,

@@ -108,7 +108,9 @@ class BelgeselX : MainAPI() {
         val document = EngelAsici.http.get(url).document
 
         val title = document.selectFirst("h1.px-hero-title")?.text()?.trim()?.toTitleCase() ?: return null
-        val description = document.selectFirst("p.px-hero-desc")?.text()?.trim()
+        // Konu, bilgi kartının içinde sınıfsız bir <p>; bulunamazsa sayfanın kısa (155 harflik) özeti
+        val description = document.selectFirst("div.px-dizi-card-body > p")?.text()?.trim()?.ifBlank { null }
+            ?: document.selectFirst("meta[property=og:description]")?.attr("content")?.trim()
         val poster = fixUrlNull(document.selectFirst("meta[property=og:image]")?.attr("content"))
         val tags = document.select("a.px-hero-channel span").mapNotNull { it.text().trim().toTitleCase() }
 

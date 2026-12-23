@@ -106,6 +106,7 @@ object PichiveOynatici {
     private val ADAY = Regex("""var\s+(\w+)\s*=\s*\w+\.toString\(\d+\)""")
     private val KELIME = Regex("""\)\[(\d+)\]""")
     private val MASKE = Regex("""&(\d+)""")
+    private val KAYDIRMA = Regex(""">>>(\d+)\)*\s*={2,3}\s*0""")
 
     /** NP_GATE'i sayfadan okuyup SHA-256 iş kanıtını bulur; okunamazsa boş. */
     private fun isKaniti(html: String, n: String): String {
@@ -119,6 +120,8 @@ object PichiveOynatici {
         val taban = TABAN.find(govde)?.groupValues?.get(1)?.toIntOrNull() ?: 36
         val adayDegiskeni = ADAY.find(govde)?.groupValues?.get(1) ?: return ""
         val kelime = KELIME.find(govde)?.groupValues?.get(1)?.toIntOrNull() ?: 2
+        // Koşul iki biçimde yazılıyor: "...[2]&4095)===0" ya da (23.12.2026'dan beri) "...[5]>>>20)===0"
+        val kaydirma = KAYDIRMA.find(govde)?.groupValues?.get(1)?.toIntOrNull()
         val maske = MASKE.find(govde)?.groupValues?.get(1)?.toIntOrNull() ?: 4095
         val ifade = Regex("""${Regex.escape(parametreler[1])}\(([^)]*)\)""").find(govde)?.groupValues?.get(1) ?: return ""
         val parcalar: List<String?> = ifade.split("+").map { p ->
@@ -136,7 +139,7 @@ object PichiveOynatici {
             val h = sha.digest(parcalar.joinToString("") { it ?: aday }.toByteArray(Charsets.UTF_8))
             val w = ((h[at].toInt() and 0xff) shl 24) or ((h[at + 1].toInt() and 0xff) shl 16) or
                     ((h[at + 2].toInt() and 0xff) shl 8) or (h[at + 3].toInt() and 0xff)
-            if ((w and maske) == 0) return aday
+            if ((if (kaydirma != null) w ushr kaydirma else w and maske) == 0) return aday
         }
         return ""
     }

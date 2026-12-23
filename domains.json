@@ -6,12 +6,18 @@
   "Ddizi": "https://www.ddizi.tel",
   "DiziBox": "https://www.dizibox.live",
   "DiziKorea": "https://dizikorea3.com",
-  "Dizilla": "https://dizilla.la",
+  "Dizilla": {
+    "adres": "https://dizilla.so",
+    "eski": [
+      "https://dizilla.la"
+    ]
+  },
   "DiziMom": "https://www.dizidad.com",
   "DiziPal": {
-    "adres": "https://dizipal2334.com",
+    "adres": "https://dizipal2335.com",
     "eski": [
-      "https://dizipal1.rest"
+      "https://dizipal1.rest",
+      "https://dizipal2334.com"
     ]
   },
   "DiziPalOrijinal": {

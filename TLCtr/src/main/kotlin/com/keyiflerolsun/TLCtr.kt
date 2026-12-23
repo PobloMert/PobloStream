@@ -47,12 +47,12 @@ class Tlctr : MainAPI() {
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {
         if (page > 1) {
             val url = "$mainUrl/ajax/more"
-            val pageDocument = EngelAsici.http.post(url, headers = headers, data = mapOf("type" to "discover",
+            val pageDocument = app.post(url, headers = headers, data = mapOf("type" to "discover",
                 "slug" to request.data.split("/").last(), "page" to page.toString())).document
             val home     = pageDocument.select("div.poster").mapNotNull { it.toMainPageResult() }
             return newHomePageResponse(request.name, home)
         }
-        val document = EngelAsici.http.get(request.data).document
+        val document = app.get(request.data).document
         val home     = document.select("section.grid.dyn-content div.poster").mapNotNull { it.toMainPageResult() }
 
         return newHomePageResponse(request.name, home)
@@ -71,7 +71,7 @@ class Tlctr : MainAPI() {
 
     override suspend fun search(query: String): List<SearchResponse> {
 
-        val doc = EngelAsici.http.post("$mainUrl/ajax/search", headers = headers, data = mapOf("query" to query)).document
+        val doc = app.post("$mainUrl/ajax/search", headers = headers, data = mapOf("query" to query)).document
         return doc.select("section.posters div.poster").mapNotNull {
             it.toMainPageResult()
         }
@@ -79,30 +79,33 @@ class Tlctr : MainAPI() {
 
     override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
 
+    /** Bölüm adresinin sonundaki numara: ".../20-sezon-19-bolum" içindeki 19 */
+    private val bolumNo = Regex("""\d+(?=-[^-]+$)""")
+
     override suspend fun load(url: String): LoadResponse {
-        val doc = EngelAsici.http.get(url).document
+        val doc = app.get(url).document
         val title = doc.selectFirst("div.slide-title h1")?.text() ?: "Bilinmeyen Başlık"
         val poster = doc.selectFirst("div.slide-background")?.attr("data-mobile-src")
         val description = doc.selectFirst("div.slide-description p")?.text()
         val programId = doc.selectFirst("li.current a")?.attr("data-program-id") ?: ""
         val episodeses = mutableListOf<Episode>()
-        (doc.select("select#video-filter-changer option")).forEach { it ->
+        // Her sezon ayrı istek (~1 sn): eşzamanlı istenir, sıra korunur
+        doc.select("select#video-filter-changer option").amap { it ->
             val szn = it.attr("value").toIntOrNull()
-            val page = EngelAsici.http.post("$mainUrl/ajax/more", headers = headers, data =
-            mapOf("type" to "episodes", "program_id" to programId.toString(), "page" to "0", "season" to szn.toString())).document
-            val hre = page.selectFirst("div.item a")?.attr("href")
-            val href = hre?.split("-")
-            val epNum = href?.get(href.size-2)?.toIntOrNull() ?: 1
-            for (i in epNum downTo 1) {
-                val hree = hre?.replace(epNum.toString(), i.toString())
-                episodeses.add(newEpisode(hree) {
+            val page = app.post("$mainUrl/ajax/more", headers = headers, data =
+            mapOf("type" to "episodes", "program_id" to programId, "page" to "0", "season" to szn.toString())).document
+            val hre = page.selectFirst("div.item a")?.attr("href") ?: return@amap emptyList()
+            // Yalnız sondaki bölüm numarası değişir: "20-sezon-20-bolum"da sezon da değişince başka sezonun bölümü açılıyordu
+            val epNum = bolumNo.find(hre)?.value?.toIntOrNull() ?: 1
+            (epNum downTo minOf(1, epNum)).map { i ->
+                newEpisode(hre.replace(bolumNo, i.toString())) {
                     this.season = szn
                     this.episode = i
-                })
+                }
             }
-        }
+        }.forEach { episodeses.addAll(it) }
         if (episodeses.size == 0) {
-            val docu = EngelAsici.http.get("$url/kisa-videolar").document
+            val docu = app.get("$url/kisa-videolar").document
             docu.select("div.items a").forEach { it ->
                 val href = it.attr("href")
                 val img = it.selectFirst("img")?.attr("src")
@@ -123,7 +126,7 @@ class Tlctr : MainAPI() {
 
     override suspend fun loadLinks(data: String, isCasting: Boolean, subtitleCallback: (SubtitleFile) -> Unit, callback: (ExtractorLink) -> Unit): Boolean {
         Log.d("TLC", "data » $data")
-        val document = EngelAsici.http.get(data).document
+        val document = app.get(data).document
         val videoCode = document.selectFirst("div.videp-player-container div")?.attr("data-video-code")
         Log.d("TLC", "videoCode » $videoCode")
         val vidUrl = "https://dygvideo.dygdigital.com/api/redirect?PublisherId=20&ReferenceId=$videoCode&SecretKey=NtvApiSecret2014*"

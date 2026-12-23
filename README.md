@@ -39,9 +39,9 @@ Son değişiklikler: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | Ddizi | Dizi | ddizi.tel |
 | DiziBox | Dizi | dizibox.live |
 | DiziKorea 🆕 | Kore, Çin, Japon, Tayland dizileri | dizikorea3.com |
-| Dizilla | Dizi | dizilla.la |
+| Dizilla | Dizi | dizilla.so |
 | DiziMom | Dizi | dizidad.com |
-| DiziPal | Dizi ve film | dizipal2334.com |
+| DiziPal | Dizi ve film | dizipal2335.com |
 | DiziPal Orijinal 🆕 | Dizi ve film | dizipal1610.com |
 | DiziPod 🆕 | Yabancı ve Asya dizisi, film (altyazılı) | dizipod.com |
 | DiziYou 🆕 | Yabancı dizi (dublaj ve altyazı) | diziyou.love |

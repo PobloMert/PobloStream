@@ -81,6 +81,9 @@ class DMax : MainAPI() {
 
     override suspend fun quickSearch(query: String): List<SearchResponse> = search(query)
 
+    /** Bölüm adresinin sonundaki numara: ".../20-sezon-19-bolum" içindeki 19 */
+    private val bolumNo = Regex("""\d+(?=-[^-]+$)""")
+
     override suspend fun load(url: String): LoadResponse {
         val doc = SuresiGecmisSertifika.http.get(url).document
         val title = doc.selectFirst("div.slide-title h1")?.text() ?: "Bilinmeyen Başlık"
@@ -88,21 +91,21 @@ class DMax : MainAPI() {
         val description = doc.selectFirst("div.slide-description p")?.text()
         val programId = doc.selectFirst("li.current a")?.attr("data-program-id") ?: ""
         val episodeses = mutableListOf<Episode>()
-        (doc.select("select#video-filter-changer option")).forEach { it ->
+        // Her sezon ayrı istek (~1 sn): eşzamanlı istenir, sıra korunur
+        doc.select("select#video-filter-changer option").amap { it ->
             val szn = it.attr("value").toIntOrNull()
             val page = SuresiGecmisSertifika.http.post("$mainUrl/ajax/more", headers = headers, data =
-            mapOf("type" to "episodes", "program_id" to programId.toString(), "page" to "0", "season" to szn.toString())).document
-            val hre = page.selectFirst("div.item a")?.attr("href")
-            val href = hre?.split("-")
-            val epNum = href?.get(href.size-2)?.toIntOrNull() ?: 1
-            for (i in epNum downTo 1) {
-                val hree = hre?.replace(epNum.toString(), i.toString())
-                episodeses.add(newEpisode(hree) {
+            mapOf("type" to "episodes", "program_id" to programId, "page" to "0", "season" to szn.toString())).document
+            val hre = page.selectFirst("div.item a")?.attr("href") ?: return@amap emptyList()
+            // Yalnız sondaki bölüm numarası değişir: "20-sezon-20-bolum"da sezon da değişince başka sezonun bölümü açılıyordu
+            val epNum = bolumNo.find(hre)?.value?.toIntOrNull() ?: 1
+            (epNum downTo minOf(1, epNum)).map { i ->
+                newEpisode(hre.replace(bolumNo, i.toString())) {
                     this.season = szn
                     this.episode = i
-                })
+                }
             }
-        }
+        }.forEach { episodeses.addAll(it) }
         if (episodeses.size == 0) {
             val docu = SuresiGecmisSertifika.http.get("$url/kisa-videolar").document
             docu.select("div.items a").forEach { it ->
