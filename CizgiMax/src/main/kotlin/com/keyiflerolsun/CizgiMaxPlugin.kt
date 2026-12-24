@@ -13,6 +13,5 @@ class CizgiMaxPlugin: Plugin() {
         registerExtractorAPI(SibNet())
         registerExtractorAPI(CizgiDuo())
         registerExtractorAPI(CizgiPass())
-        registerExtractorAPI(Drive())
     }
 }

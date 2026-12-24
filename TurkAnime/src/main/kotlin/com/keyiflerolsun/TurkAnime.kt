@@ -4,8 +4,14 @@ package com.keyiflerolsun
 
 import com.lagradost.cloudstream3.*
 import com.lagradost.cloudstream3.utils.*
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Semaphore
+import kotlinx.coroutines.sync.withPermit
 import org.jsoup.nodes.Element
 import java.net.URLEncoder
+import java.util.Collections
+import java.util.concurrent.ConcurrentHashMap
 
 class TurkAnime : MainAPI() {
     override var mainUrl              = AlanAdi.al("TurkAnime", "https://turkanime.to")
@@ -150,11 +156,29 @@ class TurkAnime : MainAPI() {
             .mapNotNull { it.attr("data-source").takeIf { source -> source.isNotBlank() } }
             .distinct()
 
-        for (source in sources) {
-            val embed = runCatching { EngelAsici.http.get(source, referer = data).document }.getOrNull() ?: continue
-            val iframe = fixUrlNull(embed.selectFirst("iframe")?.attr("src")) ?: continue
+        // Bilinen animelerde bölüm başına 10-80 kaynak var; tek tek açınca bölüm dakikalarca yükleniyordu (24.12.2026).
+        // Sunucular aynı anda, her birinin kaynakları ikişer ikişer açılır; cevap vermeyen sunucunun (bugün Sibnet)
+        // geri kalan kaynakları beklenmez.
+        val sayfaSirasi  = Semaphore(6)
+        val sunucuSirasi = ConcurrentHashMap<String, Semaphore>()
+        val cevapsiz     = Collections.synchronizedSet(mutableSetOf<String>())
+        coroutineScope {
+            for (source in sources) launch {
+                runCatching {
+                    val embed  = sayfaSirasi.withPermit { EngelAsici.http.get(source, referer = data).document }
+                    // src'si olmayan çerçeve: sitenin "Bu kaynak çalışmıyor" diye işaretlediği video
+                    val iframe = fixUrlNull(embed.selectFirst("iframe")?.attr("src")) ?: return@runCatching
+                    val sunucu = iframe.substringAfter("//").substringBefore("/")
 
-            ortakCoz(iframe, "$mainUrl/", subtitleCallback, callback)
+                    sunucuSirasi.getOrPut(sunucu) { Semaphore(2) }.withPermit {
+                        if (sunucu in cevapsiz) return@withPermit
+                        val basla = System.currentTimeMillis()
+                        var geldi = false
+                        ortakCoz(iframe, "$mainUrl/", subtitleCallback) { geldi = true; callback(it) }
+                        if (!geldi && System.currentTimeMillis() - basla > 8_000) cevapsiz += sunucu
+                    }
+                }
+            }
         }
 
         return true

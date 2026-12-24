@@ -7,6 +7,9 @@ Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN
 
 **Düzeltme**
 - **DiziPal, DiziPal Orijinal, AsyaWatch, Dizilla**: film ya da bölüm oynarken yarıda kalmıyor. Video sunucusu arka arkaya çok istek alınca bir süre cevap vermiyordu (DiziPal'de bir film 26. saniyede durdu). Eklenti artık böyle bir durumda sitenin kendi oynatıcısı gibi yedek sunucuya geçiyor.
+- **TurkAnime**: Google Drive, Uqload ve Mp4Upload kaynakları da açılıyor. Black Clover ve Tokyo Revengers'ın bazı yeni bölümleri yalnız Google Drive'da olduğu için hiç açılmıyordu. Kaynağı çok olan bölümler (ör. Dr. Stone 1) 50 saniyede bile yüklenmiyordu; artık ilk kaynak birkaç saniyede geliyor.
+- **JetFilmizle**: bazı film ve diziler açılmıyor ya da oynarken hata veriyordu. Site, Videopark kaynaklarında bozuk adresler de veriyor; eklenti adresi oynatmadan önce yokluyor ve sağlam olanı seçiyor.
+- **CizgiMax**: StreamRuby'nin yeni adresindeki bölümler açılıyor (ör. Tiny Toons Looniversity 1. sezon 20. bölüm).
 
 ## 2026-12-23
 

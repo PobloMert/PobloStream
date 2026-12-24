@@ -399,7 +399,8 @@ class CizgiMaxDonor : MainAPI() {
             iframeSrc.contains("odnoklassniki.ru") || iframeSrc.contains("ok.ru") -> {
                 extractOkRu(iframeSrc, baseLabel, callback)
             }
-            iframeSrc.contains("rubyvidhub") || iframeSrc.contains("streamruby") || iframeSrc.contains("rubystm") -> {
+            // StreamRuby sık sık alan adı değiştiriyor (nuvorel.top, 24.12.2026); sitenin verdiği ad değişmiyor
+            listOf("rubyvidhub", "streamruby", "rubystm").any { it in iframeSrc } || baseLabel.contains("ruby", ignoreCase = true) -> {
                 extractStreamRuby(iframeSrc, baseLabel, callback)
             }
             else -> {

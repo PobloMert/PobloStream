@@ -143,6 +143,8 @@ class JetFilmizle : MainAPI() {
         }
     }
 
+    override fun getVideoInterceptor(extractorLink: ExtractorLink) = TekrarDene
+
     override suspend fun loadLinks(
         data: String,
         isCasting: Boolean,
@@ -189,11 +191,16 @@ class JetFilmizle : MainAPI() {
                 }.awaitAll().flatten()
             }
 
-            iframeler.distinctBy { it.third }.forEach { (tip, ad, adres) ->
-                val iframe = fixUrlNull(if (adres.startsWith("//")) "https:$adres" else adres) ?: return@forEach
-                val etiket = listOf(if (tip == "dublaj") "Dublaj" else "Altyazılı", ad).filter { it.isNotBlank() }.joinToString(" · ")
-                Log.d("JTF", "$etiket » $iframe")
-                if (kaynakAc(iframe, etiket, subtitleCallback, callback)) bulundu = true
+            // Hepsi aynı anda açılır ama listeye sitedeki sırayla girer: uygulama ilk kaynaktan başlıyor, o da dublaj olmalı
+            coroutineScope {
+                iframeler.distinctBy { it.third }.map { (tip, ad, adres) ->
+                    async {
+                        val iframe = fixUrlNull(if (adres.startsWith("//")) "https:$adres" else adres) ?: return@async emptyList()
+                        val etiket = listOf(if (tip == "dublaj") "Dublaj" else "Altyazılı", ad).filter { it.isNotBlank() }.joinToString(" · ")
+                        Log.d("JTF", "$etiket » $iframe")
+                        kaynakAc(iframe, etiket, subtitleCallback)
+                    }
+                }.forEach { kaynak -> kaynak.await().forEach { bulundu = true; callback(it) } }
             }
         }
 
@@ -207,12 +214,7 @@ class JetFilmizle : MainAPI() {
     }
 
     /** iframe'i açar; bağlantı adının başına Dublaj/Altyazılı etiketini ekler. */
-    private suspend fun kaynakAc(
-        iframe: String,
-        etiket: String,
-        subtitleCallback: (SubtitleFile) -> Unit,
-        callback: (ExtractorLink) -> Unit
-    ): Boolean {
+    private suspend fun kaynakAc(iframe: String, etiket: String, subtitleCallback: (SubtitleFile) -> Unit): List<ExtractorLink> {
         val gelen = java.util.Collections.synchronizedList(mutableListOf<ExtractorLink>())
         val topla: (ExtractorLink) -> Unit = { gelen.add(it) }
         runCatching {
@@ -222,7 +224,6 @@ class JetFilmizle : MainAPI() {
                 else -> ortakCoz(iframe, "${mainUrl}/", subtitleCallback, topla)
             }
         }.onFailure { Log.w("JTF", "$etiket açılmadı: ${it.message}") }
-        gelen.toList().forEach { callback(it.etiketle(etiket)) }
-        return gelen.isNotEmpty()
+        return gelen.toList().map { it.etiketle(etiket) }
     }
 }
