@@ -3,6 +3,10 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 31.12.2026 - DMax ve TLCtr kaldirildi
+
+- dmax.com.tr ve tlctv.com.tr kalici olarak wbd.com kurumsal sayfasina yonlendiriyor; eklentiler silindi (gerekirse git gecmisinden geri alinir).
+
 ## 2026-12-31
 
 **Düzeltme**

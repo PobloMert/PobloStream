@@ -17,7 +17,6 @@ body:
         - AsyaWatch
         - BelgeselX
         - CizgiMax
-        - DMax
         - Ddizi
         - DiziBox
         - DiziKorea
@@ -35,7 +34,6 @@ body:
         - RareFilmm
         - SinemaCX
         - SporTV
-        - TLCtr
         - TurkAnime
         - TvDiziler
     validations:

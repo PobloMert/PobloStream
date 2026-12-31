@@ -45,7 +45,6 @@ Son değişiklikler: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | DiziPal Orijinal 🆕 | Dizi ve film | dizipal1610.com |
 | DiziPod 🆕 | Yabancı ve Asya dizisi, film (altyazılı) | dizipod.com |
 | DiziYou 🆕 | Yabancı dizi (dublaj ve altyazı) | diziyou.love |
-| DMax | DMAX programları | dmax.com.tr |
 | FullHDFilm | Film | hdfilm.us |
 | FullHDFilmizlesene | Film | fullhdfilmizlesene.now |
 | HDFilmCehennemi | Film ve dizi | hdfilmcehennemi.is |
@@ -55,7 +54,6 @@ Son değişiklikler: [DEGISIKLIKLER.md](DEGISIKLIKLER.md)
 | RareFilmm | Nadir filmler | rarefilmm.com |
 | SinemaCX 🆕 | Film | sinemacc.com |
 | SporTV 🆕 | Spor kanallarının resmî canlı yayınları: TRT Spor, TRT Spor Yıldız, A Spor, HT Spor, TRT 1, TV8, TJK TV, TAY TV | kanalların kendi siteleri |
-| TLCtr 🆕 | TLC programları | tlctv.com.tr |
 | TurkAnime | Anime | turkanime.to |
 | TvDiziler | Yerli dizi | tvdiziler.tv |
 
@@ -140,8 +138,8 @@ Bir eklenti çalışmıyorsa ya da sitesi yeni adrese taşındıysa [yeni bir is
 ## 🙏 Emeği geçenler
 
 - **[@keyiflerolsun](https://github.com/keyiflerolsun)**: Eklentilerin büyük çoğunluğunun asıl yazarı. [Kekik-cloudstream](https://github.com/keyiflerolsun/Kekik-cloudstream) projesi bu deponun temelidir.
-- **[@feroxx](https://github.com/feroxx)**: [Kekik-cloudstream çatalı](https://github.com/feroxx/Kekik-cloudstream). DiziKorea, DiziPal Orijinal, DiziYou, SinemaCX ve TLCtr eklentileri bu depodan aktarılıp güncellendi.
-- **Eklenti katkıcıları:** hexated (HDFilmCehennemi), inatchii ve JustRelaxable (AnimeciX, BelgeselX), muratcesmecioglu (DiziPal), nikyokki (AsyaWatch, DMax, TvDiziler), patr0n (DiziPod) ve diğer Kekik katkıcıları.
+- **[@feroxx](https://github.com/feroxx)**: [Kekik-cloudstream çatalı](https://github.com/feroxx/Kekik-cloudstream). DiziKorea, DiziPal Orijinal, DiziYou, SinemaCX eklentileri bu depodan aktarılıp güncellendi.
+- **Eklenti katkıcıları:** hexated (HDFilmCehennemi), inatchii ve JustRelaxable (AnimeciX, BelgeselX), muratcesmecioglu (DiziPal), nikyokki (AsyaWatch, TvDiziler), patr0n (DiziPod) ve diğer Kekik katkıcıları.
 - **[CloudStream](https://github.com/recloudstream/cloudstream)** ekibi: Uygulama ve eklenti altyapısı.
 - **Bakım:** Ahmet ([@PobloMert](https://github.com/PobloMert)): güncel adresler, erişim engeli katmanı, onarımlar.
 
