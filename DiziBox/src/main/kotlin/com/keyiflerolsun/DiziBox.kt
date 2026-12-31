@@ -101,16 +101,39 @@ private fun Element.toMainPageResult(): SearchResponse? {
 }
 
     override suspend fun search(query: String): List<SearchResponse> {
+        // 31.12.2026: sitenin arama sayfası (/?s=...) Cloudflare'de 520 (origin hatası) veriyor. Sitenin kendi
+        // canlı arama ucu (daves-wordpress-live-search eklentisi) çalışıyor: admin-ajax.php?action=dwls_search
+        val cerezler = mapOf(
+            "LockUser"      to "true",
+            "isTrustedUser" to "true",
+            "dbxu"          to "1743289650198"
+        )
+        val ajax = EngelAsici.http.get(
+            "${mainUrl}/wp-admin/admin-ajax.php?action=dwls_search&term=${java.net.URLEncoder.encode(query, "UTF-8")}",
+            cookies     = cerezler,
+            interceptor = interceptor
+        ).text
+        val sonuc = runCatching {
+            val dizi = org.json.JSONObject(ajax).optJSONArray("results") ?: return@runCatching emptyList<SearchResponse>()
+            (0 until dizi.length()).mapNotNull { i ->
+                val o    = dizi.optJSONObject(i) ?: return@mapNotNull null
+                val ad   = o.optString("post_title").trim().ifBlank { return@mapNotNull null }
+                val link = fixUrlNull(o.optString("permalink"))?.takeIf { it.startsWith("http") } ?: return@mapNotNull null
+                // Küçük önizleme adresi (...-50x50.jpg): tam boy afişe çevrilir
+                val afis = o.optString("attachment_thumbnail").ifBlank { null }?.replace(Regex("""-\d+x\d+(\.\w+)$"""), "$1")
+                newTvSeriesSearchResponse(ad, link, TvType.TvSeries) {
+                    posterUrl = afis?.let { YerelAktarici.tarayiciIle(it) }
+                }
+            }
+        }.getOrDefault(emptyList())
+        if (sonuc.isNotEmpty()) return sonuc
+
+        // Yedek: eski arama sayfası (site düzeltirse)
         val document = EngelAsici.http.get(
             "${mainUrl}/?s=${query}",
-            cookies     = mapOf(
-                "LockUser"      to "true",
-                "isTrustedUser" to "true",
-                "dbxu"          to "1743289650198"
-            ),
+            cookies     = cerezler,
             interceptor = interceptor
         ).document
-
         return document.select("article.poster-article, article.article-series-poster, article.detailed-article").mapNotNull { it.toMainPageResult() }
     }
 

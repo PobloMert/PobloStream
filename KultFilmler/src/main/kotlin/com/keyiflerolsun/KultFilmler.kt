@@ -53,8 +53,8 @@ class KultFilmler : MainAPI() {
         "${mainUrl}/category/korku-filmleri-izle"		    to "Korku",
         "${mainUrl}/category/macera-filmleri-izle"		    to "Macera",
         "${mainUrl}/category/muzik-filmleri-izle"		    to "Müzik",
-        "${mainUrl}/category/polisiye-filmleri-izle"	    to "Polisiye",
-        "${mainUrl}/category/politik-filmleri-izle"	        to "Politik",
+        // 31.12.2026: site "Polisiye" ve "Politik" kategorilerini kaldırdı (adresler 404, menüde yok);
+        // boş satır olarak duruyorlardı, kaldırıldı. Suç kategorisi duruyor.
         "${mainUrl}/category/romantik-filmleri-izle"	    to "Romantik",
         "${mainUrl}/category/savas-filmleri-izle"		    to "Savaş",
         "${mainUrl}/category/spor-filmleri-izle"		    to "Spor",

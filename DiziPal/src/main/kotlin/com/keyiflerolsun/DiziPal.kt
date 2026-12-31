@@ -48,9 +48,13 @@ class DiziPal : MainAPI() {
         suspend fun iste() = EngelAsici.http.get(url, headers = basliklar, referer = "$mainUrl/", interceptor = interceptor)
         // Ana sayfanın 11 satırı aynı anda istenince site arada birini 429 ile geri çeviriyor: satır boş kalıyordu
         val ilk = iste()
-        if (ilk.code != 429) return ilk.document
-        delay(2000)
-        return iste().document
+        val yanit = if (ilk.code != 429) ilk else { delay(2000); iste() }
+        // 31.12.2026: site kendini yeni alan adına yönlendiriyor (dizipal2339.com → dizipal2340.com).
+        // mainUrl yönlendirilmemiş kalırsa POST araması ölü adrese gidiyor; 301'de POST GET'e dönüp boş
+        // sonuç geliyordu ("Harry" araması BOS). Referer ve arama adresi de yönlendirilmiş adres olmalı.
+        val kok = Regex("^https?://[^/]+").find(yanit.url.toString())?.value
+        if (!kok.isNullOrBlank() && kok != mainUrl) mainUrl = kok
+        return yanit.document
     }
 
     override suspend fun getMainPage(page: Int, request: MainPageRequest): HomePageResponse {

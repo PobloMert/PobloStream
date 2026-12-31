@@ -3,6 +3,15 @@
 Eklentilerde kullanıcının fark edeceği değişiklikler. En yenisi en üstte.
 Yeni bir sürüm çıkarınca buraya kısa bir satır ekleyin: `- **Eklenti** vN: ne değişti`.
 
+## 2026-12-31
+
+**Düzeltme**
+- **DiziPal**: arama ve oynatma düzeldi. Site yeni adrese geçmiş (dizipal2339.com → dizipal2340.com); eklenti eski adrese arama yaptığı için sonuç boş dönüyor ("Harry" araması boştu), bölümün video kaynağı da gelmiyordu. Eklenti artık sitenin yönlendirdiği güncel adresi kullanıyor (canlı test: arama 14 sonuç, kaynak 1 video + 2 altyazı).
+- **DiziBox**: arama düzeldi. Sitenin kendi arama sayfası Cloudflare'de hata (520) veriyordu; eklenti artık sitenin canlı arama servisini kullanıyor.
+- **KultFilmler**: boş kalan "Polisiye" ve "Politik" satırları kaldırıldı (site bu iki kategoriyi kaldırdı, adresleri 404).
+- **DMax, TLCtr**: siteleri kapatıldı (dmax.com.tr ve tlctv.com.tr artık Warner Bros. Discovery'nin kurumsal sayfasına yönlendiriyor); eklentiler "çalışmıyor" olarak işaretlendi. Kanalların web sitesi geri açılırsa haftalık test otomatik geri açar.
+- **Site adresleri**: otomatik denetimin bulduğu yeni adresler master'a alındı (DiziPal dizipal2339.com, DiziPal Orijinal dizipal1615.com).
+
 ## 2026-12-24
 
 **Düzeltme**
