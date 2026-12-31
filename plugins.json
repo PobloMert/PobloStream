@@ -282,27 +282,6 @@
         "name": "DiziYou"
     },
     {
-        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DMax.png",
-        "fileHash": "sha256-9cce8071fb2087aefd9f755221c4b2b111049394ca842f74560741501b48d2fb",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 110832,
-        "status": 0,
-        "language": "tr",
-        "authors": [
-            "nikyokki",
-            "Ahmet"
-        ],
-        "tvTypes": [
-            "TvSeries"
-        ],
-        "version": 12,
-        "internalName": "DMax",
-        "description": "DMAX dizi ve programlar\u0131n\u0131 takip etmek i\u00e7in ziyaret edin. DMAX dizi ve programlar\u0131n\u0131 tek par\u00e7a ve hd kalitesiyle izleyin. Son de\u011fi\u015fiklik (31.12.2026): siteleri kapat\u0131ld\u0131 (dmax.com.tr ve tlctv.com.tr art\u0131k Warner Bros. Discovery'nin kurumsal sayfas\u0131na y\u00f6nlendiriyor); eklentiler \"\u00e7al\u0131\u015fm\u0131yor\" olarak\u2026",
-        "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DMax.cs3",
-        "name": "DMax"
-    },
-    {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/FullHDFilm.png",
         "fileHash": "sha256-9fa59941cb78829869e1109211a2c2e352fd32b8bd3a2dd39233c75ac5e7e59e",
         "apiVersion": 1,
@@ -491,28 +470,6 @@
         "description": "Spor kanallar\u0131n\u0131n kendi sitelerinden \u00fccretsiz yay\u0131nlad\u0131\u011f\u0131 canl\u0131 yay\u0131nlar: TRT Spor, TRT Spor Y\u0131ld\u0131z, A Spor, HT Spor, TRT 1, TV8, TJK TV, TAY TV. Kanal listesi depodaki JSON'dan okunur. Son de\u011fi\u015fiklik (13.12.2026): yay\u0131n saatleri d\u0131\u015f\u0131ndaki kanallarda (\u00f6r. TJK TV gece) anlams\u0131z oynat\u0131c\u0131 hatas\u0131 yerine \"kanal bu saatte yay\u0131nda olmayabilir\" mesaj\u0131 \u00e7\u0131k\u0131yor; yay\u0131n\u0131n g\u00f6r\u00fcnt\u00fc\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/SporTV.cs3",
         "name": "SporTV"
-    },
-    {
-        "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/TLCtr.png",
-        "fileHash": "sha256-4ef59624b66b5d2adc0b69eea08a4b75a5f0244bc950d5d7a81fa7bbc1fef953",
-        "apiVersion": 1,
-        "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 105607,
-        "status": 0,
-        "language": "tr",
-        "authors": [
-            "keyiflerolsun",
-            "feroxx",
-            "Ahmet"
-        ],
-        "tvTypes": [
-            "Movie"
-        ],
-        "version": 26,
-        "internalName": "TLCtr",
-        "description": "TLC tr. Son de\u011fi\u015fiklik (31.12.2026): siteleri kapat\u0131ld\u0131 (dmax.com.tr ve tlctv.com.tr art\u0131k Warner Bros. Discovery'nin kurumsal sayfas\u0131na y\u00f6nlendiriyor); eklentiler \"\u00e7al\u0131\u015fm\u0131yor\" olarak\u2026",
-        "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/TLCtr.cs3",
-        "name": "TLCtr"
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/TurkAnime.png",
