@@ -107,10 +107,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziBox.png",
-        "fileHash": "sha256-1834ac03d79f814713d0bc7c92c33a2984eb6ee04b7352d41ecd59524f9e2bb3",
+        "fileHash": "sha256-f2b6ece798b1e5dbc49c03a2afedf8a50b77d07bde3f98a05f8a101160917218",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 112872,
+        "fileSize": 114186,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -119,9 +119,9 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 33,
+        "version": 34,
         "internalName": "DiziBox",
-        "description": "Yabanc\u0131 Dizi izle, T\u00fcm yabanc\u0131 dizilerin yeni ve eski sezonlar\u0131n\u0131 full hd izleyebilece\u011finiz elit site. Son de\u011fi\u015fiklik (23.12.2026): \"Dizi Ar\u015fivi\" sat\u0131r\u0131nda ve aramada dizi adlar\u0131 bo\u015f \u00e7\u0131k\u0131yordu.",
+        "description": "Yabanc\u0131 Dizi izle, T\u00fcm yabanc\u0131 dizilerin yeni ve eski sezonlar\u0131n\u0131 full hd izleyebilece\u011finiz elit site. Son de\u011fi\u015fiklik (31.12.2026): arama d\u00fczeldi. Sitenin kendi arama sayfas\u0131 Cloudflare'de hata (520) veriyordu; eklenti art\u0131k sitenin canl\u0131 arama servisini kullan\u0131yor.",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziBox.cs3",
         "name": "DiziBox"
     },
@@ -191,10 +191,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DiziPal.png",
-        "fileHash": "sha256-0074745b7935215c69590342ef76c4c8f638011078f7df883410bb720435ffef",
+        "fileHash": "sha256-202c0945c6d1c92fa68084d8eaafcac357eb6ab602b7acba7397f1d5f0691a0f",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 127469,
+        "fileSize": 127579,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -207,9 +207,9 @@
             "Movie",
             "Anime"
         ],
-        "version": 43,
+        "version": 44,
         "internalName": "DiziPal",
-        "description": "DiziPal (dizipal2334.com): yabanc\u0131 dizi, film ve anime. T\u00fcrk\u00e7e ses i\u00e7in oynat\u0131c\u0131da Par\u00e7alar > Ses par\u00e7alar\u0131 > T\u00fcrk\u00e7e. Son de\u011fi\u015fiklik (24.12.2026): film ya da b\u00f6l\u00fcm oynarken yar\u0131da kalm\u0131yor. Video sunucusu arka arkaya \u00e7ok istek al\u0131nca bir s\u00fcre cevap vermiyordu (DiziPal'de bir film 26. saniyede durdu).\u2026",
+        "description": "DiziPal (dizipal2334.com): yabanc\u0131 dizi, film ve anime. T\u00fcrk\u00e7e ses i\u00e7in oynat\u0131c\u0131da Par\u00e7alar > Ses par\u00e7alar\u0131 > T\u00fcrk\u00e7e. Son de\u011fi\u015fiklik (31.12.2026): arama ve oynatma d\u00fczeldi. Site yeni adrese ge\u00e7mi\u015f (dizipal2339.com \u2192 dizipal2340.com); eklenti eski adrese arama yapt\u0131\u011f\u0131 i\u00e7in sonu\u00e7 bo\u015f d\u00f6n\u00fcyor (\"Harry\"\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DiziPal.cs3",
         "name": "DiziPal"
     },
@@ -283,11 +283,11 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/DMax.png",
-        "fileHash": "sha256-23220d1fea4fbcbc4db7ab22a34c481cff2cfa297074d51cee9ebbf26ea103ef",
+        "fileHash": "sha256-9cce8071fb2087aefd9f755221c4b2b111049394ca842f74560741501b48d2fb",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
         "fileSize": 110832,
-        "status": 1,
+        "status": 0,
         "language": "tr",
         "authors": [
             "nikyokki",
@@ -296,9 +296,9 @@
         "tvTypes": [
             "TvSeries"
         ],
-        "version": 11,
+        "version": 12,
         "internalName": "DMax",
-        "description": "DMAX dizi ve programlar\u0131n\u0131 takip etmek i\u00e7in ziyaret edin. DMAX dizi ve programlar\u0131n\u0131 tek par\u00e7a ve hd kalitesiyle izleyin. Son de\u011fi\u015fiklik (23.12.2026): TV'de de a\u00e7\u0131l\u0131yor. Android, eklentinin i\u00e7indeki sertifikay\u0131 okuyamad\u0131\u011f\u0131 i\u00e7in bilgisayarda \u00e7al\u0131\u015fan d\u00fczeltme TV'de i\u015fe yaram\u0131yordu.",
+        "description": "DMAX dizi ve programlar\u0131n\u0131 takip etmek i\u00e7in ziyaret edin. DMAX dizi ve programlar\u0131n\u0131 tek par\u00e7a ve hd kalitesiyle izleyin. Son de\u011fi\u015fiklik (31.12.2026): siteleri kapat\u0131ld\u0131 (dmax.com.tr ve tlctv.com.tr art\u0131k Warner Bros. Discovery'nin kurumsal sayfas\u0131na y\u00f6nlendiriyor); eklentiler \"\u00e7al\u0131\u015fm\u0131yor\" olarak\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/DMax.cs3",
         "name": "DMax"
     },
@@ -411,10 +411,10 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/KultFilmler.png",
-        "fileHash": "sha256-8dd9d24fd358ab1a6afceca4c291e1a0ee9a8d577c0b718739c95e77ca37b4a7",
+        "fileHash": "sha256-ecb63f5f640058b8000d1557858bbaba157c4013f2bc2c7f8f501cd39513d47a",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
-        "fileSize": 110381,
+        "fileSize": 110350,
         "status": 1,
         "language": "tr",
         "authors": [
@@ -424,9 +424,9 @@
             "Movie",
             "TvSeries"
         ],
-        "version": 24,
+        "version": 25,
         "internalName": "KultFilmler",
-        "description": "K\u00fclt Filmler \u00f6zenle en iyi filmleri derler ve iyi bir altyaz\u0131l\u0131 film izleme deneyimi sunmay\u0131 ama\u00e7lar. Son de\u011fi\u015fiklik (23.12.2026): site uygulamay\u0131 reddetti\u011finde ekranda \"Error loading\" yerine nedeni yaz\u0131yor.",
+        "description": "K\u00fclt Filmler \u00f6zenle en iyi filmleri derler ve iyi bir altyaz\u0131l\u0131 film izleme deneyimi sunmay\u0131 ama\u00e7lar. Son de\u011fi\u015fiklik (31.12.2026): bo\u015f kalan \"Polisiye\" ve \"Politik\" sat\u0131rlar\u0131 kald\u0131r\u0131ld\u0131 (site bu iki kategoriyi kald\u0131rd\u0131, adresleri 404).",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/KultFilmler.cs3",
         "name": "KultFilmler"
     },
@@ -494,11 +494,11 @@
     },
     {
         "iconUrl": "https://raw.githubusercontent.com/PobloMert/PobloStream/master/assets/ikonlar/TLCtr.png",
-        "fileHash": "sha256-2aa95af5aba5d4b3f6e12b2e05b2b720efa362f1f433882900421e44e5e910dc",
+        "fileHash": "sha256-4ef59624b66b5d2adc0b69eea08a4b75a5f0244bc950d5d7a81fa7bbc1fef953",
         "apiVersion": 1,
         "repositoryUrl": "https://github.com/PobloMert/PobloStream",
         "fileSize": 105607,
-        "status": 1,
+        "status": 0,
         "language": "tr",
         "authors": [
             "keyiflerolsun",
@@ -508,9 +508,9 @@
         "tvTypes": [
             "Movie"
         ],
-        "version": 25,
+        "version": 26,
         "internalName": "TLCtr",
-        "description": "TLC tr. Son de\u011fi\u015fiklik (23.12.2026): kartlarda program ad\u0131 var. Site ad\u0131 vermedi\u011fi i\u00e7in adresten t\u00fcretiliyor; T\u00fcrk\u00e7e harfler eksik g\u00f6r\u00fcnebilir.",
+        "description": "TLC tr. Son de\u011fi\u015fiklik (31.12.2026): siteleri kapat\u0131ld\u0131 (dmax.com.tr ve tlctv.com.tr art\u0131k Warner Bros. Discovery'nin kurumsal sayfas\u0131na y\u00f6nlendiriyor); eklentiler \"\u00e7al\u0131\u015fm\u0131yor\" olarak\u2026",
         "url": "https://raw.githubusercontent.com/PobloMert/PobloStream/builds/TLCtr.cs3",
         "name": "TLCtr"
     },
